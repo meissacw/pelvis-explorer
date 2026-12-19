@@ -1,0 +1,34 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://pelvis-explorer.local/schemas/quiz.schema.json",
+  "title": "content/quiz.<lang>.json (ARCHITECTURE.md §3.3)",
+  "type": "object",
+  "required": ["roundSize", "modes", "eligible", "nameIt", "include", "exclude"],
+  "additionalProperties": false,
+  "properties": {
+    "roundSize": { "type": "integer", "minimum": 1, "maximum": 50 },
+    "modes": { "type": "array", "items": { "enum": ["findIt", "nameIt"] }, "minItems": 1, "uniqueItems": true },
+    "eligible": {
+      "type": "object",
+      "required": ["fidelity", "minDiameterMm", "requireClosed", "level"],
+      "additionalProperties": false,
+      "properties": {
+        "fidelity": { "type": "array", "items": { "enum": ["atlas", "fitted", "modelled"] } },
+        "minDiameterMm": { "type": "number", "minimum": 0 },
+        "requireClosed": { "type": "boolean" },
+        "level": { "type": "array", "items": { "enum": ["core", "detail"] } }
+      }
+    },
+    "nameIt": {
+      "type": "object",
+      "required": ["choices", "distractors"],
+      "additionalProperties": false,
+      "properties": {
+        "choices": { "type": "integer", "minimum": 2, "maximum": 6 },
+        "distractors": { "enum": ["sameSystem", "any"] }
+      }
+    },
+    "include": { "type": "array", "items": { "type": "string" } },
+    "exclude": { "type": "array", "items": { "type": "string" } }
+  }
+}

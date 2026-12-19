@@ -1,0 +1,334 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://pelvis-explorer.local/schemas/structures.schema.json",
+  "title": "structures.json — pipeline → app contract (ARCHITECTURE.md §3.1)",
+  "type": "object",
+  "required": [
+    "schema",
+    "version",
+    "units",
+    "up",
+    "model",
+    "systems",
+    "structures",
+    "attributions"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "schema": {
+      "const": 1
+    },
+    "version": {
+      "type": "string",
+      "pattern": "^\\d+\\.\\d+\\.\\d+"
+    },
+    "units": {
+      "const": "m"
+    },
+    "up": {
+      "const": "+Y"
+    },
+    "model": {
+      "type": "object",
+      "required": [
+        "file",
+        "bytes",
+        "tris"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "file": {
+          "type": "string",
+          "pattern": "\\.glb$"
+        },
+        "bytes": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "tris": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "lazyFiles": {
+          "description": "Optional second GLB(s) when the 2 MB cap forces a split (vessels + nerves).",
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "file",
+              "systems"
+            ],
+            "properties": {
+              "file": {
+                "type": "string",
+                "pattern": "\\.glb$"
+              },
+              "systems": {
+                "type": "array",
+                "items": {
+                  "$ref": "#/$defs/system"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "systems": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/system"
+      },
+      "uniqueItems": true
+    },
+    "structures": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "$ref": "#/$defs/structure"
+      }
+    },
+    "attributions": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "object",
+        "required": [
+          "title",
+          "license"
+        ],
+        "properties": {
+          "title": {
+            "type": "string"
+          },
+          "license": {
+            "type": "string"
+          },
+          "url": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "note": {
+            "type": "string"
+          }
+        }
+      }
+    }
+  },
+  "$defs": {
+    "id": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9]*(_[a-z0-9]+)*$"
+    },
+    "vec3": {
+      "type": "array",
+      "items": {
+        "type": "number"
+      },
+      "minItems": 3,
+      "maxItems": 3
+    },
+    "system": {
+      "enum": [
+        "bones",
+        "ligaments",
+        "muscles",
+        "reproductive",
+        "urinary",
+        "digestive",
+        "arteries",
+        "veins",
+        "nerves"
+      ]
+    },
+    "structure": {
+      "type": "object",
+      "required": [
+        "id",
+        "kind",
+        "parent",
+        "system",
+        "side",
+        "layer",
+        "level",
+        "defaultState",
+        "fidelity",
+        "source",
+        "fitError",
+        "closed",
+        "tris",
+        "bounds",
+        "labelAnchors",
+        "neighbours"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/id"
+        },
+        "kind": {
+          "enum": [
+            "mesh",
+            "group"
+          ]
+        },
+        "parent": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/id"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "system": {
+          "$ref": "#/$defs/system"
+        },
+        "side": {
+          "enum": [
+            "left",
+            "right",
+            "midline"
+          ]
+        },
+        "layer": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 5,
+          "description": "1 surface · 2 muscles & ligaments · 3 organs incl. Context · 4 vessels & nerves · 5 bones"
+        },
+        "level": {
+          "enum": [
+            "core",
+            "detail"
+          ]
+        },
+        "defaultState": {
+          "enum": [
+            "shown",
+            "ghost",
+            "hidden"
+          ]
+        },
+        "fidelity": {
+          "enum": [
+            "atlas",
+            "fitted",
+            "modelled"
+          ]
+        },
+        "source": {
+          "enum": [
+            "hra",
+            "zanatomy",
+            "project"
+          ]
+        },
+        "fitError": {
+          "anyOf": [
+            {
+              "type": "number",
+              "minimum": 0
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "mean surface error in mm for fitted parts, else null"
+        },
+        "closed": {
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "true = manifold and watertight; null for groups"
+        },
+        "tris": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "0 for groups"
+        },
+        "bounds": {
+          "type": "object",
+          "required": [
+            "center",
+            "radius"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "center": {
+              "$ref": "#/$defs/vec3"
+            },
+            "radius": {
+              "type": "number",
+              "minimum": 0
+            }
+          }
+        },
+        "labelAnchors": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "required": [
+              "name",
+              "p"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "name": {
+                "type": "string",
+                "pattern": "^[a-z][a-z0-9_]*$"
+              },
+              "p": {
+                "$ref": "#/$defs/vec3"
+              }
+            }
+          }
+        },
+        "neighbours": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/id"
+          },
+          "uniqueItems": true
+        },
+        "taId": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "uberon": {
+          "anyOf": [
+            {
+              "type": "string",
+              "pattern": "^UBERON:\\d+$"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "sheet": {
+          "type": "boolean",
+          "description": "Open sheet structure (broad ligament, perineal membrane): no cut cap, excluded from the quiz"
+        }
+      }
+    }
+  }
+}

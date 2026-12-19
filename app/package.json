@@ -1,0 +1,45 @@
+{
+  "name": "pelvis-explorer",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Free 3D learning tool: female pelvis anatomy for students",
+  "license": "MIT",
+  "type": "module",
+  "scripts": {
+    "mock": "tsx scripts/make-mock.ts",
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "build:single": "vite build --mode single",
+    "preview": "vite preview --port 4173 --strictPort",
+    "check:contract": "tsx scripts/check-contract.ts",
+    "test": "vitest run",
+    "test:e2e": "playwright test",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@preact/signals": "^2.12.0",
+    "camera-controls": "^3.1.2",
+    "preact": "^10.29.8",
+    "three": "^0.187.0",
+    "three-mesh-bvh": "^0.10.1"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "^4.14.1",
+    "@gltf-transform/core": "^4.5.1",
+    "@gltf-transform/extensions": "^4.5.1",
+    "@gltf-transform/functions": "^4.5.1",
+    "@playwright/test": "^1.66.1",
+    "@preact/preset-vite": "^2.10.6",
+    "@types/node": "^22.20.8",
+    "@types/three": "^0.187.0",
+    "ajv": "^8.20.0",
+    "meshoptimizer": "^1.3.0",
+    "tsx": "^4.23.16",
+    "typescript": "^5.9.3",
+    "vite": "^8.4.4",
+    "vite-plugin-pwa": "^2.0.0",
+    "vite-plugin-singlefile": "^2.3.4",
+    "vitest": "^5.1.2",
+    "workbox-window": "^7.4.1"
+  }
+}

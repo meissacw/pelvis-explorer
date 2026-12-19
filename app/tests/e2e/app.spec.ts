@@ -1,0 +1,171 @@
+import { expect, test } from '@playwright/test';
+import { isTouch, open, relevantErrors, state, tapAt, tapStructure, vis } from './helpers';
+
+test.describe('core app (hosted build)', () => {
+  test('loads the model with no errors and within budgets', async ({ page }) => {
+    const errs = await open(page);
+    const info = await page.evaluate(() => (window as any).__pelvis.info());
+    expect(info.meshes).toBeGreaterThan(100);
+    expect(info.calls).toBeLessThanOrEqual(250);
+    expect(info.sceneTris).toBeLessThanOrEqual(250_000);
+    expect(relevantErrors(errs)).toEqual([]);
+    await expect(page.locator('canvas[role="img"]')).toBeVisible();
+  });
+
+  test('tap selects the group first, second tap drills into the part (R5: no fade)', async ({ page }, ti) => {
+    await open(page);
+    await tapStructure(page, ti, 'uterus_body');
+    expect((await state(page)).select).toBe('uterus');
+    expect((await state(page)).fade).toBe(false);
+    // on phones the sheet opens and the view shifts up, so look the part up again (as a user would)
+    await tapStructure(page, ti, 'uterus_body');
+    expect((await state(page)).select).toBe('uterus_body');
+    // tapping empty space clears
+    const box = (await page.locator('main canvas').boundingBox())!;
+    await tapAt(page, ti, box.x + 6, box.y + box.height * 0.3);
+    expect((await state(page)).select).toBeNull();
+  });
+
+  test('thin structures are tappable via the 12 px ring', async ({ page }) => {
+    await open(page);
+    await page.evaluate(() => (window as any).__pelvis.isolate('pudendal_nerve_l'));
+    await page.waitForTimeout(200);
+    const p = await page.evaluate(() => (window as any).__pelvis.findTapPoint('pudendal_nerve_l'));
+    expect(p).not.toBeNull();
+    const near = await page.evaluate(({ x, y }) => [9, -9].map((d) => (window as any).__pelvis.pickAt(x + d, y)), p);
+    expect(near).toContain('pudendal_nerve_l');
+    const far = await page.evaluate(({ x, y }) => (window as any).__pelvis.pickAt(x + 60, y + 60), p);
+    expect(far).toBeNull();
+  });
+
+  test('search selects, fades others and opens the info card', async ({ page }, ti) => {
+    await open(page);
+    await page.getByRole('combobox', { name: 'Search a part' }).fill('womb');
+    await page.getByRole('option').first().click();
+    const s = await state(page);
+    expect(s.select).toBe('uterus');
+    expect(s.fade).toBe(true);
+    expect(await vis(page, 'bladder')).toBe('ghost');
+    await expect(page.getByRole('heading', { level: 2, name: /womb/i }).first()).toBeVisible();
+    // R5: a 3D tap then shows no fade
+    await tapStructure(page, ti, 'uterus_body');
+    expect((await state(page)).fade).toBe(false);
+  });
+
+  test('peel steps and Hide bones', async ({ page }) => {
+    await open(page);
+    await page.getByRole('button', { name: 'Layers' }).click();
+    await page.getByRole('radio', { name: /Without muscles/ }).click();
+    expect(await vis(page, 'obturator_internus_l')).toBe('hidden');
+    expect(await vis(page, 'bladder')).toBe('shown');
+    await page.getByRole('radio', { name: /Bones only/ }).click();
+    expect(await vis(page, 'bladder')).toBe('hidden');
+    expect(await vis(page, 'sacrum')).toBe('shown');
+    await page.getByRole('checkbox', { name: 'Hide bones' }).check();
+    expect(await vis(page, 'sacrum')).toBe('hidden');
+  });
+
+  test('cut plane on, picking ignores the removed half', async ({ page }, ti) => {
+    await open(page);
+    await page.getByRole('button', { name: 'Cut' }).click();
+    await page.getByRole('radio', { name: 'Side-side' }).click();
+    expect((await state(page)).clip).toEqual({ plane: 'sagittal', offset: 0 });
+    await page.waitForTimeout(700);
+    // the left ovary sits in the removed (+X) half → must not be pickable
+    const p = await page.evaluate(() => (window as any).__pelvis.findTapPoint('ovary_l'));
+    expect(p).toBeNull();
+    expect(ti.project.name).toBeTruthy();
+  });
+
+  test('hide from the card can be undone from the toast', async ({ page }, ti) => {
+    await open(page);
+    await tapStructure(page, ti, 'bladder');
+    if (isTouch(ti)) await page.getByRole('tab', { name: 'Info' }).click();
+    await page.getByRole('button', { name: 'Hide', exact: true }).click();
+    expect(await vis(page, 'bladder')).toBe('hidden');
+    await page.getByRole('status').getByRole('button', { name: 'Undo' }).click();
+    expect(await vis(page, 'bladder')).toBe('shown');
+  });
+
+  test('context kidney: ghost by default, one tap makes it solid', async ({ page }, ti) => {
+    await open(page);
+    expect(await vis(page, 'kidney_l')).toBe('ghost');
+    await page.evaluate(() => (window as any).__pelvis.focus('kidney_l'));
+    await page.waitForTimeout(900); // let the camera settle (slow under software rendering with parallel workers)
+    await tapStructure(page, ti, 'kidney_l');
+    expect(await vis(page, 'kidney_l')).toBe('shown');
+  });
+
+  test('URL hash restores a shared view', async ({ page }) => {
+    await open(page, '/?test#sel=bladder&fade=1&peel=1');
+    const s = await state(page);
+    expect(s.select).toBe('bladder');
+    expect(s.peel).toBe(1);
+    expect(await vis(page, 'rectum')).toBe('ghost');
+  });
+
+  test('a tour runs end to end', async ({ page }) => {
+    await open(page);
+    if (await page.getByRole('button', { name: 'Tours' }).isVisible()) await page.getByRole('button', { name: 'Tours' }).click();
+    else { await page.getByRole('button', { name: 'Menu' }).click(); await page.getByRole('menuitem', { name: 'Tours' }).click(); }
+    const items = page.locator('.tour-item');
+    expect(await items.count()).toBeGreaterThanOrEqual(1);
+    await items.first().click();
+    expect((await state(page)).mode).toBe('tour');
+    for (let i = 0; i < 20; i++) {
+      const next = page.getByRole('button', { name: 'Next' });
+      if (await next.isVisible()) { await next.click(); await page.waitForTimeout(80); continue; }
+      break;
+    }
+    await page.getByRole('button', { name: 'Finish' }).click();
+    expect((await state(page)).mode).toBe('explore');
+  });
+
+  test('quiz "Name it" round completes with a score', async ({ page }) => {
+    await open(page, '/?test&seed=5');
+    await page.evaluate(() => (window as any).__pelvis);
+    if (await page.getByRole('button', { name: 'Quiz' }).isVisible()) await page.getByRole('button', { name: 'Quiz' }).click();
+    else { await page.getByRole('button', { name: 'Menu' }).click(); await page.getByRole('menuitem', { name: 'Quiz' }).click(); }
+    await page.getByRole('button', { name: /Name it/ }).click();
+    for (let i = 0; i < 10; i++) {
+      const target = await page.evaluate(() => (window as any).__pelvisQuiz().round[(window as any).__pelvisQuiz().i]);
+      expect((await state(page)).select).toBe(target);
+      await page.locator('.choice').first().click();
+      await page.getByRole('button', { name: /Next|See score/ }).click();
+    }
+    await expect(page.getByText(/You scored \d+ out of 10/)).toBeVisible();
+  });
+
+  test('quiz "Find it": tapping the right part scores', async ({ page }, ti) => {
+    await open(page, '/?test&seed=9');
+    if (await page.getByRole('button', { name: 'Quiz' }).isVisible()) await page.getByRole('button', { name: 'Quiz' }).click();
+    else { await page.getByRole('button', { name: 'Menu' }).click(); await page.getByRole('menuitem', { name: 'Quiz' }).click(); }
+    await page.getByRole('button', { name: /Find it/ }).click();
+    let scored = 0;
+    for (let i = 0; i < 3; i++) {
+      await page.waitForTimeout(900); // camera settles after each question (software rendering is slow)
+      const q = await page.evaluate(() => (window as any).__pelvisQuiz());
+      const target = q.round[q.i];
+      const p = await page.evaluate((t) => (window as any).__pelvis.findTapPoint(t), target);
+      if (p) { await tapAt(page, ti, p.x, p.y); scored++; }
+      else { await page.getByRole('button', { name: "I don't know" }).click(); await page.getByRole('button', { name: "I don't know" }).click(); }
+      await page.getByRole('button', { name: 'Next' }).click();
+    }
+    const q = await page.evaluate(() => (window as any).__pelvisQuiz());
+    expect(q.score).toBe(scored);
+    expect(scored).toBeGreaterThan(0);
+  });
+
+  test('keyboard: R resets the view, Esc clears selection', async ({ page }, ti) => {
+    test.skip(isTouch(ti), 'keyboard path is desktop-only');
+    await open(page);
+    await tapStructure(page, ti, 'bladder');
+    await page.keyboard.press('Escape');
+    expect((await state(page)).select).toBeNull();
+    await page.getByRole('button', { name: 'Layers' }).click();
+    await page.getByRole('radio', { name: /Bones only/ }).click();
+    await page.locator('canvas').focus();
+    await page.keyboard.press('r');
+    expect((await state(page)).peel).toBe(0);
+  });
+});

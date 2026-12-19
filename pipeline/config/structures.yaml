@@ -1,0 +1,721 @@
+# Pelvis Explorer — structure list (ids are binding: docs/ARCHITECTURE.md §4)
+#
+# Per item:
+#   id            structure id (glTF node name). `sides: [l, r]` expands {s}/{S}/{side} placeholders.
+#   kind          mesh (default) | group
+#   system        bones | ligaments | muscles | reproductive | urinary | digestive | arteries | veins | nerves
+#   parent        group id
+#   hra / za      source mesh names (HRA GLB mesh names / Z-Anatomy FBX object names), joined into one mesh
+#   model         generator for project-modelled parts (see stages/30_model_gaps.py) + its parameters
+#   layer         default from system (bones 5, muscles/ligaments 2, organs 3, vessels/nerves 4); 1 = surface
+#   level         core (default) | detail
+#   defaultState  shown (default) | ghost | hidden
+#   tris          triangle target after decimation
+#   clip          {lo: [x,y,z], hi: [x,y,z]} box in HRA coordinates (metres, Z up, +Y posterior, +X = body left)
+#   repair        auto (default: fill open ends, else voxel remesh, else thicken+remesh) | remesh | solidify | voxelfill
+#   remesh        voxel size (m) for the remesh repair
+#   uberon        UBERON id where known with confidence (null otherwise)
+#   sheet         true = thin sheet allowed to stay open (whitelist, ARCHITECTURE §8)
+
+structures:
+# ---------------------------------------------------------------- bones (layer 5)
+- id: hip_bone_{s}
+  sides: [l, r]
+  kind: group
+  system: bones
+  uberon: UBERON:0001272
+- id: ilium_{s}
+  sides: [l, r]
+  system: bones
+  parent: hip_bone_{s}
+  hra: [VH_F_ilium_compact_bone_{S}]
+  tris: 5000
+  uberon: UBERON:0001273
+- id: ischium_{s}
+  sides: [l, r]
+  system: bones
+  parent: hip_bone_{s}
+  hra: [VH_F_ischium_compact_bone_{S}]
+  tris: 2500
+  uberon: UBERON:0001274
+- id: pubis_{s}
+  sides: [l, r]
+  system: bones
+  parent: hip_bone_{s}
+  hra: [VH_F_pubis_compact_bone_{S}]
+  tris: 2500
+  uberon: UBERON:0001275
+- id: sacrum
+  system: bones
+  hra: [VH_F_sacrum]
+  tris: 8000
+  uberon: UBERON:0003690
+- id: coccyx
+  system: bones
+  hra: [VH_F_coccyx]
+  tris: 900
+  uberon: UBERON:0001350
+- id: disc_l5_s1
+  system: bones
+  hra: [VH_F_intervertebral_disk_of_sixth_lumbar_vertebra]
+  tris: 1200
+  remesh: 0.0008
+- id: vertebra_l5
+  system: bones
+  za: [Vertebra L5]
+  tris: 2500
+  uberon: UBERON:0004617
+- id: femur_{s}
+  sides: [l, r]
+  system: bones
+  za: [Femur.{s}]
+  clip: {lo: [null, null, -0.075], hi: [null, null, null]}
+  tris: 2500
+  uberon: UBERON:0000981
+
+# ---------------------------------------------------------------- ligaments (layer 2)
+- id: sacrospinous_lig_{s}
+  sides: [l, r]
+  system: ligaments
+  za: [Sacrospinous ligament.{s}]
+  tris: 400
+- id: sacrotuberous_lig_{s}
+  sides: [l, r]
+  system: ligaments
+  za: [Sacrotuberous ligament.{s}]
+  tris: 600
+- id: inguinal_lig_{s}
+  sides: [l, r]
+  system: ligaments
+  za: [Inguinal ligament.{s}]
+  tris: 500
+- id: ant_sacroiliac_lig_{s}
+  sides: [l, r]
+  system: ligaments
+  za: [Anterior sacro-iliac ligament.{s}]
+  tris: 400
+- id: post_sacroiliac_lig_{s}
+  sides: [l, r]
+  system: ligaments
+  za: [Posterior sacro-iliac ligament.{s}]
+  tris: 1200
+- id: iliolumbar_lig_{s}
+  sides: [l, r]
+  system: ligaments
+  za: [Iliolumbar ligament.{s}]
+  tris: 300
+- id: obturator_membrane_{s}
+  sides: [l, r]
+  system: ligaments
+  za: [Obturator membrane.{s}]
+  tris: 500
+- id: pubic_ligaments
+  system: ligaments
+  za: [Superior pubic ligament, Inferior pubic ligament]
+  tris: 300
+- id: interpubic_disc
+  system: ligaments
+  za: [Interpubic disc]
+  tris: 300
+
+# ---------------------------------------------------------------- muscles (layer 2)
+- id: levator_ani_{s}
+  sides: [l, r]
+  kind: group
+  system: muscles
+  uberon: UBERON:0001326
+- id: pubococcygeus_{s}
+  sides: [l, r]
+  system: muscles
+  parent: levator_ani_{s}
+  za: [Pubococcygeus muscle.{s}]
+  tris: 1500
+- id: puborectalis_{s}
+  sides: [l, r]
+  system: muscles
+  parent: levator_ani_{s}
+  za: [Pubo-analis muscle.{s}]      # Z-Anatomy has no "puborectalis"; its pubo-analis sling is the closest part
+  tris: 1200
+- id: iliococcygeus_{s}
+  sides: [l, r]
+  system: muscles
+  parent: levator_ani_{s}
+  za: [Iliococcygeus muscle.{s}]
+  tris: 1500
+- id: coccygeus_{s}
+  sides: [l, r]
+  system: muscles
+  za: [Coccygeus muscle.{s}]
+  tris: 800
+- id: tendinous_arch_levator_{s}
+  sides: [l, r]
+  system: muscles
+  level: detail
+  za: [Tendinous arch of levator ani.{s}]
+  tris: 400
+- id: obturator_internus_{s}
+  sides: [l, r]
+  system: muscles
+  za: [Obturator internus.{s}]
+  tris: 2500
+- id: piriformis_{s}
+  sides: [l, r]
+  system: muscles
+  za: [Piriformis muscle.{s}]
+  tris: 1500
+- id: iliacus_{s}
+  sides: [l, r]
+  system: muscles
+  za: [Iliacus muscle.{s}]
+  clip: {lo: [null, null, -0.075], hi: [null, null, null]}
+  tris: 2500
+- id: psoas_major_{s}
+  sides: [l, r]
+  system: muscles
+  za: [Psoas major.{s}]
+  clip: {lo: [null, null, -0.075], hi: [null, null, 0.205]}
+  tris: 2500
+- id: external_anal_sphincter
+  system: muscles
+  za: [External anal sphincter.l, External anal sphincter.r]
+  tris: 800
+
+# ---------------------------------------------------------------- reproductive (layer 3)
+- id: uterus
+  kind: group
+  system: reproductive
+  uberon: UBERON:0000995
+- id: uterus_fundus
+  system: reproductive
+  parent: uterus
+  hra: [VH_F_fundus_of_uterus]      # rebuilt: see split_uterus in 40_clean_decimate.py
+  split_of: uterus_whole
+  tris: 3000
+- id: uterus_body
+  system: reproductive
+  parent: uterus
+  hra: [VH_F_body_of_uterus]
+  split_of: uterus_whole
+  tris: 6000
+- id: uterus_cervix
+  system: reproductive
+  parent: uterus
+  hra: [VH_F_cervix]
+  split_of: uterus_whole
+  tris: 3000
+  uberon: UBERON:0000002
+- id: fallopian_tube_{s}
+  sides: [l, r]
+  kind: group
+  system: reproductive
+  uberon: UBERON:0003889
+# R4: the four HRA tube regions stay separate meshes only if, after repair, each is closed and they do not
+# overlap (measured in stage 40; recorded in out/report.md). Otherwise stage 40 joins them into one mesh named
+# fallopian_tube_{s} and the region names become label anchors.
+- id: fallopian_tube_{s}_isthmus
+  sides: [l, r]
+  system: reproductive
+  parent: fallopian_tube_{s}
+  level: detail
+  r4_region: isthmus
+  hra: [VH_F_isthmus_of_fallopian_tube_{S}]
+  repair: remesh
+  remesh: 0.0004
+  tris: 500
+- id: fallopian_tube_{s}_ampulla
+  sides: [l, r]
+  system: reproductive
+  parent: fallopian_tube_{s}
+  level: detail
+  r4_region: ampulla
+  hra: [VH_F_ampulla_of_uterine_tube_{S}]
+  repair: remesh
+  remesh: 0.0004
+  tris: 1400
+- id: fallopian_tube_{s}_infundibulum
+  sides: [l, r]
+  system: reproductive
+  parent: fallopian_tube_{s}
+  level: detail
+  r4_region: infundibulum
+  hra: [VH_F_uterine_tube_infundibulum_{S}]
+  repair: remesh
+  remesh: 0.0004
+  tris: 500
+- id: fallopian_tube_{s}_fimbriae
+  sides: [l, r]
+  system: reproductive
+  parent: fallopian_tube_{s}
+  level: detail
+  r4_region: fimbriae
+  hra: [VH_F_fibria_of_uterine_tube_{S}]
+  repair: remesh
+  remesh: 0.0004
+  tris: 600
+- id: ovary_{s}
+  sides: [l, r]
+  system: reproductive
+  hra: [VH_F_{side}_ovary]
+  tris: 800
+  uberon: UBERON:0000992
+
+# ---------------------------------------------------------------- urinary (layer 3)
+- id: bladder
+  system: urinary
+  hra: [VH_F_fundus_of_urinary_bladder_base, VH_F_fundus_of_urinary_bladder_dome, VH_F_urinary_bladder_neck_smooth_muscle, VH_F_ureteral_orifice_L, VH_F_ureteral_orifice_R]
+  repair: voxelfill
+  remesh: 0.0008
+  tris: 5000
+  uberon: UBERON:0001255
+- id: bladder_trigone
+  system: urinary
+  level: detail
+  hra: [VH_F_trigone_of_urinary_bladder]
+  repair: solidify
+  remesh: 0.0005
+  tris: 600
+  uberon: UBERON:0001257
+- id: ureter_{s}
+  sides: [l, r]
+  system: urinary
+  hra: [VH_F_{side}_ureter]
+  remesh: 0.0006
+  tris: 2500
+  uberon: UBERON:0000056
+- id: context
+  kind: group
+  system: urinary
+- id: kidney_{s}
+  sides: [l, r]
+  system: urinary
+  parent: context
+  defaultState: ghost
+  hra: [VH_F_kidney_capsule_{S}]
+  tris: 1500
+  uberon: UBERON:0002113
+
+# ---------------------------------------------------------------- digestive (layer 3)
+- id: rectum
+  system: digestive
+  hra: [VH_F_rectum]
+  remesh: 0.0008
+  tris: 3000
+  uberon: UBERON:0001052
+- id: sigmoid_colon
+  system: digestive
+  hra: [VH_F_sigmoid_colon]
+  remesh: 0.0008
+  tris: 3000
+  uberon: UBERON:0001159
+- id: small_intestine
+  system: digestive
+  defaultState: hidden
+  hra: [VH_F_jejenum, VH_F_ileum, VH_F_ileum_terminal]
+  remesh: 0.001
+  tris: 8000
+  uberon: UBERON:0002108
+
+# ---------------------------------------------------------------- arteries (layer 4) — atlas part
+- id: aorta_terminal
+  system: arteries
+  hra: [VH_F_descending_aorta_b]
+  clip: {lo: [null, null, null], hi: [null, null, 0.262]}
+  remesh: 0.0006
+  tris: 1200
+- id: uterine_artery_{s}
+  sides: [l, r]
+  system: arteries
+  hra: [VH_F_{side}_uterine_artery]
+  remesh: 0.0004
+  tris: 1200
+
+# ---------------------------------------------------------------- veins (layer 4) — atlas part
+- id: ivc_terminal
+  system: veins
+  hra: [VH_F_inferior_vena_cava_b]
+  clip: {lo: [null, null, null], hi: [null, null, 0.262]}
+  remesh: 0.0006
+  tris: 1200
+- id: common_iliac_vein_{s}
+  sides: [l, r]
+  system: veins
+  hra: [VH_F_{side}_common_iliac_vein]
+  remesh: 0.0006
+  tris: 1000
+- id: internal_iliac_vein_{s}
+  sides: [l, r]
+  system: veins
+  hra: [VH_F_internal_iliac_vein_{S}]
+  remesh: 0.0005
+  tris: 600
+- id: uterine_vein_{s}
+  sides: [l, r]
+  system: veins
+  hra: [VH_F_{side}_uterine_vein]
+  remesh: 0.0004
+  tris: 1500
+- id: internal_pudendal_vein_{s}
+  sides: [l, r]
+  system: veins
+  hra: [VH_F_internal_pudendal_vein_{S}]
+  remesh: 0.0004
+  tris: 800
+- id: superior_rectal_vessels
+  system: veins
+  hra: [VH_F_superior_rectal_artery, VH_F_superior_rectal_vein]
+  remesh: 0.0004
+  tris: 1500
+- id: middle_rectal_vessels_{s}
+  sides: [l, r]
+  system: veins
+  hra: [VH_F_middle_rectal_vein_{S}]
+  remesh: 0.0004
+  tris: 600
+- id: inferior_rectal_vessels_{s}
+  sides: [l, r]
+  system: veins
+  hra: [VH_F_inferior_rectal_vein_{S}]
+  remesh: 0.0004
+  tris: 600
+- id: median_sacral_vein
+  system: veins
+  hra: [VH_F_median_sacral_vein]
+  remesh: 0.0004
+  tris: 800
+- id: sigmoid_vessels
+  system: veins
+  hra: [VH_F_sigmoid_artery_a, VH_F_sigmoid_artery_b, VH_F_sigmoid_artery_c, VH_F_sigmoid_vein_a, VH_F_sigmoid_vein_b, VH_F_sigmoid_vein_c]
+  remesh: 0.0004
+  tris: 2000
+
+# ---------------------------------------------------------------- nerves (layer 4) — fitted
+- id: femoral_nerve_{s}
+  sides: [l, r]
+  system: nerves
+  za: [Femoral nerve.{s}]
+  clip: {lo: [null, null, -0.075], hi: [null, null, 0.205]}
+  tris: 1000
+- id: obturator_nerve_{s}
+  sides: [l, r]
+  system: nerves
+  za: [Obturator nerve.{s}, Anterior branch of obturator nerve.{s}, Posterior branch of obturator nerve.{s}]
+  clip: {lo: [null, null, -0.075], hi: [null, null, 0.205]}
+  tris: 1000
+- id: genitofemoral_nerve_{s}
+  sides: [l, r]
+  system: nerves
+  za: [Genitofemoral nerve.{s}, Genital branch of genitofemoral nerve.{s}, Femoral branch of genitofemoral nerve.{s}]
+  clip: {lo: [null, null, -0.075], hi: [null, null, 0.205]}
+  tris: 1000
+- id: pudendal_nerve_{s}
+  sides: [l, r]
+  system: nerves
+  za: [Pudendal nerve.{s}]
+  clip: {lo: [null, null, -0.075], hi: [null, null, 0.205]}
+  tris: 1000
+- id: sciatic_nerve_{s}
+  sides: [l, r]
+  system: nerves
+  za: [Sciatic nerve.{s}]
+  clip: {lo: [null, null, -0.075], hi: [null, null, 0.205]}
+  tris: 1000
+- id: superior_gluteal_nerve_{s}
+  sides: [l, r]
+  system: nerves
+  za: [Superior gluteal nerve.{s}]
+  clip: {lo: [null, null, -0.075], hi: [null, null, 0.205]}
+  tris: 600
+- id: iliohypogastric_nerve_{s}
+  sides: [l, r]
+  system: nerves
+  za: [Iliohypogastric nerve.{s}]
+  clip: {lo: [null, null, -0.075], hi: [null, null, 0.205]}
+  tris: 600
+#@MODELLED@ (modelled structures are appended below)
+
+# ================================================================ PROJECT-MODELLED (fidelity: modelled)
+# model: tube    path (anchor names or inline points; in sided items inline x = LATERAL offset from the midline), radius (scalar or list), flat (minor/major), thin (dir of minor axis)
+# model: tubes   paths: list of paths (one mesh made of several closed tubes)
+# model: ellipsoid  center, radii [x, y, z], axis (optional long-axis direction for radii[0])
+# model: slab    outline: closed polygon of anchors/points, thickness
+# All are simplified drawings placed from textbook relations to the HRA/fitted neighbours (anchors.yaml).
+
+# ---------------------------------------------------------------- ligaments (modelled)
+- id: broad_lig_{s}
+  sides: [l, r]
+  system: ligaments
+  model: tube
+  path: [uterus_lat_{s}, [0.040, 0.046, 0.031], [0.068, 0.056, 0.036]]
+  radius: [0.0125, 0.0130, 0.0110]
+  flat: 0.09
+  thin: [0, 1, 0]
+  sheet: true
+  tris: 600
+- id: round_lig_{s}
+  sides: [l, r]
+  system: ligaments
+  model: tube
+  path: [cornu_{s}, [0.046, 0.028, 0.047], [0.076, 0.016, 0.055], [0.060, 0.008, 0.030], [0.034, 0.006, 0.002], [0.013, 0.012, -0.024]]
+  radius: [0.0022, 0.0020, 0.0018, 0.0016, 0.0015, 0.0012]
+  tris: 500
+- id: ovarian_lig_{s}
+  sides: [l, r]
+  system: ligaments
+  model: tube
+  path: [cornu_{s}, ovary_med_{s}]
+  radius: 0.0018
+  tris: 200
+- id: suspensory_lig_ovary_{s}
+  sides: [l, r]
+  system: ligaments
+  model: tube
+  path: [ovary_top_{s}, brim_{s}]
+  radius: 0.0030
+  tris: 250
+- id: uterosacral_lig_{s}
+  sides: [l, r]
+  system: ligaments
+  model: tube
+  path: [cervix_post_{s}, [0.022, 0.100, 0.026], [0.037, 0.118, 0.048], sacrum_s3_lat_{s}]
+  radius: [0.0035, 0.0030, 0.0028, 0.0030]
+  flat: 0.45
+  thin: [1, 0, 0]
+  tris: 400
+- id: cardinal_lig_{s}
+  sides: [l, r]
+  system: ligaments
+  model: tube
+  path: [cervix_lat_{s}, [0.038, 0.080, 0.018], [0.056, 0.086, 0.022]]
+  radius: [0.0045, 0.0060, 0.0070]
+  flat: 0.35
+  thin: [0, 0, 1]
+  tris: 400
+
+# ---------------------------------------------------------------- surface muscles (layer 1, modelled)
+- id: perineal_membrane
+  system: muscles
+  layer: 1
+  model: slab
+  outline: [symphysis_inf, ramus_a_l, ramus_b_l, ramus_c_l, tuberosity_med_l, tuberosity_med_r, ramus_c_r, ramus_b_r, ramus_a_r]
+  offset: [0, 0, 0.0040]
+  thickness: 0.0015
+  sheet: true
+  tris: 300
+- id: superficial_transverse_perineal_{s}
+  sides: [l, r]
+  system: muscles
+  layer: 1
+  model: tube
+  path: [tuberosity_med_{s}, [0.018, 0.096, -0.040], perineal_body_c]
+  radius: [0.0030, 0.0028, 0.0022]
+  flat: 0.6
+  thin: [0, 1, 0]
+  tris: 300
+- id: bulbospongiosus_{s}
+  sides: [l, r]
+  system: muscles
+  layer: 1
+  model: tube
+  path: [perineal_body_c, [0.012, 0.084, -0.046], [0.016, 0.066, -0.049], [0.013, 0.046, -0.046], clit_body0]
+  radius: [0.0025, 0.0032, 0.0032, 0.0028, 0.0016]
+  flat: 0.55
+  thin: [1, 0, 0]
+  tris: 500
+- id: ischiocavernosus_{s}
+  sides: [l, r]
+  system: muscles
+  layer: 1
+  model: tube
+  path: [tuberosity_med_{s}, ramus_c_{s}, ramus_b_{s}, ramus_a_{s}]
+  offset: [-0.0020, 0.0, -0.0050]
+  radius: [0.0020, 0.0030, 0.0030, 0.0020]
+  flat: 0.6
+  tris: 400
+
+# ---------------------------------------------------------------- reproductive (modelled)
+- id: vagina
+  system: reproductive
+  model: tube
+  path: [vag0, vag1, vag2, introitus]
+  radius: [0.0150, 0.0130, 0.0120, 0.0100]
+  flat: [0.55, 0.36, 0.33, 0.33]
+  thin: [0, 1, 0.35]
+  tris: 2000
+  uberon: UBERON:0000996
+  push: {targets: [pubococcygeus_l, pubococcygeus_r, puborectalis_l, puborectalis_r, iliococcygeus_l, iliococcygeus_r], margin: 0.0015}
+- id: vulva
+  kind: group
+  system: reproductive
+  layer: 1
+  uberon: UBERON:0000997
+- id: labium_majus_{s}
+  sides: [l, r]
+  system: reproductive
+  parent: vulva
+  layer: 1
+  model: tube
+  path: [[0.008, 0.018, -0.034], [0.015, 0.032, -0.050], [0.017, 0.058, -0.056], [0.010, 0.086, -0.050]]
+  radius: [0.0035, 0.0065, 0.0065, 0.0030]
+  flat: 0.60
+  thin: [1, 0, 0]
+  tris: 700
+- id: labium_minus_{s}
+  sides: [l, r]
+  system: reproductive
+  parent: vulva
+  layer: 1
+  model: tube
+  path: [[0.004, 0.031, -0.046], [0.007, 0.048, -0.053], [0.007, 0.066, -0.054], [0.003, 0.080, -0.051]]
+  radius: [0.0030, 0.0055, 0.0055, 0.0030]
+  flat: 0.30
+  thin: [1, 0, 0]
+  tris: 500
+- id: vestibular_bulb_{s}
+  sides: [l, r]
+  system: reproductive
+  parent: vulva
+  layer: 1
+  model: tube
+  path: [[0.008, 0.045, -0.042], [0.011, 0.060, -0.044], [0.010, 0.076, -0.043]]
+  radius: [0.0025, 0.0045, 0.0035]
+  flat: 0.55
+  thin: [1, 0, 0]
+  tris: 400
+- id: clitoris
+  kind: group
+  system: reproductive
+  parent: vulva
+  layer: 1
+- id: clitoris_glans
+  system: reproductive
+  parent: clitoris
+  layer: 1
+  model: ellipsoid
+  center: glans
+  radii: [0.0030, 0.0040, 0.0035]
+  tris: 300
+- id: clitoris_body
+  system: reproductive
+  parent: clitoris
+  layer: 1
+  model: tube
+  path: [clit_body0, clit_body1, clit_knee]
+  radius: [0.0030, 0.0035, 0.0035]
+  flat: 0.8
+  thin: [1, 0, 0]
+  tris: 300
+- id: clitoris_crus_{s}
+  sides: [l, r]
+  system: reproductive
+  parent: clitoris
+  layer: 1
+  model: tube
+  path: [clit_knee, ramus_a_{s}, ramus_b_{s}, ramus_c_{s}]
+  offset: [-0.0030, 0.0, 0.0010]
+  radius: [0.0032, 0.0030, 0.0026, 0.0015]
+  flat: 0.7
+  tris: 400
+- id: perineal_body
+  system: reproductive
+  layer: 1
+  model: ellipsoid
+  center: perineal_body_c
+  radii: [0.0090, 0.0085, 0.0075]
+  tris: 300
+
+# ---------------------------------------------------------------- urinary / digestive (modelled)
+- id: urethra
+  system: urinary
+  model: tube
+  path: [bladder_neck, urethra_mid, meatus]
+  radius: [0.0035, 0.0030, 0.0025]
+  tris: 600
+  uberon: UBERON:0000057
+  push: {targets: [pubococcygeus_l, pubococcygeus_r, puborectalis_l, puborectalis_r], margin: 0.0012}
+- id: anal_canal
+  system: digestive
+  model: tube
+  path: [rectum_low, anal1, anus]
+  offset: [0, 0, 0]
+  radius: [0.0075, 0.0068, 0.0060]
+  tris: 600
+  uberon: UBERON:0000159
+  push: {targets: [external_anal_sphincter, puborectalis_l, puborectalis_r], margin: 0.0010}
+
+# ---------------------------------------------------------------- arteries (modelled, schematic)
+- id: aortic_bifurcation
+  system: arteries
+  model: tube
+  path: [aorta_low, bifurcation]
+  radius: [0.0075, 0.0070]
+  tris: 300
+- id: common_iliac_artery_{s}
+  sides: [l, r]
+  system: arteries
+  model: tube
+  path: [cia_start_{s}, cia_mid_{s}, cia_end_{s}]
+  radius: [0.0050, 0.0048, 0.0045]
+  tris: 400
+- id: internal_iliac_artery_{s}
+  sides: [l, r]
+  system: arteries
+  model: tube
+  path: [cia_end_{s}, iia_mid_{s}, iia_low_{s}, ua_lat_{s}]
+  radius: [0.0036, 0.0032, 0.0028, 0.0022]
+  tris: 400
+- id: external_iliac_artery_{s}
+  sides: [l, r]
+  system: arteries
+  model: tube
+  path: [cia_end_{s}, eia_1_{s}, eia_2_{s}, femoral_a_{s}]
+  radius: [0.0042, 0.0040, 0.0040, 0.0038]
+  tris: 400
+- id: internal_pudendal_artery_{s}
+  sides: [l, r]
+  system: arteries
+  model: tube
+  path: [iia_low_{s}, ipv_40_{s}, ipv_20_{s}, ipv_00_{s}, ipa_end_{s}]
+  offset: [-0.0035, -0.0020, 0.0]
+  radius: 0.0018
+  tris: 400
+- id: vaginal_artery_{s}
+  sides: [l, r]
+  system: arteries
+  model: tube
+  path: [iia_low_{s}, [0.038, 0.084, 0.020], vagina_wall_{s}]
+  radius: 0.0014
+  tris: 250
+- id: ovarian_artery_{s}
+  sides: [l, r]
+  system: arteries
+  model: tube
+  path: [aorta_ov_{s}, [0.032, 0.050, 0.185], [0.046, 0.050, 0.130], brim_{s}, ovary_top_{s}]
+  offset: [0.0, -0.0030, 0.0]
+  radius: 0.0016
+  tris: 400
+
+# ---------------------------------------------------------------- veins (modelled, schematic)
+- id: external_iliac_vein_{s}
+  sides: [l, r]
+  system: veins
+  model: tube
+  path: [eiv_0_{s}, eiv_1_{s}, eiv_2_{s}, femoral_v_{s}]
+  radius: [0.0055, 0.0052, 0.0050, 0.0048]
+  tris: 400
+- id: ovarian_vein_{s}
+  sides: [l, r]
+  system: veins
+  model: tube
+  path: [ovv_top_{s}, [0.043, 0.056, 0.190], [0.052, 0.056, 0.130], brim_{s}, ovary_top_{s}]
+  offset: [0.0040, 0.0020, 0.0]
+  radius: 0.0020
+  tris: 400
+
+# ---------------------------------------------------------------- nerves (modelled, schematic)
+- id: sacral_plexus_{s}
+  sides: [l, r]
+  system: nerves
+  model: tubes
+  paths: [[sacral_f1_{s}, plexus_{s}], [sacral_f2_{s}, plexus_{s}], [sacral_f3_{s}, plexus_{s}], [sacral_f4_{s}, plexus_{s}]]
+  radius: [0.0028, 0.0026]
+  tris: 600

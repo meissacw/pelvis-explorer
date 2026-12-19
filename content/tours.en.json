@@ -1,0 +1,619 @@
+[
+  {
+    "id": "meet_pelvis",
+    "title": "Meet the bony pelvis",
+    "steps": [
+      {
+        "caption": "This is the bony pelvis. It is a strong ring of bones that carries your upper body's weight down to your legs and protects the organs inside.",
+        "state": {
+          "select": null,
+          "fade": false,
+          "peel": 3,
+          "hideBones": false,
+          "clip": null,
+          "camera": "front",
+          "show": [],
+          "hide": []
+        }
+      },
+      {
+        "caption": "Each side is one hip bone. It starts as three bones that fuse together during the teenage years.",
+        "state": {
+          "select": "hip_bone_l",
+          "fade": true,
+          "peel": 3,
+          "hideBones": false,
+          "clip": null,
+          "camera": "front",
+          "show": [],
+          "hide": []
+        }
+      },
+      {
+        "caption": "The ilium is the wide upper wing. You can feel its top edge at your waist.",
+        "state": {
+          "select": "ilium_l",
+          "fade": true,
+          "peel": 3,
+          "hideBones": false,
+          "clip": null,
+          "camera": "side",
+          "show": [],
+          "hide": []
+        }
+      },
+      {
+        "caption": "The ischium is at the bottom and back. You sit on it.",
+        "state": {
+          "select": "ischium_l",
+          "fade": true,
+          "peel": 3,
+          "hideBones": false,
+          "clip": null,
+          "camera": "below",
+          "show": [],
+          "hide": []
+        }
+      },
+      {
+        "caption": "The pubis is at the front. The two pubic bones meet in the middle at the pubic symphysis.",
+        "state": {
+          "select": "pubis_l",
+          "fade": true,
+          "peel": 3,
+          "hideBones": false,
+          "clip": null,
+          "camera": "front",
+          "show": [],
+          "hide": []
+        }
+      },
+      {
+        "caption": "At the back, the sacrum links the spine to the pelvis. The small coccyx, or tailbone, hangs below it.",
+        "state": {
+          "select": "sacrum",
+          "fade": true,
+          "peel": 3,
+          "hideBones": false,
+          "clip": null,
+          "camera": "side",
+          "show": [],
+          "hide": []
+        }
+      },
+      {
+        "caption": "The head of each thigh bone fits into a cup-shaped socket in the hip bone. This is the hip joint.",
+        "state": {
+          "select": "femur_l",
+          "fade": true,
+          "peel": 3,
+          "hideBones": false,
+          "clip": null,
+          "camera": "front",
+          "show": [],
+          "hide": []
+        }
+      },
+      {
+        "caption": "A female pelvis is usually wider and rounder than a male pelvis. This gives more room for a baby to pass through at birth.",
+        "state": {
+          "select": null,
+          "fade": false,
+          "peel": 3,
+          "hideBones": false,
+          "clip": null,
+          "camera": "top",
+          "show": [],
+          "hide": []
+        }
+      }
+    ]
+  },
+  {
+    "id": "egg_journey",
+    "title": "Journey of an egg",
+    "steps": [
+      {
+        "caption": "Each month, usually one egg is released from one of the two ovaries.",
+        "state": {
+          "select": "ovary_l",
+          "fade": true,
+          "peel": 0,
+          "hideBones": false,
+          "clip": null,
+          "camera": "side",
+          "show": [],
+          "hide": []
+        }
+      },
+      {
+        "caption": "The fimbriae, finger-like fringes at the end of the uterine tube, sweep the egg into the tube's funnel-shaped end, the infundibulum.",
+        "state": {
+          "select": "fallopian_tube_l_fimbriae",
+          "fade": true,
+          "peel": 0,
+          "hideBones": false,
+          "clip": null,
+          "camera": "side",
+          "show": [],
+          "hide": []
+        }
+      },
+      {
+        "caption": "The egg moves into the ampulla, the widest part of the tube. If sperm meet the egg, fertilisation usually happens here.",
+        "state": {
+          "select": "fallopian_tube_l_ampulla",
+          "fade": true,
+          "peel": 0,
+          "hideBones": false,
+          "clip": null,
+          "camera": "front",
+          "show": [],
+          "hide": []
+        }
+      },
+      {
+        "caption": "The egg passes through the narrow isthmus and into the uterus.",
+        "state": {
+          "select": "fallopian_tube_l_isthmus",
+          "fade": true,
+          "peel": 0,
+          "hideBones": false,
+          "clip": null,
+          "camera": "front",
+          "show": [],
+          "hide": []
+        }
+      },
+      {
+        "caption": "A fertilised egg can settle into the thick lining of the uterus and grow. If not, the lining is shed as a period.",
+        "state": {
+          "select": "uterus_body",
+          "fade": true,
+          "peel": 0,
+          "hideBones": false,
+          "clip": null,
+          "camera": "front",
+          "show": [],
+          "hide": []
+        }
+      },
+      {
+        "caption": "The cervix is the narrow neck of the uterus. It opens into the vagina.",
+        "state": {
+          "select": "uterus_cervix",
+          "fade": true,
+          "peel": 0,
+          "hideBones": false,
+          "clip": {
+            "plane": "sagittal",
+            "offset": 0
+          },
+          "camera": "side",
+          "show": [],
+          "hide": []
+        }
+      },
+      {
+        "caption": "The vagina leads from the cervix to the outside of the body. It is also the birth canal.",
+        "state": {
+          "select": "vagina",
+          "fade": true,
+          "peel": 0,
+          "hideBones": false,
+          "clip": {
+            "plane": "sagittal",
+            "offset": 0
+          },
+          "camera": "side",
+          "show": [],
+          "hide": []
+        }
+      }
+    ]
+  },
+  {
+    "id": "pelvic_floor",
+    "title": "The pelvic floor",
+    "steps": [
+      {
+        "caption": "The bottom of the pelvis is closed by a hammock of muscles called the pelvic floor.",
+        "state": {
+          "select": "levator_ani_l",
+          "fade": true,
+          "peel": 0,
+          "hideBones": false,
+          "clip": null,
+          "camera": "top",
+          "show": [],
+          "hide": []
+        }
+      },
+      {
+        "caption": "The levator ani is the main pelvic floor muscle. It has several parts on each side.",
+        "state": {
+          "select": "levator_ani_l",
+          "fade": true,
+          "peel": 0,
+          "hideBones": false,
+          "clip": null,
+          "camera": "top",
+          "show": [],
+          "hide": []
+        }
+      },
+      {
+        "caption": "The puborectalis loops like a sling behind the rectum. It pulls the bowel forward, which helps hold in stool.",
+        "state": {
+          "select": "puborectalis_l",
+          "fade": true,
+          "peel": 0,
+          "hideBones": false,
+          "clip": null,
+          "camera": "side",
+          "show": [],
+          "hide": []
+        }
+      },
+      {
+        "caption": "The coccygeus completes the back of the floor, near the tailbone.",
+        "state": {
+          "select": "coccygeus_l",
+          "fade": true,
+          "peel": 0,
+          "hideBones": false,
+          "clip": null,
+          "camera": "top",
+          "show": [],
+          "hide": []
+        }
+      },
+      {
+        "caption": "The urethra, vagina and anal canal all pass through a gap in the pelvic floor.",
+        "state": {
+          "select": "vagina",
+          "fade": true,
+          "peel": 0,
+          "hideBones": false,
+          "clip": null,
+          "camera": "below",
+          "show": [],
+          "hide": []
+        }
+      },
+      {
+        "caption": "The perineal body is a firm knot between the vagina and anus where several muscles meet.",
+        "state": {
+          "select": "perineal_body",
+          "fade": true,
+          "peel": 0,
+          "hideBones": false,
+          "clip": null,
+          "camera": "below",
+          "show": [],
+          "hide": []
+        }
+      },
+      {
+        "caption": "The external anal sphincter is a ring of muscle you can tighten on purpose.",
+        "state": {
+          "select": "external_anal_sphincter",
+          "fade": true,
+          "peel": 0,
+          "hideBones": false,
+          "clip": null,
+          "camera": "below",
+          "show": [],
+          "hide": []
+        }
+      }
+    ]
+  },
+  {
+    "id": "urine_path",
+    "title": "Where urine goes",
+    "steps": [
+      {
+        "caption": "The kidneys filter the blood and make urine. They sit above the pelvis, so they are shown faded.",
+        "state": {
+          "select": "kidney_l",
+          "fade": true,
+          "peel": 0,
+          "hideBones": false,
+          "clip": null,
+          "camera": "front",
+          "show": [
+            "kidney_l",
+            "kidney_r"
+          ],
+          "hide": []
+        }
+      },
+      {
+        "caption": "A ureter carries urine from each kidney down into the pelvis.",
+        "state": {
+          "select": "ureter_l",
+          "fade": true,
+          "peel": 0,
+          "hideBones": false,
+          "clip": null,
+          "camera": "front",
+          "show": [],
+          "hide": []
+        }
+      },
+      {
+        "caption": "Near the cervix, the uterine artery crosses over the ureter. Students remember this as 'water under the bridge'.",
+        "state": {
+          "select": "uterine_artery_l",
+          "fade": true,
+          "peel": 0,
+          "hideBones": false,
+          "clip": null,
+          "camera": "side",
+          "show": [
+            "ureter_l"
+          ],
+          "hide": []
+        }
+      },
+      {
+        "caption": "The bladder stores urine. It sits behind the pubic bones, in front of the uterus.",
+        "state": {
+          "select": "bladder",
+          "fade": true,
+          "peel": 0,
+          "hideBones": false,
+          "clip": null,
+          "camera": "side",
+          "show": [],
+          "hide": []
+        }
+      },
+      {
+        "caption": "Inside, the trigone is a smooth triangle between the two ureter openings and the exit to the urethra.",
+        "state": {
+          "select": "bladder_trigone",
+          "fade": true,
+          "peel": 0,
+          "hideBones": false,
+          "clip": {
+            "plane": "coronal",
+            "offset": 0
+          },
+          "camera": "front",
+          "show": [],
+          "hide": []
+        }
+      },
+      {
+        "caption": "The urethra is a short tube, about 4 cm long, that carries urine out of the body. It opens in front of the vaginal opening.",
+        "state": {
+          "select": "urethra",
+          "fade": true,
+          "peel": 0,
+          "hideBones": false,
+          "clip": {
+            "plane": "sagittal",
+            "offset": 0
+          },
+          "camera": "side",
+          "show": [],
+          "hide": []
+        }
+      }
+    ]
+  },
+  {
+    "id": "neighbours",
+    "title": "Neighbours in a small space",
+    "steps": [
+      {
+        "caption": "We cut the model down the middle, from front to back. Now look from the side.",
+        "state": {
+          "select": null,
+          "fade": false,
+          "peel": 0,
+          "hideBones": false,
+          "clip": {
+            "plane": "sagittal",
+            "offset": 0
+          },
+          "camera": "side",
+          "show": [],
+          "hide": []
+        }
+      },
+      {
+        "caption": "At the front is the bladder, just behind the pubic bone.",
+        "state": {
+          "select": "bladder",
+          "fade": true,
+          "peel": 0,
+          "hideBones": false,
+          "clip": {
+            "plane": "sagittal",
+            "offset": 0
+          },
+          "camera": "side",
+          "show": [],
+          "hide": []
+        }
+      },
+      {
+        "caption": "In the middle is the uterus, usually tipped forward over the bladder.",
+        "state": {
+          "select": "uterus",
+          "fade": true,
+          "peel": 0,
+          "hideBones": false,
+          "clip": {
+            "plane": "sagittal",
+            "offset": 0
+          },
+          "camera": "side",
+          "show": [],
+          "hide": []
+        }
+      },
+      {
+        "caption": "Below the uterus, the vagina runs down and forward.",
+        "state": {
+          "select": "vagina",
+          "fade": true,
+          "peel": 0,
+          "hideBones": false,
+          "clip": {
+            "plane": "sagittal",
+            "offset": 0
+          },
+          "camera": "side",
+          "show": [],
+          "hide": []
+        }
+      },
+      {
+        "caption": "At the back is the rectum, lying in front of the sacrum.",
+        "state": {
+          "select": "rectum",
+          "fade": true,
+          "peel": 0,
+          "hideBones": false,
+          "clip": {
+            "plane": "sagittal",
+            "offset": 0
+          },
+          "camera": "side",
+          "show": [],
+          "hide": []
+        }
+      },
+      {
+        "caption": "So, from front to back: bladder, uterus and vagina, then rectum. Because they are so close, a full bladder or bowel can press on the uterus.",
+        "state": {
+          "select": null,
+          "fade": false,
+          "peel": 0,
+          "hideBones": false,
+          "clip": {
+            "plane": "sagittal",
+            "offset": 0
+          },
+          "camera": "side",
+          "show": [],
+          "hide": []
+        }
+      }
+    ]
+  },
+  {
+    "id": "external_from_below",
+    "title": "External anatomy, from below",
+    "steps": [
+      {
+        "caption": "This view looks up at the pelvis from below. The external genital parts together are called the vulva.",
+        "state": {
+          "select": "vulva",
+          "fade": true,
+          "peel": 0,
+          "hideBones": false,
+          "clip": null,
+          "camera": "below",
+          "show": [],
+          "hide": []
+        }
+      },
+      {
+        "caption": "The labia majora are the outer folds of skin and fat.",
+        "state": {
+          "select": "labium_majus_l",
+          "fade": true,
+          "peel": 0,
+          "hideBones": false,
+          "clip": null,
+          "camera": "below",
+          "show": [],
+          "hide": []
+        }
+      },
+      {
+        "caption": "The labia minora are the thinner inner folds. Their size and shape vary a lot between people.",
+        "state": {
+          "select": "labium_minus_l",
+          "fade": true,
+          "peel": 0,
+          "hideBones": false,
+          "clip": null,
+          "camera": "below",
+          "show": [],
+          "hide": []
+        }
+      },
+      {
+        "caption": "At the front is the glans of the clitoris, the visible tip of a larger organ that mostly lies under the skin.",
+        "state": {
+          "select": "clitoris",
+          "fade": true,
+          "peel": 0,
+          "hideBones": false,
+          "clip": null,
+          "camera": "below",
+          "show": [],
+          "hide": []
+        }
+      },
+      {
+        "caption": "Behind the clitoris is the opening of the urethra, where urine leaves.",
+        "state": {
+          "select": "urethra",
+          "fade": true,
+          "peel": 0,
+          "hideBones": false,
+          "clip": null,
+          "camera": "below",
+          "show": [],
+          "hide": []
+        }
+      },
+      {
+        "caption": "Behind that is the vaginal opening.",
+        "state": {
+          "select": "vagina",
+          "fade": true,
+          "peel": 0,
+          "hideBones": false,
+          "clip": null,
+          "camera": "below",
+          "show": [],
+          "hide": []
+        }
+      },
+      {
+        "caption": "The perineum is the area between the vaginal opening and the anus. The perineal body lies under its skin.",
+        "state": {
+          "select": "perineal_body",
+          "fade": true,
+          "peel": 0,
+          "hideBones": false,
+          "clip": null,
+          "camera": "below",
+          "show": [],
+          "hide": []
+        }
+      },
+      {
+        "caption": "Furthest back is the anus, the end of the anal canal.",
+        "state": {
+          "select": "anal_canal",
+          "fade": true,
+          "peel": 0,
+          "hideBones": false,
+          "clip": null,
+          "camera": "below",
+          "show": [],
+          "hide": []
+        }
+      }
+    ]
+  }
+]

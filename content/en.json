@@ -1,0 +1,3410 @@
+{
+  "lang": "en",
+  "ui": {
+    "app.title": "Pelvis Explorer",
+    "app.tagline": "Educational anatomy model",
+    "loading": "Loading the model…",
+    "onboarding.drag": "Drag to turn the model. Pinch or scroll to zoom.",
+    "onboarding.tap": "Tap any part to see its name and what it does.",
+    "onboarding.tours": "Want a guided start? Try a tour.",
+    "onboarding.gotIt": "Got it",
+    "onboarding.skip": "Skip",
+    "onboarding.replay": "Show the tips again",
+    "hint.tapHere": "Tap here",
+    "search.placeholder": "Search a part…",
+    "search.noResults": "No parts match. Try another word, like \"womb\" or \"bladder\".",
+    "tree.title": "Parts",
+    "tree.moreParts": "More parts",
+    "tree.context": "Context (kidneys & upper ureters)",
+    "tree.show": "Show",
+    "tree.hide": "Hide",
+    "tree.solo": "Show only this",
+    "card.whatItDoes": "What it does",
+    "card.whereItIs": "Where it is",
+    "card.neighbours": "Next to",
+    "card.references": "Sources",
+    "card.fadeOthers": "Fade others",
+    "card.showAll": "Show all",
+    "card.isolate": "Show only this",
+    "card.hide": "Hide",
+    "card.reportMistake": "Report a mistake",
+    "card.close": "Close",
+    "badge.fitted": "Approximate shape",
+    "badge.fitted.why": "This shape comes from an open 3D model of a different body. We stretched it by computer to fit this pelvis. Its position is close, but its exact shape may differ from a real person.",
+    "badge.modelled": "Simplified drawing",
+    "badge.modelled.why": "We found no open 3D scan of this part, so we drew a simple version by hand, placed using nearby structures. Use it to learn where the part is, not its exact shape or size.",
+    "badge.why": "Why?",
+    "view.front": "Front",
+    "view.side": "Side",
+    "view.top": "Top",
+    "view.below": "From below",
+    "view.reset": "Reset view",
+    "peel.label": "Layers",
+    "peel.0": "Everything",
+    "peel.1": "Without muscles & ligaments",
+    "peel.2": "Bones, vessels & nerves",
+    "peel.3": "Bones only",
+    "hideBones": "Hide bones",
+    "cut.label": "Cut",
+    "cut.sagittal": "Front-back",
+    "cut.coronal": "Side-side",
+    "cut.axial": "Top-down",
+    "cut.sagittal.help": "Front-back cut (sagittal plane): splits the body into left and right.",
+    "cut.coronal.help": "Side-side cut (coronal plane): splits the body into front and back.",
+    "cut.axial.help": "Top-down cut (axial plane): splits the body into upper and lower.",
+    "cut.off": "No cut",
+    "labels.toggle": "Labels",
+    "undo": "Undo",
+    "undo.toast": "Part hidden.",
+    "tours.title": "Tours",
+    "tours.next": "Next",
+    "tours.back": "Back",
+    "tours.exit": "Exit tour",
+    "tours.done": "Done",
+    "tours.step": "Step {n} of {total}",
+    "quiz.title": "Quiz",
+    "quiz.findIt": "Find it",
+    "quiz.findIt.prompt": "Tap the {name}.",
+    "quiz.nameIt": "Name it",
+    "quiz.nameIt.prompt": "What is the highlighted part?",
+    "quiz.correct": "Correct!",
+    "quiz.wrong": "Not quite. Try again.",
+    "quiz.reveal": "Here it is.",
+    "quiz.modelledNote": "Remember: this part is a simplified drawing.",
+    "quiz.score": "You got {score} out of {total}.",
+    "quiz.again": "Play again",
+    "quiz.filter": "Choose systems",
+    "settings.title": "Settings",
+    "settings.palette": "Colours",
+    "settings.palette.cvd": "Colour-blind safe",
+    "settings.palette.textbook": "Textbook",
+    "settings.theme": "Theme",
+    "settings.theme.system": "Match my device",
+    "settings.theme.dark": "Dark",
+    "settings.theme.light": "Light",
+    "settings.textSize": "Text size",
+    "settings.motion": "Reduce motion",
+    "credits.title": "About & credits",
+    "about.intro": "Pelvis Explorer is a free learning tool. It shows the anatomy of an adult female pelvis in 3D so you can explore, name and understand each part.",
+    "about.notReviewed": "This model and its text have not been checked by a clinician. It is for learning only and is not medical advice.",
+    "about.hollow": "Hollow organs are shown solid; their inner space is not modelled.",
+    "about.oneBody": "The model is based mainly on one body. Real bodies vary in size, shape and position.",
+    "about.badges": "Parts marked \"Approximate shape\" were adapted from a different body. Parts marked \"Simplified drawing\" were drawn by hand where no 3D scan was available. Unmarked parts come directly from the Visible Human Female atlas.",
+    "about.sources": "3D data: NIH Human Reference Atlas, Visible Human Female (CC BY 4.0), and Z-Anatomy (CC BY-SA 4.0), adapted. The 3D model as a whole is shared under CC BY-SA 4.0. Text is written for this project (CC BY-SA 4.0). App code: MIT licence. See the full credits for details.",
+    "about.terms": "Names follow Terminologia Anatomica, 2nd edition (TA2).",
+    "about.reportMistake": "Found a mistake? Use \"Report a mistake\" on any part's card.",
+    "a11y.canvas": "3D model of the female pelvis. {selected}",
+    "a11y.selected": "{name} selected, {system}.",
+    "a11y.skipToList": "Skip to parts list"
+  },
+  "systems": {
+    "bones": {
+      "name": "Bones"
+    },
+    "ligaments": {
+      "name": "Ligaments"
+    },
+    "muscles": {
+      "name": "Muscles and pelvic floor"
+    },
+    "reproductive": {
+      "name": "Reproductive organs"
+    },
+    "urinary": {
+      "name": "Urinary system"
+    },
+    "digestive": {
+      "name": "Bowel"
+    },
+    "arteries": {
+      "name": "Arteries"
+    },
+    "veins": {
+      "name": "Veins"
+    },
+    "nerves": {
+      "name": "Nerves"
+    }
+  },
+  "structures": {
+    "hip_bone_l": {
+      "title": "Left hip bone",
+      "everydayName": "Hip bone (left)",
+      "synonyms": [
+        "os coxae",
+        "coxal bone",
+        "innominate bone",
+        "pelvic bone"
+      ],
+      "whatItDoes": "Each hip bone forms one side of the bony pelvis. It carries the weight of the upper body to the leg and protects the organs inside the pelvis.",
+      "whereItIs": "On the left side of the pelvis. At the front it meets the other hip bone, and at the back it joins the sacrum.",
+      "references": [
+        {
+          "title": "OpenStax Anatomy and Physiology 2e, chapter 'The Appendicular Skeleton' (pelvic girdle and pelvis)",
+          "url": "https://openstax.org/details/books/anatomy-and-physiology-2e"
+        },
+        {
+          "title": "Terminologia Anatomica, 2nd edition (FIPAT, 2019)",
+          "url": "https://fipat.library.dal.ca/ta2/"
+        }
+      ],
+      "reviewStatus": "draft",
+      "funFact": "It starts as three separate bones (ilium, ischium and pubis) that fuse together during the teenage years."
+    },
+    "hip_bone_r": {
+      "title": "Right hip bone",
+      "everydayName": "Hip bone (right)",
+      "synonyms": [
+        "os coxae",
+        "coxal bone",
+        "innominate bone",
+        "pelvic bone"
+      ],
+      "whatItDoes": "Each hip bone forms one side of the bony pelvis. It carries the weight of the upper body to the leg and protects the organs inside the pelvis.",
+      "whereItIs": "On the right side of the pelvis. At the front it meets the other hip bone, and at the back it joins the sacrum.",
+      "references": [
+        {
+          "title": "OpenStax Anatomy and Physiology 2e, chapter 'The Appendicular Skeleton' (pelvic girdle and pelvis)",
+          "url": "https://openstax.org/details/books/anatomy-and-physiology-2e"
+        },
+        {
+          "title": "Terminologia Anatomica, 2nd edition (FIPAT, 2019)",
+          "url": "https://fipat.library.dal.ca/ta2/"
+        }
+      ],
+      "reviewStatus": "draft",
+      "funFact": "It starts as three separate bones (ilium, ischium and pubis) that fuse together during the teenage years."
+    },
+    "ilium_l": {
+      "title": "Left ilium",
+      "everydayName": "Upper wing of the hip bone (left)",
+      "synonyms": [
+        "iliac bone",
+        "iliac crest"
+      ],
+      "whatItDoes": "The broad, curved wing of the hip bone. Muscles of the belly, back and hip attach to it.",
+      "whereItIs": "The top part of the left hip bone. You can feel its upper edge, the iliac crest, at your waist.",
+      "references": [
+        {
+          "title": "OpenStax Anatomy and Physiology 2e, chapter 'The Appendicular Skeleton' (pelvic girdle and pelvis)",
+          "url": "https://openstax.org/details/books/anatomy-and-physiology-2e"
+        },
+        {
+          "title": "Terminologia Anatomica, 2nd edition (FIPAT, 2019)",
+          "url": "https://fipat.library.dal.ca/ta2/"
+        }
+      ],
+      "reviewStatus": "draft",
+      "pronunciation": "ILL-ee-um"
+    },
+    "ilium_r": {
+      "title": "Right ilium",
+      "everydayName": "Upper wing of the hip bone (right)",
+      "synonyms": [
+        "iliac bone",
+        "iliac crest"
+      ],
+      "whatItDoes": "The broad, curved wing of the hip bone. Muscles of the belly, back and hip attach to it.",
+      "whereItIs": "The top part of the right hip bone. You can feel its upper edge, the iliac crest, at your waist.",
+      "references": [
+        {
+          "title": "OpenStax Anatomy and Physiology 2e, chapter 'The Appendicular Skeleton' (pelvic girdle and pelvis)",
+          "url": "https://openstax.org/details/books/anatomy-and-physiology-2e"
+        },
+        {
+          "title": "Terminologia Anatomica, 2nd edition (FIPAT, 2019)",
+          "url": "https://fipat.library.dal.ca/ta2/"
+        }
+      ],
+      "reviewStatus": "draft",
+      "pronunciation": "ILL-ee-um"
+    },
+    "ischium_l": {
+      "title": "Left ischium",
+      "everydayName": "Sitting bone (left)",
+      "synonyms": [
+        "ischial bone",
+        "sit bone",
+        "ischial tuberosity"
+      ],
+      "whatItDoes": "The lower back part of the hip bone. You sit on its rounded bump, the ischial tuberosity.",
+      "whereItIs": "The lower back part of the left hip bone, below the ilium and behind the pubis.",
+      "references": [
+        {
+          "title": "OpenStax Anatomy and Physiology 2e, chapter 'The Appendicular Skeleton' (pelvic girdle and pelvis)",
+          "url": "https://openstax.org/details/books/anatomy-and-physiology-2e"
+        },
+        {
+          "title": "Terminologia Anatomica, 2nd edition (FIPAT, 2019)",
+          "url": "https://fipat.library.dal.ca/ta2/"
+        }
+      ],
+      "reviewStatus": "draft",
+      "pronunciation": "ISS-kee-um"
+    },
+    "ischium_r": {
+      "title": "Right ischium",
+      "everydayName": "Sitting bone (right)",
+      "synonyms": [
+        "ischial bone",
+        "sit bone",
+        "ischial tuberosity"
+      ],
+      "whatItDoes": "The lower back part of the hip bone. You sit on its rounded bump, the ischial tuberosity.",
+      "whereItIs": "The lower back part of the right hip bone, below the ilium and behind the pubis.",
+      "references": [
+        {
+          "title": "OpenStax Anatomy and Physiology 2e, chapter 'The Appendicular Skeleton' (pelvic girdle and pelvis)",
+          "url": "https://openstax.org/details/books/anatomy-and-physiology-2e"
+        },
+        {
+          "title": "Terminologia Anatomica, 2nd edition (FIPAT, 2019)",
+          "url": "https://fipat.library.dal.ca/ta2/"
+        }
+      ],
+      "reviewStatus": "draft",
+      "pronunciation": "ISS-kee-um"
+    },
+    "pubis_l": {
+      "title": "Left pubis",
+      "everydayName": "Front of the hip bone (left)",
+      "synonyms": [
+        "pubic bone"
+      ],
+      "whatItDoes": "The front part of the hip bone. It meets the pubis of the other side at the pubic symphysis.",
+      "whereItIs": "The lower front part of the left hip bone, just above the external genitals.",
+      "references": [
+        {
+          "title": "OpenStax Anatomy and Physiology 2e, chapter 'The Appendicular Skeleton' (pelvic girdle and pelvis)",
+          "url": "https://openstax.org/details/books/anatomy-and-physiology-2e"
+        },
+        {
+          "title": "Terminologia Anatomica, 2nd edition (FIPAT, 2019)",
+          "url": "https://fipat.library.dal.ca/ta2/"
+        }
+      ],
+      "reviewStatus": "draft",
+      "pronunciation": "PYOO-bis"
+    },
+    "pubis_r": {
+      "title": "Right pubis",
+      "everydayName": "Front of the hip bone (right)",
+      "synonyms": [
+        "pubic bone"
+      ],
+      "whatItDoes": "The front part of the hip bone. It meets the pubis of the other side at the pubic symphysis.",
+      "whereItIs": "The lower front part of the right hip bone, just above the external genitals.",
+      "references": [
+        {
+          "title": "OpenStax Anatomy and Physiology 2e, chapter 'The Appendicular Skeleton' (pelvic girdle and pelvis)",
+          "url": "https://openstax.org/details/books/anatomy-and-physiology-2e"
+        },
+        {
+          "title": "Terminologia Anatomica, 2nd edition (FIPAT, 2019)",
+          "url": "https://fipat.library.dal.ca/ta2/"
+        }
+      ],
+      "reviewStatus": "draft",
+      "pronunciation": "PYOO-bis"
+    },
+    "sacrum": {
+      "title": "Sacrum",
+      "everydayName": "Back bone of the pelvis",
+      "synonyms": [
+        "sacral bone"
+      ],
+      "whatItDoes": "A strong triangle of five fused vertebrae. It links the spine to the two hip bones and forms the back wall of the pelvis.",
+      "whereItIs": "At the back of the pelvis, between the two hip bones and below the lowest lumbar vertebra.",
+      "references": [
+        {
+          "title": "OpenStax Anatomy and Physiology 2e, chapter 'The Appendicular Skeleton' (pelvic girdle and pelvis)",
+          "url": "https://openstax.org/details/books/anatomy-and-physiology-2e"
+        },
+        {
+          "title": "Terminologia Anatomica, 2nd edition (FIPAT, 2019)",
+          "url": "https://fipat.library.dal.ca/ta2/"
+        }
+      ],
+      "reviewStatus": "draft",
+      "pronunciation": "SAY-krum"
+    },
+    "coccyx": {
+      "title": "Coccyx",
+      "everydayName": "Tailbone",
+      "synonyms": [
+        "tailbone"
+      ],
+      "whatItDoes": "A small bone made of three to five tiny fused vertebrae. Some pelvic floor muscles and ligaments attach to it.",
+      "whereItIs": "At the very bottom of the spine, just below the sacrum and behind the anus.",
+      "references": [
+        {
+          "title": "OpenStax Anatomy and Physiology 2e, chapter 'The Appendicular Skeleton' (pelvic girdle and pelvis)",
+          "url": "https://openstax.org/details/books/anatomy-and-physiology-2e"
+        },
+        {
+          "title": "Terminologia Anatomica, 2nd edition (FIPAT, 2019)",
+          "url": "https://fipat.library.dal.ca/ta2/"
+        }
+      ],
+      "reviewStatus": "draft",
+      "pronunciation": "KOK-siks"
+    },
+    "disc_l5_s1": {
+      "title": "Intervertebral disc L5–S1",
+      "everydayName": "Lowest disc of the lower back",
+      "synonyms": [
+        "lumbosacral disc",
+        "L5/S1 disc",
+        "intervertebral disk"
+      ],
+      "whatItDoes": "A tough, springy pad that cushions the joint between the spine and the sacrum and lets the lower back bend.",
+      "whereItIs": "Between the fifth lumbar vertebra and the top of the sacrum, at the back of the pelvis.",
+      "references": [
+        {
+          "title": "OpenStax Anatomy and Physiology 2e, chapter 'Joints'",
+          "url": "https://openstax.org/details/books/anatomy-and-physiology-2e"
+        },
+        {
+          "title": "Terminologia Anatomica, 2nd edition (FIPAT, 2019)",
+          "url": "https://fipat.library.dal.ca/ta2/"
+        }
+      ],
+      "reviewStatus": "draft"
+    },
+    "vertebra_l5": {
+      "title": "Fifth lumbar vertebra",
+      "everydayName": "Lowest bone of the lower back",
+      "synonyms": [
+        "L5",
+        "lumbar vertebra 5"
+      ],
+      "whatItDoes": "The lowest and largest of the five lumbar vertebrae. It carries the weight of the upper body down to the sacrum.",
+      "whereItIs": "Just above the sacrum, at the back of the pelvis.",
+      "references": [
+        {
+          "title": "OpenStax Anatomy and Physiology 2e, chapter 'The Appendicular Skeleton' (pelvic girdle and pelvis)",
+          "url": "https://openstax.org/details/books/anatomy-and-physiology-2e"
+        },
+        {
+          "title": "Terminologia Anatomica, 2nd edition (FIPAT, 2019)",
+          "url": "https://fipat.library.dal.ca/ta2/"
+        }
+      ],
+      "reviewStatus": "draft"
+    },
+    "femur_l": {
+      "title": "Left femur",
+      "everydayName": "Thigh bone (left)",
+      "synonyms": [
+        "thigh bone",
+        "thighbone"
+      ],
+      "whatItDoes": "The longest and strongest bone in the body. Its rounded head fits into the cup-shaped socket of the hip bone to form the hip joint.",
+      "whereItIs": "Below and to the outside of the pelvis on the left side. Only its upper end is shown here.",
+      "references": [
+        {
+          "title": "OpenStax Anatomy and Physiology 2e, chapter 'The Appendicular Skeleton' (pelvic girdle and pelvis)",
+          "url": "https://openstax.org/details/books/anatomy-and-physiology-2e"
+        },
+        {
+          "title": "Terminologia Anatomica, 2nd edition (FIPAT, 2019)",
+          "url": "https://fipat.library.dal.ca/ta2/"
+        }
+      ],
+      "reviewStatus": "draft",
+      "pronunciation": "FEE-mur"
+    },
+    "femur_r": {
+      "title": "Right femur",
+      "everydayName": "Thigh bone (right)",
+      "synonyms": [
+        "thigh bone",
+        "thighbone"
+      ],
+      "whatItDoes": "The longest and strongest bone in the body. Its rounded head fits into the cup-shaped socket of the hip bone to form the hip joint.",
+      "whereItIs": "Below and to the outside of the pelvis on the right side. Only its upper end is shown here.",
+      "references": [
+        {
+          "title": "OpenStax Anatomy and Physiology 2e, chapter 'The Appendicular Skeleton' (pelvic girdle and pelvis)",
+          "url": "https://openstax.org/details/books/anatomy-and-physiology-2e"
+        },
+        {
+          "title": "Terminologia Anatomica, 2nd edition (FIPAT, 2019)",
+          "url": "https://fipat.library.dal.ca/ta2/"
+        }
+      ],
+      "reviewStatus": "draft",
+      "pronunciation": "FEE-mur"
+    },
+    "sacrospinous_lig_l": {
+      "title": "Left sacrospinous ligament",
+      "everydayName": "Ligament from sacrum to the hip-bone spine (left)",
+      "synonyms": [],
+      "whatItDoes": "A strong band that holds the sacrum steady against the hip bone. It helps form openings through which nerves and vessels leave the pelvis.",
+      "whereItIs": "At the back of the pelvis on the left side, running from the edge of the sacrum and coccyx to a small point on the hip bone called the ischial spine.",
+      "references": [
+        {
+          "title": "OpenStax Anatomy and Physiology 2e, chapter 'Joints'",
+          "url": "https://openstax.org/details/books/anatomy-and-physiology-2e"
+        },
+        {
+          "title": "Terminologia Anatomica, 2nd edition (FIPAT, 2019)",
+          "url": "https://fipat.library.dal.ca/ta2/"
+        }
+      ],
+      "reviewStatus": "draft"
+    },
+    "sacrospinous_lig_r": {
+      "title": "Right sacrospinous ligament",
+      "everydayName": "Ligament from sacrum to the hip-bone spine (right)",
+      "synonyms": [],
+      "whatItDoes": "A strong band that holds the sacrum steady against the hip bone. It helps form openings through which nerves and vessels leave the pelvis.",
+      "whereItIs": "At the back of the pelvis on the right side, running from the edge of the sacrum and coccyx to a small point on the hip bone called the ischial spine.",
+      "references": [
+        {
+          "title": "OpenStax Anatomy and Physiology 2e, chapter 'Joints'",
+          "url": "https://openstax.org/details/books/anatomy-and-physiology-2e"
+        },
+        {
+          "title": "Terminologia Anatomica, 2nd edition (FIPAT, 2019)",
+          "url": "https://fipat.library.dal.ca/ta2/"
+        }
+      ],
+      "reviewStatus": "draft"
+    },
+    "sacrotuberous_lig_l": {
+      "title": "Left sacrotuberous ligament",
+      "everydayName": "Ligament from sacrum to the sitting bone (left)",
+      "synonyms": [],
+      "whatItDoes": "A large, strong band that stops the sacrum from tipping forward under the weight of the body.",
+      "whereItIs": "At the back of the pelvis on the left side, running from the sacrum and coccyx down to the sitting bone (ischial tuberosity).",
+      "references": [
+        {
+          "title": "OpenStax Anatomy and Physiology 2e, chapter 'Joints'",
+          "url": "https://openstax.org/details/books/anatomy-and-physiology-2e"
+        },
+        {
+          "title": "Terminologia Anatomica, 2nd edition (FIPAT, 2019)",
+          "url": "https://fipat.library.dal.ca/ta2/"
+        }
+      ],
+      "reviewStatus": "draft"
+    },
+    "sacrotuberous_lig_r": {
+      "title": "Right sacrotuberous ligament",
+      "everydayName": "Ligament from sacrum to the sitting bone (right)",
+      "synonyms": [],
+      "whatItDoes": "A large, strong band that stops the sacrum from tipping forward under the weight of the body.",
+      "whereItIs": "At the back of the pelvis on the right side, running from the sacrum and coccyx down to the sitting bone (ischial tuberosity).",
+      "references": [
+        {
+          "title": "OpenStax Anatomy and Physiology 2e, chapter 'Joints'",
+          "url": "https://openstax.org/details/books/anatomy-and-physiology-2e"
+        },
+        {
+          "title": "Terminologia Anatomica, 2nd edition (FIPAT, 2019)",
+          "url": "https://fipat.library.dal.ca/ta2/"
+        }
+      ],
+      "reviewStatus": "draft"
+    },
+    "inguinal_lig_l": {
+      "title": "Left inguinal ligament",
+      "everydayName": "Groin ligament (left)",
+      "synonyms": [
+        "Poupart's ligament",
+        "groin ligament"
+      ],
+      "whatItDoes": "A tough band along the groin. Belly muscles attach to it, and large vessels and nerves pass under it into the thigh.",
+      "whereItIs": "Along the left groin, from the front point of the hip bone to a small bump on the pubis.",
+      "references": [
+        {
+          "title": "OpenStax Anatomy and Physiology 2e, chapter 'The Muscular System'",
+          "url": "https://openstax.org/details/books/anatomy-and-physiology-2e"
+        },
+        {
+          "title": "Terminologia Anatomica, 2nd edition (FIPAT, 2019)",
+          "url": "https://fipat.library.dal.ca/ta2/"
+        }
+      ],
+      "reviewStatus": "draft",
+      "pronunciation": "ING-gwin-ul"
+    },
+    "inguinal_lig_r": {
+      "title": "Right inguinal ligament",
+      "everydayName": "Groin ligament (right)",
+      "synonyms": [
+        "Poupart's ligament",
+        "groin ligament"
+      ],
+      "whatItDoes": "A tough band along the groin. Belly muscles attach to it, and large vessels and nerves pass under it into the thigh.",
+      "whereItIs": "Along the right groin, from the front point of the hip bone to a small bump on the pubis.",
+      "references": [
+        {
+          "title": "OpenStax Anatomy and Physiology 2e, chapter 'The Muscular System'",
+          "url": "https://openstax.org/details/books/anatomy-and-physiology-2e"
+        },
+        {
+          "title": "Terminologia Anatomica, 2nd edition (FIPAT, 2019)",
+          "url": "https://fipat.library.dal.ca/ta2/"
+        }
+      ],
+      "reviewStatus": "draft",
+      "pronunciation": "ING-gwin-ul"
+    },
+    "ant_sacroiliac_lig_l": {
+      "title": "Left anterior sacro-iliac ligament",
+      "everydayName": "Front ligament of the sacro-iliac joint (left)",
+      "synonyms": [
+        "ventral sacroiliac ligament",
+        "anterior sacroiliac ligament"
+      ],
+      "whatItDoes": "A thin sheet of ligament that holds the front of the joint between the sacrum and the hip bone.",
+      "whereItIs": "On the front of the left sacro-iliac joint, facing into the pelvis.",
+      "references": [
+        {
+          "title": "OpenStax Anatomy and Physiology 2e, chapter 'Joints'",
+          "url": "https://openstax.org/details/books/anatomy-and-physiology-2e"
+        },
+        {
+          "title": "Terminologia Anatomica, 2nd edition (FIPAT, 2019)",
+          "url": "https://fipat.library.dal.ca/ta2/"
+        }
+      ],
+      "reviewStatus": "draft"
+    },
+    "ant_sacroiliac_lig_r": {
+      "title": "Right anterior sacro-iliac ligament",
+      "everydayName": "Front ligament of the sacro-iliac joint (right)",
+      "synonyms": [
+        "ventral sacroiliac ligament",
+        "anterior sacroiliac ligament"
+      ],
+      "whatItDoes": "A thin sheet of ligament that holds the front of the joint between the sacrum and the hip bone.",
+      "whereItIs": "On the front of the right sacro-iliac joint, facing into the pelvis.",
+      "references": [
+        {
+          "title": "OpenStax Anatomy and Physiology 2e, chapter 'Joints'",
+          "url": "https://openstax.org/details/books/anatomy-and-physiology-2e"
+        },
+        {
+          "title": "Terminologia Anatomica, 2nd edition (FIPAT, 2019)",
+          "url": "https://fipat.library.dal.ca/ta2/"
+        }
+      ],
+      "reviewStatus": "draft"
+    },
+    "post_sacroiliac_lig_l": {
+      "title": "Left posterior sacro-iliac ligament",
+      "everydayName": "Back ligament of the sacro-iliac joint (left)",
+      "synonyms": [
+        "dorsal sacroiliac ligament",
+        "posterior sacroiliac ligament"
+      ],
+      "whatItDoes": "Strong bands that tie the back of the sacrum to the hip bone and keep the joint very stable.",
+      "whereItIs": "On the back of the left sacro-iliac joint, behind the pelvis.",
+      "references": [
+        {
+          "title": "OpenStax Anatomy and Physiology 2e, chapter 'Joints'",
+          "url": "https://openstax.org/details/books/anatomy-and-physiology-2e"
+        },
+        {
+          "title": "Terminologia Anatomica, 2nd edition (FIPAT, 2019)",
+          "url": "https://fipat.library.dal.ca/ta2/"
+        }
+      ],
+      "reviewStatus": "draft"
+    },
+    "post_sacroiliac_lig_r": {
+      "title": "Right posterior sacro-iliac ligament",
+      "everydayName": "Back ligament of the sacro-iliac joint (right)",
+      "synonyms": [
+        "dorsal sacroiliac ligament",
+        "posterior sacroiliac ligament"
+      ],
+      "whatItDoes": "Strong bands that tie the back of the sacrum to the hip bone and keep the joint very stable.",
+      "whereItIs": "On the back of the right sacro-iliac joint, behind the pelvis.",
+      "references": [
+        {
+          "title": "OpenStax Anatomy and Physiology 2e, chapter 'Joints'",
+          "url": "https://openstax.org/details/books/anatomy-and-physiology-2e"
+        },
+        {
+          "title": "Terminologia Anatomica, 2nd edition (FIPAT, 2019)",
+          "url": "https://fipat.library.dal.ca/ta2/"
+        }
+      ],
+      "reviewStatus": "draft"
+    },
+    "iliolumbar_lig_l": {
+      "title": "Left iliolumbar ligament",
+      "everydayName": "Ligament from lower spine to hip bone (left)",
+      "synonyms": [],
+      "whatItDoes": "A strong band that ties the lowest lumbar vertebra to the hip bone and helps keep the lower spine steady.",
+      "whereItIs": "At the back of the pelvis on the left side, from the side of the fifth lumbar vertebra to the back of the iliac crest.",
+      "references": [
+        {
+          "title": "OpenStax Anatomy and Physiology 2e, chapter 'Joints'",
+          "url": "https://openstax.org/details/books/anatomy-and-physiology-2e"
+        },
+        {
+          "title": "Terminologia Anatomica, 2nd edition (FIPAT, 2019)",
+          "url": "https://fipat.library.dal.ca/ta2/"
+        }
+      ],
+      "reviewStatus": "draft"
+    },
+    "iliolumbar_lig_r": {
+      "title": "Right iliolumbar ligament",
+      "everydayName": "Ligament from lower spine to hip bone (right)",
+      "synonyms": [],
+      "whatItDoes": "A strong band that ties the lowest lumbar vertebra to the hip bone and helps keep the lower spine steady.",
+      "whereItIs": "At the back of the pelvis on the right side, from the side of the fifth lumbar vertebra to the back of the iliac crest.",
+      "references": [
+        {
+          "title": "OpenStax Anatomy and Physiology 2e, chapter 'Joints'",
+          "url": "https://openstax.org/details/books/anatomy-and-physiology-2e"
+        },
+        {
+          "title": "Terminologia Anatomica, 2nd edition (FIPAT, 2019)",
+          "url": "https://fipat.library.dal.ca/ta2/"
+        }
+      ],
+      "reviewStatus": "draft"
+    },
+    "obturator_membrane_l": {
+      "title": "Left obturator membrane",
+      "everydayName": "Sheet covering the hole in the hip bone (left)",
+      "synonyms": [],
+      "whatItDoes": "A thin, tough sheet that almost closes the large hole in the hip bone. Muscles attach to both of its faces.",
+      "whereItIs": "Across the obturator foramen, the big opening in the lower front of the left hip bone. A small gap at its top lets a nerve and vessels pass.",
+      "references": [
+        {
+          "title": "OpenStax Anatomy and Physiology 2e, chapter 'The Appendicular Skeleton' (pelvic girdle and pelvis)",
+          "url": "https://openstax.org/details/books/anatomy-and-physiology-2e"
+        },
+        {
+          "title": "Terminologia Anatomica, 2nd edition (FIPAT, 2019)",
+          "url": "https://fipat.library.dal.ca/ta2/"
+        }
+      ],
+      "reviewStatus": "draft"
+    },
+    "obturator_membrane_r": {
+      "title": "Right obturator membrane",
+      "everydayName": "Sheet covering the hole in the hip bone (right)",
+      "synonyms": [],
+      "whatItDoes": "A thin, tough sheet that almost closes the large hole in the hip bone. Muscles attach to both of its faces.",
+      "whereItIs": "Across the obturator foramen, the big opening in the lower front of the right hip bone. A small gap at its top lets a nerve and vessels pass.",
+      "references": [
+        {
+          "title": "OpenStax Anatomy and Physiology 2e, chapter 'The Appendicular Skeleton' (pelvic girdle and pelvis)",
+          "url": "https://openstax.org/details/books/anatomy-and-physiology-2e"
+        },
+        {
+          "title": "Terminologia Anatomica, 2nd edition (FIPAT, 2019)",
+          "url": "https://fipat.library.dal.ca/ta2/"
+        }
+      ],
+      "reviewStatus": "draft"
+    },
+    "pubic_ligaments": {
+      "title": "Pubic ligaments",
+      "everydayName": "Ligaments of the pubic joint",
+      "synonyms": [
+        "superior pubic ligament",
+        "inferior pubic ligament",
+        "arcuate pubic ligament"
+      ],
+      "whatItDoes": "Bands above and below the pubic joint that hold the two pubic bones together.",
+      "whereItIs": "At the front of the pelvis, along the top and bottom edges of the pubic symphysis.",
+      "references": [
+        {
+          "title": "OpenStax Anatomy and Physiology 2e, chapter 'Joints'",
+          "url": "https://openstax.org/details/books/anatomy-and-physiology-2e"
+        },
+        {
+          "title": "Terminologia Anatomica, 2nd edition (FIPAT, 2019)",
+          "url": "https://fipat.library.dal.ca/ta2/"
+        }
+      ],
+      "reviewStatus": "draft"
+    },
+    "interpubic_disc": {
+      "title": "Interpubic disc",
+      "everydayName": "Cartilage pad of the pubic joint",
+      "synonyms": [
+        "pubic symphysis",
+        "interpubic fibrocartilage"
+      ],
+      "whatItDoes": "A pad of cartilage that joins the two pubic bones. It allows a very small amount of movement, which increases a little in pregnancy.",
+      "whereItIs": "At the front of the pelvis, between the two pubic bones, in the pubic symphysis.",
+      "references": [
+        {
+          "title": "OpenStax Anatomy and Physiology 2e, chapter 'Joints'",
+          "url": "https://openstax.org/details/books/anatomy-and-physiology-2e"
+        },
+        {
+          "title": "Terminologia Anatomica, 2nd edition (FIPAT, 2019)",
+          "url": "https://fipat.library.dal.ca/ta2/"
+        }
+      ],
+      "reviewStatus": "draft"
+    },
+    "broad_lig_l": {
+      "title": "Left broad ligament",
+      "everydayName": "Sheet that holds the womb to the side wall (left)",
+      "synonyms": [],
+      "whatItDoes": "A wide double fold of the thin lining of the belly. It helps hold the uterus in place and carries vessels and nerves to the uterus, tube and ovary.",
+      "whereItIs": "Draped like a sheet from the left side of the uterus to the left side wall of the pelvis, over the uterine tube and ovary.",
+      "references": [
+        {
+          "title": "OpenStax Anatomy and Physiology 2e, chapter 'The Reproductive System'",
+          "url": "https://openstax.org/details/books/anatomy-and-physiology-2e"
+        },
+        {
+          "title": "Terminologia Anatomica, 2nd edition (FIPAT, 2019)",
+          "url": "https://fipat.library.dal.ca/ta2/"
+        }
+      ],
+      "reviewStatus": "draft"
+    },
+    "broad_lig_r": {
+      "title": "Right broad ligament",
+      "everydayName": "Sheet that holds the womb to the side wall (right)",
+      "synonyms": [],
+      "whatItDoes": "A wide double fold of the thin lining of the belly. It helps hold the uterus in place and carries vessels and nerves to the uterus, tube and ovary.",
+      "whereItIs": "Draped like a sheet from the right side of the uterus to the right side wall of the pelvis, over the uterine tube and ovary.",
+      "references": [
+        {
+          "title": "OpenStax Anatomy and Physiology 2e, chapter 'The Reproductive System'",
+          "url": "https://openstax.org/details/books/anatomy-and-physiology-2e"
+        },
+        {
+          "title": "Terminologia Anatomica, 2nd edition (FIPAT, 2019)",
+          "url": "https://fipat.library.dal.ca/ta2/"
+        }
+      ],
+      "reviewStatus": "draft"
+    },
+    "round_lig_l": {
+      "title": "Left round ligament of uterus",
+      "everydayName": "Round ligament of the womb (left)",
+      "synonyms": [
+        "round ligament",
+        "ligamentum teres uteri"
+      ],
+      "whatItDoes": "A thin cord that helps keep the uterus tilted forward. It can stretch and ache in pregnancy.",
+      "whereItIs": "From the upper left corner of the uterus, forward through the groin (inguinal canal) to end in the left labium majus.",
+      "references": [
+        {
+          "title": "OpenStax Anatomy and Physiology 2e, chapter 'The Reproductive System'",
+          "url": "https://openstax.org/details/books/anatomy-and-physiology-2e"
+        },
+        {
+          "title": "Terminologia Anatomica, 2nd edition (FIPAT, 2019)",
+          "url": "https://fipat.library.dal.ca/ta2/"
+        }
+      ],
+      "reviewStatus": "draft"
+    },
+    "round_lig_r": {
+      "title": "Right round ligament of uterus",
+      "everydayName": "Round ligament of the womb (right)",
+      "synonyms": [
+        "round ligament",
+        "ligamentum teres uteri"
+      ],
+      "whatItDoes": "A thin cord that helps keep the uterus tilted forward. It can stretch and ache in pregnancy.",
+      "whereItIs": "From the upper right corner of the uterus, forward through the groin (inguinal canal) to end in the right labium majus.",
+      "references": [
+        {
+          "title": "OpenStax Anatomy and Physiology 2e, chapter 'The Reproductive System'",
+          "url": "https://openstax.org/details/books/anatomy-and-physiology-2e"
+        },
+        {
+          "title": "Terminologia Anatomica, 2nd edition (FIPAT, 2019)",
+          "url": "https://fipat.library.dal.ca/ta2/"
+        }
+      ],
+      "reviewStatus": "draft"
+    },
+    "ovarian_lig_l": {
+      "title": "Left ligament of ovary",
+      "everydayName": "Ligament linking ovary and womb (left)",
+      "synonyms": [
+        "ovarian ligament",
+        "proper ligament of ovary",
+        "utero-ovarian ligament"
+      ],
+      "whatItDoes": "A short cord that ties the ovary to the uterus.",
+      "whereItIs": "Between the lower end of the left ovary and the left side of the uterus, just below the uterine tube.",
+      "references": [
+        {
+          "title": "OpenStax Anatomy and Physiology 2e, chapter 'The Reproductive System'",
+          "url": "https://openstax.org/details/books/anatomy-and-physiology-2e"
+        },
+        {
+          "title": "Terminologia Anatomica, 2nd edition (FIPAT, 2019)",
+          "url": "https://fipat.library.dal.ca/ta2/"
+        }
+      ],
+      "reviewStatus": "draft"
+    },
+    "ovarian_lig_r": {
+      "title": "Right ligament of ovary",
+      "everydayName": "Ligament linking ovary and womb (right)",
+      "synonyms": [
+        "ovarian ligament",
+        "proper ligament of ovary",
+        "utero-ovarian ligament"
+      ],
+      "whatItDoes": "A short cord that ties the ovary to the uterus.",
+      "whereItIs": "Between the lower end of the right ovary and the right side of the uterus, just below the uterine tube.",
+      "references": [
+        {
+          "title": "OpenStax Anatomy and Physiology 2e, chapter 'The Reproductive System'",
+          "url": "https://openstax.org/details/books/anatomy-and-physiology-2e"
+        },
+        {
+          "title": "Terminologia Anatomica, 2nd edition (FIPAT, 2019)",
+          "url": "https://fipat.library.dal.ca/ta2/"
+        }
+      ],
+      "reviewStatus": "draft"
+    },
+    "suspensory_lig_ovary_l": {
+      "title": "Left suspensory ligament of ovary",
+      "everydayName": "Ligament from ovary to side wall (left)",
+      "synonyms": [
+        "infundibulopelvic ligament"
+      ],
+      "whatItDoes": "A fold that hangs the ovary from the side wall of the pelvis. The ovarian artery and vein run inside it.",
+      "whereItIs": "From the upper end of the left ovary to the left side wall of the pelvis.",
+      "references": [
+        {
+          "title": "OpenStax Anatomy and Physiology 2e, chapter 'The Reproductive System'",
+          "url": "https://openstax.org/details/books/anatomy-and-physiology-2e"
+        },
+        {
+          "title": "Terminologia Anatomica, 2nd edition (FIPAT, 2019)",
+          "url": "https://fipat.library.dal.ca/ta2/"
+        }
+      ],
+      "reviewStatus": "draft"
+    },
+    "suspensory_lig_ovary_r": {
+      "title": "Right suspensory ligament of ovary",
+      "everydayName": "Ligament from ovary to side wall (right)",
+      "synonyms": [
+        "infundibulopelvic ligament"
+      ],
+      "whatItDoes": "A fold that hangs the ovary from the side wall of the pelvis. The ovarian artery and vein run inside it.",
+      "whereItIs": "From the upper end of the right ovary to the right side wall of the pelvis.",
+      "references": [
+        {
+          "title": "OpenStax Anatomy and Physiology 2e, chapter 'The Reproductive System'",
+          "url": "https://openstax.org/details/books/anatomy-and-physiology-2e"
+        },
+        {
+          "title": "Terminologia Anatomica, 2nd edition (FIPAT, 2019)",
+          "url": "https://fipat.library.dal.ca/ta2/"
+        }
+      ],
+      "reviewStatus": "draft"
+    },
+    "uterosacral_lig_l": {
+      "title": "Left uterosacral ligament",
+      "everydayName": "Ligament from cervix to sacrum (left)",
+      "synonyms": [
+        "sacro-uterine ligament",
+        "rectouterine ligament"
+      ],
+      "whatItDoes": "A band that pulls the cervix backward and helps support the uterus and the top of the vagina.",
+      "whereItIs": "From the back of the cervix, around the side of the rectum, to the front of the sacrum on the left side.",
+      "references": [
+        {
+          "title": "OpenStax Anatomy and Physiology 2e, chapter 'The Reproductive System'",
+          "url": "https://openstax.org/details/books/anatomy-and-physiology-2e"
+        },
+        {
+          "title": "Terminologia Anatomica, 2nd edition (FIPAT, 2019)",
+          "url": "https://fipat.library.dal.ca/ta2/"
+        }
+      ],
+      "reviewStatus": "draft"
+    },
+    "uterosacral_lig_r": {
+      "title": "Right uterosacral ligament",
+      "everydayName": "Ligament from cervix to sacrum (right)",
+      "synonyms": [
+        "sacro-uterine ligament",
+        "rectouterine ligament"
+      ],
+      "whatItDoes": "A band that pulls the cervix backward and helps support the uterus and the top of the vagina.",
+      "whereItIs": "From the back of the cervix, around the side of the rectum, to the front of the sacrum on the right side.",
+      "references": [
+        {
+          "title": "OpenStax Anatomy and Physiology 2e, chapter 'The Reproductive System'",
+          "url": "https://openstax.org/details/books/anatomy-and-physiology-2e"
+        },
+        {
+          "title": "Terminologia Anatomica, 2nd edition (FIPAT, 2019)",
+          "url": "https://fipat.library.dal.ca/ta2/"
+        }
+      ],
+      "reviewStatus": "draft"
+    },
+    "cardinal_lig_l": {
+      "title": "Left cardinal ligament",
+      "everydayName": "Side support of the cervix (left)",
+      "synonyms": [
+        "transverse cervical ligament",
+        "Mackenrodt's ligament"
+      ],
+      "whatItDoes": "A thick band of connective tissue that is one of the main supports of the cervix and upper vagina.",
+      "whereItIs": "From the left side of the cervix and upper vagina to the left side wall of the pelvis, at the base of the broad ligament.",
+      "references": [
+        {
+          "title": "OpenStax Anatomy and Physiology 2e, chapter 'The Reproductive System'",
+          "url": "https://openstax.org/details/books/anatomy-and-physiology-2e"
+        },
+        {
+          "title": "Terminologia Anatomica, 2nd edition (FIPAT, 2019)",
+          "url": "https://fipat.library.dal.ca/ta2/"
+        }
+      ],
+      "reviewStatus": "draft"
+    },
+    "cardinal_lig_r": {
+      "title": "Right cardinal ligament",
+      "everydayName": "Side support of the cervix (right)",
+      "synonyms": [
+        "transverse cervical ligament",
+        "Mackenrodt's ligament"
+      ],
+      "whatItDoes": "A thick band of connective tissue that is one of the main supports of the cervix and upper vagina.",
+      "whereItIs": "From the right side of the cervix and upper vagina to the right side wall of the pelvis, at the base of the broad ligament.",
+      "references": [
+        {
+          "title": "OpenStax Anatomy and Physiology 2e, chapter 'The Reproductive System'",
+          "url": "https://openstax.org/details/books/anatomy-and-physiology-2e"
+        },
+        {
+          "title": "Terminologia Anatomica, 2nd edition (FIPAT, 2019)",
+          "url": "https://fipat.library.dal.ca/ta2/"
+        }
+      ],
+      "reviewStatus": "draft"
+    },
+    "levator_ani_l": {
+      "title": "Left levator ani",
+      "everydayName": "Main pelvic floor muscle (left)",
+      "synonyms": [
+        "pelvic floor",
+        "pelvic diaphragm"
+      ],
+      "whatItDoes": "A thin sheet of muscle that forms most of the pelvic floor. It holds up the pelvic organs and helps control the bladder and bowel.",
+      "whereItIs": "Like the left half of a hammock across the bottom of the pelvis, from the pubis and side wall to the coccyx.",
+      "references": [
+        {
+          "title": "OpenStax Anatomy and Physiology 2e, chapter 'The Muscular System'",
+          "url": "https://openstax.org/details/books/anatomy-and-physiology-2e"
+        },
+        {
+          "title": "Terminologia Anatomica, 2nd edition (FIPAT, 2019)",
+          "url": "https://fipat.library.dal.ca/ta2/"
+        }
+      ],
+      "reviewStatus": "draft",
+      "pronunciation": "leh-VAY-tor AY-nye"
+    },
+    "levator_ani_r": {
+      "title": "Right levator ani",
+      "everydayName": "Main pelvic floor muscle (right)",
+      "synonyms": [
+        "pelvic floor",
+        "pelvic diaphragm"
+      ],
+      "whatItDoes": "A thin sheet of muscle that forms most of the pelvic floor. It holds up the pelvic organs and helps control the bladder and bowel.",
+      "whereItIs": "Like the right half of a hammock across the bottom of the pelvis, from the pubis and side wall to the coccyx.",
+      "references": [
+        {
+          "title": "OpenStax Anatomy and Physiology 2e, chapter 'The Muscular System'",
+          "url": "https://openstax.org/details/books/anatomy-and-physiology-2e"
+        },
+        {
+          "title": "Terminologia Anatomica, 2nd edition (FIPAT, 2019)",
+          "url": "https://fipat.library.dal.ca/ta2/"
+        }
+      ],
+      "reviewStatus": "draft",
+      "pronunciation": "leh-VAY-tor AY-nye"
+    },
+    "pubococcygeus_l": {
+      "title": "Left pubococcygeus",
+      "everydayName": "Front part of the pelvic floor (left)",
+      "synonyms": [
+        "PC muscle"
+      ],
+      "whatItDoes": "Part of the levator ani. It supports the pelvic organs and tightens around the vagina, urethra and anus.",
+      "whereItIs": "From the back of the pubic bone back toward the coccyx on the left side, beside the vagina.",
+      "references": [
+        {
+          "title": "OpenStax Anatomy and Physiology 2e, chapter 'The Muscular System'",
+          "url": "https://openstax.org/details/books/anatomy-and-physiology-2e"
+        },
+        {
+          "title": "Terminologia Anatomica, 2nd edition (FIPAT, 2019)",
+          "url": "https://fipat.library.dal.ca/ta2/"
+        }
+      ],
+      "reviewStatus": "draft",
+      "pronunciation": "PYOO-boh-kok-SIJ-ee-us"
+    },
+    "pubococcygeus_r": {
+      "title": "Right pubococcygeus",
+      "everydayName": "Front part of the pelvic floor (right)",
+      "synonyms": [
+        "PC muscle"
+      ],
+      "whatItDoes": "Part of the levator ani. It supports the pelvic organs and tightens around the vagina, urethra and anus.",
+      "whereItIs": "From the back of the pubic bone back toward the coccyx on the right side, beside the vagina.",
+      "references": [
+        {
+          "title": "OpenStax Anatomy and Physiology 2e, chapter 'The Muscular System'",
+          "url": "https://openstax.org/details/books/anatomy-and-physiology-2e"
+        },
+        {
+          "title": "Terminologia Anatomica, 2nd edition (FIPAT, 2019)",
+          "url": "https://fipat.library.dal.ca/ta2/"
+        }
+      ],
+      "reviewStatus": "draft",
+      "pronunciation": "PYOO-boh-kok-SIJ-ee-us"
+    },
+    "puborectalis_l": {
+      "title": "Left puborectalis",
+      "everydayName": "Sling muscle around the rectum (left)",
+      "synonyms": [
+        "puboanalis"
+      ],
+      "whatItDoes": "Part of the levator ani. It loops around the back of the rectum and pulls it forward, which helps hold in stool.",
+      "whereItIs": "From the back of the pubic bone on the left side, looping behind the junction of the rectum and anal canal to meet the other side.",
+      "references": [
+        {
+          "title": "OpenStax Anatomy and Physiology 2e, chapter 'The Muscular System'",
+          "url": "https://openstax.org/details/books/anatomy-and-physiology-2e"
+        },
+        {
+          "title": "Terminologia Anatomica, 2nd edition (FIPAT, 2019)",
+          "url": "https://fipat.library.dal.ca/ta2/"
+        }
+      ],
+      "reviewStatus": "draft"
+    },
+    "puborectalis_r": {
+      "title": "Right puborectalis",
+      "everydayName": "Sling muscle around the rectum (right)",
+      "synonyms": [
+        "puboanalis"
+      ],
+      "whatItDoes": "Part of the levator ani. It loops around the back of the rectum and pulls it forward, which helps hold in stool.",
+      "whereItIs": "From the back of the pubic bone on the right side, looping behind the junction of the rectum and anal canal to meet the other side.",
+      "references": [
+        {
+          "title": "OpenStax Anatomy and Physiology 2e, chapter 'The Muscular System'",
+          "url": "https://openstax.org/details/books/anatomy-and-physiology-2e"
+        },
+        {
+          "title": "Terminologia Anatomica, 2nd edition (FIPAT, 2019)",
+          "url": "https://fipat.library.dal.ca/ta2/"
+        }
+      ],
+      "reviewStatus": "draft"
+    },
+    "iliococcygeus_l": {
+      "title": "Left iliococcygeus",
+      "everydayName": "Back part of the pelvic floor (left)",
+      "synonyms": [],
+      "whatItDoes": "The thin back part of the levator ani. It forms a shelf that supports the pelvic organs.",
+      "whereItIs": "From the side wall of the pelvis on the left side back to the coccyx.",
+      "references": [
+        {
+          "title": "OpenStax Anatomy and Physiology 2e, chapter 'The Muscular System'",
+          "url": "https://openstax.org/details/books/anatomy-and-physiology-2e"
+        },
+        {
+          "title": "Terminologia Anatomica, 2nd edition (FIPAT, 2019)",
+          "url": "https://fipat.library.dal.ca/ta2/"
+        }
+      ],
+      "reviewStatus": "draft"
+    },
+    "iliococcygeus_r": {
+      "title": "Right iliococcygeus",
+      "everydayName": "Back part of the pelvic floor (right)",
+      "synonyms": [],
+      "whatItDoes": "The thin back part of the levator ani. It forms a shelf that supports the pelvic organs.",
+      "whereItIs": "From the side wall of the pelvis on the right side back to the coccyx.",
+      "references": [
+        {
+          "title": "OpenStax Anatomy and Physiology 2e, chapter 'The Muscular System'",
+          "url": "https://openstax.org/details/books/anatomy-and-physiology-2e"
+        },
+        {
+          "title": "Terminologia Anatomica, 2nd edition (FIPAT, 2019)",
+          "url": "https://fipat.library.dal.ca/ta2/"
+        }
+      ],
+      "reviewStatus": "draft"
+    },
+    "coccygeus_l": {
+      "title": "Left coccygeus",
+      "everydayName": "Back corner muscle of the pelvic floor (left)",
+      "synonyms": [
+        "ischiococcygeus"
+      ],
+      "whatItDoes": "A small muscle that completes the back of the pelvic floor and supports the coccyx.",
+      "whereItIs": "At the back of the pelvic floor on the left side, from the ischial spine to the side of the sacrum and coccyx.",
+      "references": [
+        {
+          "title": "OpenStax Anatomy and Physiology 2e, chapter 'The Muscular System'",
+          "url": "https://openstax.org/details/books/anatomy-and-physiology-2e"
+        },
+        {
+          "title": "Terminologia Anatomica, 2nd edition (FIPAT, 2019)",
+          "url": "https://fipat.library.dal.ca/ta2/"
+        }
+      ],
+      "reviewStatus": "draft"
+    },
+    "coccygeus_r": {
+      "title": "Right coccygeus",
+      "everydayName": "Back corner muscle of the pelvic floor (right)",
+      "synonyms": [
+        "ischiococcygeus"
+      ],
+      "whatItDoes": "A small muscle that completes the back of the pelvic floor and supports the coccyx.",
+      "whereItIs": "At the back of the pelvic floor on the right side, from the ischial spine to the side of the sacrum and coccyx.",
+      "references": [
+        {
+          "title": "OpenStax Anatomy and Physiology 2e, chapter 'The Muscular System'",
+          "url": "https://openstax.org/details/books/anatomy-and-physiology-2e"
+        },
+        {
+          "title": "Terminologia Anatomica, 2nd edition (FIPAT, 2019)",
+          "url": "https://fipat.library.dal.ca/ta2/"
+        }
+      ],
+      "reviewStatus": "draft"
+    },
+    "tendinous_arch_levator_l": {
+      "title": "Left tendinous arch of levator ani",
+      "everydayName": "Anchor line of the pelvic floor (left)",
+      "synonyms": [
+        "arcus tendineus levator ani"
+      ],
+      "whatItDoes": "A thickened band of tissue on the side wall of the pelvis. Part of the levator ani hangs from it.",
+      "whereItIs": "Along the left side wall of the pelvis, over the obturator internus muscle, from the pubis to the ischial spine.",
+      "references": [
+        {
+          "title": "OpenStax Anatomy and Physiology 2e, chapter 'The Muscular System'",
+          "url": "https://openstax.org/details/books/anatomy-and-physiology-2e"
+        },
+        {
+          "title": "Terminologia Anatomica, 2nd edition (FIPAT, 2019)",
+          "url": "https://fipat.library.dal.ca/ta2/"
+        }
+      ],
+      "reviewStatus": "draft"
+    },
+    "tendinous_arch_levator_r": {
+      "title": "Right tendinous arch of levator ani",
+      "everydayName": "Anchor line of the pelvic floor (right)",
+      "synonyms": [
+        "arcus tendineus levator ani"
+      ],
+      "whatItDoes": "A thickened band of tissue on the side wall of the pelvis. Part of the levator ani hangs from it.",
+      "whereItIs": "Along the right side wall of the pelvis, over the obturator internus muscle, from the pubis to the ischial spine.",
+      "references": [
+        {
+          "title": "OpenStax Anatomy and Physiology 2e, chapter 'The Muscular System'",
+          "url": "https://openstax.org/details/books/anatomy-and-physiology-2e"
+        },
+        {
+          "title": "Terminologia Anatomica, 2nd edition (FIPAT, 2019)",
+          "url": "https://fipat.library.dal.ca/ta2/"
+        }
+      ],
+      "reviewStatus": "draft"
+    },
+    "obturator_internus_l": {
+      "title": "Left obturator internus",
+      "everydayName": "Inner hip rotator muscle (left)",
+      "synonyms": [],
+      "whatItDoes": "A fan-shaped muscle that turns the thigh outward. Its inner face forms part of the side wall of the pelvis.",
+      "whereItIs": "Lining the inside of the left side wall of the pelvis, then passing out to the top of the femur.",
+      "references": [
+        {
+          "title": "OpenStax Anatomy and Physiology 2e, chapter 'The Muscular System'",
+          "url": "https://openstax.org/details/books/anatomy-and-physiology-2e"
+        },
+        {
+          "title": "Terminologia Anatomica, 2nd edition (FIPAT, 2019)",
+          "url": "https://fipat.library.dal.ca/ta2/"
+        }
+      ],
+      "reviewStatus": "draft"
+    },
+    "obturator_internus_r": {
+      "title": "Right obturator internus",
+      "everydayName": "Inner hip rotator muscle (right)",
+      "synonyms": [],
+      "whatItDoes": "A fan-shaped muscle that turns the thigh outward. Its inner face forms part of the side wall of the pelvis.",
+      "whereItIs": "Lining the inside of the right side wall of the pelvis, then passing out to the top of the femur.",
+      "references": [
+        {
+          "title": "OpenStax Anatomy and Physiology 2e, chapter 'The Muscular System'",
+          "url": "https://openstax.org/details/books/anatomy-and-physiology-2e"
+        },
+        {
+          "title": "Terminologia Anatomica, 2nd edition (FIPAT, 2019)",
+          "url": "https://fipat.library.dal.ca/ta2/"
+        }
+      ],
+      "reviewStatus": "draft"
+    },
+    "piriformis_l": {
+      "title": "Left piriformis",
+      "everydayName": "Pear-shaped hip muscle (left)",
+      "synonyms": [],
+      "whatItDoes": "A muscle that turns the thigh outward and helps steady the hip joint.",
+      "whereItIs": "From the front of the sacrum, out through the back of the pelvis on the left side, to the top of the femur.",
+      "references": [
+        {
+          "title": "OpenStax Anatomy and Physiology 2e, chapter 'The Muscular System'",
+          "url": "https://openstax.org/details/books/anatomy-and-physiology-2e"
+        },
+        {
+          "title": "Terminologia Anatomica, 2nd edition (FIPAT, 2019)",
+          "url": "https://fipat.library.dal.ca/ta2/"
+        }
+      ],
+      "reviewStatus": "draft",
+      "pronunciation": "pir-ih-FOR-mis"
+    },
+    "piriformis_r": {
+      "title": "Right piriformis",
+      "everydayName": "Pear-shaped hip muscle (right)",
+      "synonyms": [],
+      "whatItDoes": "A muscle that turns the thigh outward and helps steady the hip joint.",
+      "whereItIs": "From the front of the sacrum, out through the back of the pelvis on the right side, to the top of the femur.",
+      "references": [
+        {
+          "title": "OpenStax Anatomy and Physiology 2e, chapter 'The Muscular System'",
+          "url": "https://openstax.org/details/books/anatomy-and-physiology-2e"
+        },
+        {
+          "title": "Terminologia Anatomica, 2nd edition (FIPAT, 2019)",
+          "url": "https://fipat.library.dal.ca/ta2/"
+        }
+      ],
+      "reviewStatus": "draft",
+      "pronunciation": "pir-ih-FOR-mis"
+    },
+    "iliacus_l": {
+      "title": "Left iliacus",
+      "everydayName": "Inner hip-wing muscle (left)",
+      "synonyms": [
+        "iliopsoas"
+      ],
+      "whatItDoes": "A large, flat muscle that joins the psoas major to bend the hip, for example when lifting the knee.",
+      "whereItIs": "Filling the inner curve of the left ilium.",
+      "references": [
+        {
+          "title": "OpenStax Anatomy and Physiology 2e, chapter 'The Muscular System'",
+          "url": "https://openstax.org/details/books/anatomy-and-physiology-2e"
+        },
+        {
+          "title": "Terminologia Anatomica, 2nd edition (FIPAT, 2019)",
+          "url": "https://fipat.library.dal.ca/ta2/"
+        }
+      ],
+      "reviewStatus": "draft",
+      "pronunciation": "ill-ee-AK-us"
+    },
+    "iliacus_r": {
+      "title": "Right iliacus",
+      "everydayName": "Inner hip-wing muscle (right)",
+      "synonyms": [
+        "iliopsoas"
+      ],
+      "whatItDoes": "A large, flat muscle that joins the psoas major to bend the hip, for example when lifting the knee.",
+      "whereItIs": "Filling the inner curve of the right ilium.",
+      "references": [
+        {
+          "title": "OpenStax Anatomy and Physiology 2e, chapter 'The Muscular System'",
+          "url": "https://openstax.org/details/books/anatomy-and-physiology-2e"
+        },
+        {
+          "title": "Terminologia Anatomica, 2nd edition (FIPAT, 2019)",
+          "url": "https://fipat.library.dal.ca/ta2/"
+        }
+      ],
+      "reviewStatus": "draft",
+      "pronunciation": "ill-ee-AK-us"
+    },
+    "psoas_major_l": {
+      "title": "Left psoas major",
+      "everydayName": "Long hip-bending muscle (left)",
+      "synonyms": [
+        "iliopsoas",
+        "psoas"
+      ],
+      "whatItDoes": "A long muscle that bends the hip and helps steady the lower back.",
+      "whereItIs": "Beside the lower spine on the left side, running down over the rim of the pelvis to the top of the femur. Only its lower part is shown.",
+      "references": [
+        {
+          "title": "OpenStax Anatomy and Physiology 2e, chapter 'The Muscular System'",
+          "url": "https://openstax.org/details/books/anatomy-and-physiology-2e"
+        },
+        {
+          "title": "Terminologia Anatomica, 2nd edition (FIPAT, 2019)",
+          "url": "https://fipat.library.dal.ca/ta2/"
+        }
+      ],
+      "reviewStatus": "draft",
+      "pronunciation": "SO-az"
+    },
+    "psoas_major_r": {
+      "title": "Right psoas major",
+      "everydayName": "Long hip-bending muscle (right)",
+      "synonyms": [
+        "iliopsoas",
+        "psoas"
+      ],
+      "whatItDoes": "A long muscle that bends the hip and helps steady the lower back.",
+      "whereItIs": "Beside the lower spine on the right side, running down over the rim of the pelvis to the top of the femur. Only its lower part is shown.",
+      "references": [
+        {
+          "title": "OpenStax Anatomy and Physiology 2e, chapter 'The Muscular System'",
+          "url": "https://openstax.org/details/books/anatomy-and-physiology-2e"
+        },
+        {
+          "title": "Terminologia Anatomica, 2nd edition (FIPAT, 2019)",
+          "url": "https://fipat.library.dal.ca/ta2/"
+        }
+      ],
+      "reviewStatus": "draft",
+      "pronunciation": "SO-az"
+    },
+    "external_anal_sphincter": {
+      "title": "External anal sphincter",
+      "everydayName": "Outer ring muscle of the anus",
+      "synonyms": [
+        "anal sphincter"
+      ],
+      "whatItDoes": "A ring of muscle around the anal canal that you can tighten on purpose to hold in stool and gas.",
+      "whereItIs": "Around the lower end of the anal canal, just behind the perineal body.",
+      "references": [
+        {
+          "title": "OpenStax Anatomy and Physiology 2e, chapter 'The Digestive System'",
+          "url": "https://openstax.org/details/books/anatomy-and-physiology-2e"
+        },
+        {
+          "title": "Terminologia Anatomica, 2nd edition (FIPAT, 2019)",
+          "url": "https://fipat.library.dal.ca/ta2/"
+        }
+      ],
+      "reviewStatus": "draft",
+      "pronunciation": "SFINK-ter"
+    },
+    "perineal_membrane": {
+      "title": "Perineal membrane",
+      "everydayName": "Sheet across the front of the pelvic outlet",
+      "synonyms": [
+        "urogenital diaphragm"
+      ],
+      "whatItDoes": "A tough sheet of tissue that supports the urethra and vagina from below and gives the external genital muscles a base.",
+      "whereItIs": "Stretched across the gap between the lower pubic bones, just above the external genitals. The urethra and vagina pass through it.",
+      "references": [
+        {
+          "title": "OpenStax Anatomy and Physiology 2e, chapter 'The Muscular System'",
+          "url": "https://openstax.org/details/books/anatomy-and-physiology-2e"
+        },
+        {
+          "title": "Terminologia Anatomica, 2nd edition (FIPAT, 2019)",
+          "url": "https://fipat.library.dal.ca/ta2/"
+        }
+      ],
+      "reviewStatus": "draft"
+    },
+    "superficial_transverse_perineal_l": {
+      "title": "Left superficial transverse perineal muscle",
+      "everydayName": "Small cross muscle of the perineum (left)",
+      "synonyms": [],
+      "whatItDoes": "A thin muscle that helps hold the perineal body steady.",
+      "whereItIs": "From the left sitting bone across to the perineal body, between the vagina and anus.",
+      "references": [
+        {
+          "title": "OpenStax Anatomy and Physiology 2e, chapter 'The Muscular System'",
+          "url": "https://openstax.org/details/books/anatomy-and-physiology-2e"
+        },
+        {
+          "title": "Terminologia Anatomica, 2nd edition (FIPAT, 2019)",
+          "url": "https://fipat.library.dal.ca/ta2/"
+        }
+      ],
+      "reviewStatus": "draft"
+    },
+    "superficial_transverse_perineal_r": {
+      "title": "Right superficial transverse perineal muscle",
+      "everydayName": "Small cross muscle of the perineum (right)",
+      "synonyms": [],
+      "whatItDoes": "A thin muscle that helps hold the perineal body steady.",
+      "whereItIs": "From the right sitting bone across to the perineal body, between the vagina and anus.",
+      "references": [
+        {
+          "title": "OpenStax Anatomy and Physiology 2e, chapter 'The Muscular System'",
+          "url": "https://openstax.org/details/books/anatomy-and-physiology-2e"
+        },
+        {
+          "title": "Terminologia Anatomica, 2nd edition (FIPAT, 2019)",
+          "url": "https://fipat.library.dal.ca/ta2/"
+        }
+      ],
+      "reviewStatus": "draft"
+    },
+    "bulbospongiosus_l": {
+      "title": "Left bulbospongiosus",
+      "everydayName": "Muscle around the vaginal opening (left)",
+      "synonyms": [
+        "bulbocavernosus"
+      ],
+      "whatItDoes": "A thin muscle that narrows the vaginal opening and helps the clitoris fill with blood.",
+      "whereItIs": "Along the left side of the vaginal opening, covering the vestibular bulb, from the perineal body forward to the clitoris.",
+      "references": [
+        {
+          "title": "OpenStax Anatomy and Physiology 2e, chapter 'The Muscular System'",
+          "url": "https://openstax.org/details/books/anatomy-and-physiology-2e"
+        },
+        {
+          "title": "Terminologia Anatomica, 2nd edition (FIPAT, 2019)",
+          "url": "https://fipat.library.dal.ca/ta2/"
+        }
+      ],
+      "reviewStatus": "draft"
+    },
+    "bulbospongiosus_r": {
+      "title": "Right bulbospongiosus",
+      "everydayName": "Muscle around the vaginal opening (right)",
+      "synonyms": [
+        "bulbocavernosus"
+      ],
+      "whatItDoes": "A thin muscle that narrows the vaginal opening and helps the clitoris fill with blood.",
+      "whereItIs": "Along the right side of the vaginal opening, covering the vestibular bulb, from the perineal body forward to the clitoris.",
+      "references": [
+        {
+          "title": "OpenStax Anatomy and Physiology 2e, chapter 'The Muscular System'",
+          "url": "https://openstax.org/details/books/anatomy-and-physiology-2e"
+        },
+        {
+          "title": "Terminologia Anatomica, 2nd edition (FIPAT, 2019)",
+          "url": "https://fipat.library.dal.ca/ta2/"
+        }
+      ],
+      "reviewStatus": "draft"
+    },
+    "ischiocavernosus_l": {
+      "title": "Left ischiocavernosus",
+      "everydayName": "Muscle over the clitoris leg (left)",
+      "synonyms": [],
+      "whatItDoes": "A small muscle that covers one leg (crus) of the clitoris and helps it stay filled with blood.",
+      "whereItIs": "Along the lower edge of the left pubic arch, covering the left crus of the clitoris.",
+      "references": [
+        {
+          "title": "OpenStax Anatomy and Physiology 2e, chapter 'The Muscular System'",
+          "url": "https://openstax.org/details/books/anatomy-and-physiology-2e"
+        },
+        {
+          "title": "Terminologia Anatomica, 2nd edition (FIPAT, 2019)",
+          "url": "https://fipat.library.dal.ca/ta2/"
+        }
+      ],
+      "reviewStatus": "draft"
+    },
+    "ischiocavernosus_r": {
+      "title": "Right ischiocavernosus",
+      "everydayName": "Muscle over the clitoris leg (right)",
+      "synonyms": [],
+      "whatItDoes": "A small muscle that covers one leg (crus) of the clitoris and helps it stay filled with blood.",
+      "whereItIs": "Along the lower edge of the right pubic arch, covering the right crus of the clitoris.",
+      "references": [
+        {
+          "title": "OpenStax Anatomy and Physiology 2e, chapter 'The Muscular System'",
+          "url": "https://openstax.org/details/books/anatomy-and-physiology-2e"
+        },
+        {
+          "title": "Terminologia Anatomica, 2nd edition (FIPAT, 2019)",
+          "url": "https://fipat.library.dal.ca/ta2/"
+        }
+      ],
+      "reviewStatus": "draft"
+    },
+    "uterus": {
+      "title": "Uterus",
+      "everydayName": "Womb",
+      "synonyms": [
+        "womb"
+      ],
+      "whatItDoes": "A hollow, muscular organ. Each month its lining thickens and is shed as a period if no pregnancy starts. During pregnancy a baby grows inside it.",
+      "whereItIs": "In the middle of the pelvis, behind the bladder and in front of the rectum. It usually tips forward over the bladder.",
+      "references": [
+        {
+          "title": "OpenStax Anatomy and Physiology 2e, chapter 'The Reproductive System'",
+          "url": "https://openstax.org/details/books/anatomy-and-physiology-2e"
+        },
+        {
+          "title": "Terminologia Anatomica, 2nd edition (FIPAT, 2019)",
+          "url": "https://fipat.library.dal.ca/ta2/"
+        }
+      ],
+      "reviewStatus": "draft",
+      "pronunciation": "YOO-ter-us",
+      "funFact": "Before any pregnancy it is about the size and shape of an upside-down pear."
+    },
+    "uterus_fundus": {
+      "title": "Fundus of uterus",
+      "everydayName": "Top of the womb",
+      "synonyms": [
+        "uterine fundus"
+      ],
+      "whatItDoes": "The rounded top of the uterus. During pregnancy health workers measure its height to follow the baby's growth.",
+      "whereItIs": "The highest part of the uterus, above the points where the two uterine tubes join it.",
+      "references": [
+        {
+          "title": "OpenStax Anatomy and Physiology 2e, chapter 'The Reproductive System'",
+          "url": "https://openstax.org/details/books/anatomy-and-physiology-2e"
+        },
+        {
+          "title": "Terminologia Anatomica, 2nd edition (FIPAT, 2019)",
+          "url": "https://fipat.library.dal.ca/ta2/"
+        }
+      ],
+      "reviewStatus": "draft"
+    },
+    "uterus_body": {
+      "title": "Body of uterus",
+      "everydayName": "Main part of the womb",
+      "synonyms": [
+        "corpus uteri",
+        "womb"
+      ],
+      "whatItDoes": "The main part of the uterus. Its thick muscle wall stretches as a baby grows and squeezes during birth.",
+      "whereItIs": "In the middle of the pelvis, between the fundus above and the cervix below, behind the bladder.",
+      "references": [
+        {
+          "title": "OpenStax Anatomy and Physiology 2e, chapter 'The Reproductive System'",
+          "url": "https://openstax.org/details/books/anatomy-and-physiology-2e"
+        },
+        {
+          "title": "Terminologia Anatomica, 2nd edition (FIPAT, 2019)",
+          "url": "https://fipat.library.dal.ca/ta2/"
+        }
+      ],
+      "reviewStatus": "draft"
+    },
+    "uterus_cervix": {
+      "title": "Cervix",
+      "everydayName": "Neck of the womb",
+      "synonyms": [
+        "cervix uteri",
+        "neck of uterus"
+      ],
+      "whatItDoes": "The narrow lower end of the uterus. It lets period blood out and sperm in, and it opens wide during birth.",
+      "whereItIs": "At the bottom of the uterus. Its lower end sticks into the top of the vagina.",
+      "references": [
+        {
+          "title": "OpenStax Anatomy and Physiology 2e, chapter 'The Reproductive System'",
+          "url": "https://openstax.org/details/books/anatomy-and-physiology-2e"
+        },
+        {
+          "title": "Terminologia Anatomica, 2nd edition (FIPAT, 2019)",
+          "url": "https://fipat.library.dal.ca/ta2/"
+        }
+      ],
+      "reviewStatus": "draft",
+      "pronunciation": "SER-viks"
+    },
+    "fallopian_tube_l": {
+      "title": "Left uterine tube",
+      "everydayName": "Fallopian tube (egg tube) (left)",
+      "synonyms": [
+        "fallopian tube",
+        "oviduct",
+        "salpinx",
+        "egg tube"
+      ],
+      "whatItDoes": "A thin tube that catches the egg from the ovary and carries it toward the uterus. It has four parts: fimbriae, infundibulum, ampulla and isthmus.",
+      "whereItIs": "From the upper left corner of the uterus, curving out to the left ovary.",
+      "references": [
+        {
+          "title": "OpenStax Anatomy and Physiology 2e, chapter 'The Reproductive System'",
+          "url": "https://openstax.org/details/books/anatomy-and-physiology-2e"
+        },
+        {
+          "title": "Terminologia Anatomica, 2nd edition (FIPAT, 2019)",
+          "url": "https://fipat.library.dal.ca/ta2/"
+        }
+      ],
+      "reviewStatus": "draft"
+    },
+    "fallopian_tube_r": {
+      "title": "Right uterine tube",
+      "everydayName": "Fallopian tube (egg tube) (right)",
+      "synonyms": [
+        "fallopian tube",
+        "oviduct",
+        "salpinx",
+        "egg tube"
+      ],
+      "whatItDoes": "A thin tube that catches the egg from the ovary and carries it toward the uterus. It has four parts: fimbriae, infundibulum, ampulla and isthmus.",
+      "whereItIs": "From the upper right corner of the uterus, curving out to the right ovary.",
+      "references": [
+        {
+          "title": "OpenStax Anatomy and Physiology 2e, chapter 'The Reproductive System'",
+          "url": "https://openstax.org/details/books/anatomy-and-physiology-2e"
+        },
+        {
+          "title": "Terminologia Anatomica, 2nd edition (FIPAT, 2019)",
+          "url": "https://fipat.library.dal.ca/ta2/"
+        }
+      ],
+      "reviewStatus": "draft"
+    },
+    "ovary_l": {
+      "title": "Left ovary",
+      "everydayName": "Ovary (left)",
+      "synonyms": [
+        "female gonad"
+      ],
+      "whatItDoes": "Makes eggs and the hormones oestrogen and progesterone. Usually one egg is released each month.",
+      "whereItIs": "On the left side wall of the pelvis, beside the uterus and close to the open end of the uterine tube.",
+      "references": [
+        {
+          "title": "OpenStax Anatomy and Physiology 2e, chapter 'The Reproductive System'",
+          "url": "https://openstax.org/details/books/anatomy-and-physiology-2e"
+        },
+        {
+          "title": "Terminologia Anatomica, 2nd edition (FIPAT, 2019)",
+          "url": "https://fipat.library.dal.ca/ta2/"
+        }
+      ],
+      "reviewStatus": "draft",
+      "pronunciation": "OH-vuh-ree",
+      "funFact": "About the size of an almond."
+    },
+    "ovary_r": {
+      "title": "Right ovary",
+      "everydayName": "Ovary (right)",
+      "synonyms": [
+        "female gonad"
+      ],
+      "whatItDoes": "Makes eggs and the hormones oestrogen and progesterone. Usually one egg is released each month.",
+      "whereItIs": "On the right side wall of the pelvis, beside the uterus and close to the open end of the uterine tube.",
+      "references": [
+        {
+          "title": "OpenStax Anatomy and Physiology 2e, chapter 'The Reproductive System'",
+          "url": "https://openstax.org/details/books/anatomy-and-physiology-2e"
+        },
+        {
+          "title": "Terminologia Anatomica, 2nd edition (FIPAT, 2019)",
+          "url": "https://fipat.library.dal.ca/ta2/"
+        }
+      ],
+      "reviewStatus": "draft",
+      "pronunciation": "OH-vuh-ree",
+      "funFact": "About the size of an almond."
+    },
+    "vagina": {
+      "title": "Vagina",
+      "everydayName": "Vagina",
+      "synonyms": [
+        "birth canal"
+      ],
+      "whatItDoes": "A stretchy, muscular tube from the cervix to the outside of the body. Period blood leaves through it, and it is the birth canal.",
+      "whereItIs": "Between the bladder and urethra in front and the rectum behind. It runs down and forward from the cervix to the vaginal opening.",
+      "references": [
+        {
+          "title": "OpenStax Anatomy and Physiology 2e, chapter 'The Reproductive System'",
+          "url": "https://openstax.org/details/books/anatomy-and-physiology-2e"
+        },
+        {
+          "title": "Terminologia Anatomica, 2nd edition (FIPAT, 2019)",
+          "url": "https://fipat.library.dal.ca/ta2/"
+        }
+      ],
+      "reviewStatus": "draft",
+      "pronunciation": "vuh-JY-nuh"
+    },
+    "vulva": {
+      "title": "Vulva",
+      "everydayName": "External genitals",
+      "synonyms": [
+        "external genitalia",
+        "pudendum"
+      ],
+      "whatItDoes": "The outer genital parts. They protect the openings of the urethra and vagina.",
+      "whereItIs": "Below the pubic bone, between the thighs, at the front of the perineum.",
+      "references": [
+        {
+          "title": "OpenStax Anatomy and Physiology 2e, chapter 'The Reproductive System'",
+          "url": "https://openstax.org/details/books/anatomy-and-physiology-2e"
+        },
+        {
+          "title": "Terminologia Anatomica, 2nd edition (FIPAT, 2019)",
+          "url": "https://fipat.library.dal.ca/ta2/"
+        }
+      ],
+      "reviewStatus": "draft",
+      "pronunciation": "VUL-vuh"
+    },
+    "labium_majus_l": {
+      "title": "Left labium majus",
+      "everydayName": "Outer lip (left)",
+      "synonyms": [
+        "labia majora",
+        "outer labia"
+      ],
+      "whatItDoes": "A fold of skin and fat that covers and protects the inner parts of the vulva.",
+      "whereItIs": "The left outer fold of the vulva, running from the pubic mound back toward the perineum.",
+      "references": [
+        {
+          "title": "OpenStax Anatomy and Physiology 2e, chapter 'The Reproductive System'",
+          "url": "https://openstax.org/details/books/anatomy-and-physiology-2e"
+        },
+        {
+          "title": "Terminologia Anatomica, 2nd edition (FIPAT, 2019)",
+          "url": "https://fipat.library.dal.ca/ta2/"
+        }
+      ],
+      "reviewStatus": "draft",
+      "pronunciation": "LAY-bee-um MAY-jus"
+    },
+    "labium_majus_r": {
+      "title": "Right labium majus",
+      "everydayName": "Outer lip (right)",
+      "synonyms": [
+        "labia majora",
+        "outer labia"
+      ],
+      "whatItDoes": "A fold of skin and fat that covers and protects the inner parts of the vulva.",
+      "whereItIs": "The right outer fold of the vulva, running from the pubic mound back toward the perineum.",
+      "references": [
+        {
+          "title": "OpenStax Anatomy and Physiology 2e, chapter 'The Reproductive System'",
+          "url": "https://openstax.org/details/books/anatomy-and-physiology-2e"
+        },
+        {
+          "title": "Terminologia Anatomica, 2nd edition (FIPAT, 2019)",
+          "url": "https://fipat.library.dal.ca/ta2/"
+        }
+      ],
+      "reviewStatus": "draft",
+      "pronunciation": "LAY-bee-um MAY-jus"
+    },
+    "labium_minus_l": {
+      "title": "Left labium minus",
+      "everydayName": "Inner lip (left)",
+      "synonyms": [
+        "labia minora",
+        "inner labia"
+      ],
+      "whatItDoes": "A thin fold of skin without fat. It surrounds the space into which the urethra and vagina open.",
+      "whereItIs": "Inside the left labium majus, on the left side of the urethral and vaginal openings.",
+      "references": [
+        {
+          "title": "OpenStax Anatomy and Physiology 2e, chapter 'The Reproductive System'",
+          "url": "https://openstax.org/details/books/anatomy-and-physiology-2e"
+        },
+        {
+          "title": "Terminologia Anatomica, 2nd edition (FIPAT, 2019)",
+          "url": "https://fipat.library.dal.ca/ta2/"
+        }
+      ],
+      "reviewStatus": "draft",
+      "pronunciation": "LAY-bee-um MY-nus",
+      "funFact": "Size and shape vary a lot from person to person."
+    },
+    "labium_minus_r": {
+      "title": "Right labium minus",
+      "everydayName": "Inner lip (right)",
+      "synonyms": [
+        "labia minora",
+        "inner labia"
+      ],
+      "whatItDoes": "A thin fold of skin without fat. It surrounds the space into which the urethra and vagina open.",
+      "whereItIs": "Inside the right labium majus, on the right side of the urethral and vaginal openings.",
+      "references": [
+        {
+          "title": "OpenStax Anatomy and Physiology 2e, chapter 'The Reproductive System'",
+          "url": "https://openstax.org/details/books/anatomy-and-physiology-2e"
+        },
+        {
+          "title": "Terminologia Anatomica, 2nd edition (FIPAT, 2019)",
+          "url": "https://fipat.library.dal.ca/ta2/"
+        }
+      ],
+      "reviewStatus": "draft",
+      "pronunciation": "LAY-bee-um MY-nus",
+      "funFact": "Size and shape vary a lot from person to person."
+    },
+    "vestibular_bulb_l": {
+      "title": "Left bulb of vestibule",
+      "everydayName": "Vestibular bulb (left)",
+      "synonyms": [
+        "vestibular bulb",
+        "clitoral bulb"
+      ],
+      "whatItDoes": "A long pad of spongy tissue that fills with blood during arousal.",
+      "whereItIs": "Deep under the skin on the left side of the vaginal opening, covered by the bulbospongiosus muscle.",
+      "references": [
+        {
+          "title": "OpenStax Anatomy and Physiology 2e, chapter 'The Reproductive System'",
+          "url": "https://openstax.org/details/books/anatomy-and-physiology-2e"
+        },
+        {
+          "title": "Terminologia Anatomica, 2nd edition (FIPAT, 2019)",
+          "url": "https://fipat.library.dal.ca/ta2/"
+        }
+      ],
+      "reviewStatus": "draft"
+    },
+    "vestibular_bulb_r": {
+      "title": "Right bulb of vestibule",
+      "everydayName": "Vestibular bulb (right)",
+      "synonyms": [
+        "vestibular bulb",
+        "clitoral bulb"
+      ],
+      "whatItDoes": "A long pad of spongy tissue that fills with blood during arousal.",
+      "whereItIs": "Deep under the skin on the right side of the vaginal opening, covered by the bulbospongiosus muscle.",
+      "references": [
+        {
+          "title": "OpenStax Anatomy and Physiology 2e, chapter 'The Reproductive System'",
+          "url": "https://openstax.org/details/books/anatomy-and-physiology-2e"
+        },
+        {
+          "title": "Terminologia Anatomica, 2nd edition (FIPAT, 2019)",
+          "url": "https://fipat.library.dal.ca/ta2/"
+        }
+      ],
+      "reviewStatus": "draft"
+    },
+    "clitoris": {
+      "title": "Clitoris",
+      "everydayName": "Clitoris",
+      "synonyms": [],
+      "whatItDoes": "An organ of sexual sensation with a very large number of nerve endings. Most of it lies under the skin.",
+      "whereItIs": "At the front of the vulva, where the inner lips meet, below the pubic bone. Its legs run back along the pubic arch.",
+      "references": [
+        {
+          "title": "OpenStax Anatomy and Physiology 2e, chapter 'The Reproductive System'",
+          "url": "https://openstax.org/details/books/anatomy-and-physiology-2e"
+        },
+        {
+          "title": "Terminologia Anatomica, 2nd edition (FIPAT, 2019)",
+          "url": "https://fipat.library.dal.ca/ta2/"
+        }
+      ],
+      "reviewStatus": "draft",
+      "pronunciation": "KLIT-or-is"
+    },
+    "clitoris_glans": {
+      "title": "Glans of clitoris",
+      "everydayName": "Tip of the clitoris",
+      "synonyms": [
+        "glans clitoridis"
+      ],
+      "whatItDoes": "The small visible tip of the clitoris. It is the most sensitive part.",
+      "whereItIs": "At the front of the vulva, where the inner lips meet, partly covered by a hood of skin.",
+      "references": [
+        {
+          "title": "OpenStax Anatomy and Physiology 2e, chapter 'The Reproductive System'",
+          "url": "https://openstax.org/details/books/anatomy-and-physiology-2e"
+        },
+        {
+          "title": "Terminologia Anatomica, 2nd edition (FIPAT, 2019)",
+          "url": "https://fipat.library.dal.ca/ta2/"
+        }
+      ],
+      "reviewStatus": "draft"
+    },
+    "clitoris_body": {
+      "title": "Body of clitoris",
+      "everydayName": "Shaft of the clitoris",
+      "synonyms": [
+        "corpus clitoridis"
+      ],
+      "whatItDoes": "The short shaft of the clitoris. It contains spongy tissue that fills with blood during arousal.",
+      "whereItIs": "Under the skin above the glans, running up and back toward the pubic bone.",
+      "references": [
+        {
+          "title": "OpenStax Anatomy and Physiology 2e, chapter 'The Reproductive System'",
+          "url": "https://openstax.org/details/books/anatomy-and-physiology-2e"
+        },
+        {
+          "title": "Terminologia Anatomica, 2nd edition (FIPAT, 2019)",
+          "url": "https://fipat.library.dal.ca/ta2/"
+        }
+      ],
+      "reviewStatus": "draft"
+    },
+    "clitoris_crus_l": {
+      "title": "Left crus of clitoris",
+      "everydayName": "Leg of the clitoris (left)",
+      "synonyms": [
+        "crura of clitoris"
+      ],
+      "whatItDoes": "One of two legs of spongy tissue that anchor the clitoris to the pelvis.",
+      "whereItIs": "Along the inner edge of the left pubic arch, under the ischiocavernosus muscle.",
+      "references": [
+        {
+          "title": "OpenStax Anatomy and Physiology 2e, chapter 'The Reproductive System'",
+          "url": "https://openstax.org/details/books/anatomy-and-physiology-2e"
+        },
+        {
+          "title": "Terminologia Anatomica, 2nd edition (FIPAT, 2019)",
+          "url": "https://fipat.library.dal.ca/ta2/"
+        }
+      ],
+      "reviewStatus": "draft",
+      "pronunciation": "KROOS"
+    },
+    "clitoris_crus_r": {
+      "title": "Right crus of clitoris",
+      "everydayName": "Leg of the clitoris (right)",
+      "synonyms": [
+        "crura of clitoris"
+      ],
+      "whatItDoes": "One of two legs of spongy tissue that anchor the clitoris to the pelvis.",
+      "whereItIs": "Along the inner edge of the right pubic arch, under the ischiocavernosus muscle.",
+      "references": [
+        {
+          "title": "OpenStax Anatomy and Physiology 2e, chapter 'The Reproductive System'",
+          "url": "https://openstax.org/details/books/anatomy-and-physiology-2e"
+        },
+        {
+          "title": "Terminologia Anatomica, 2nd edition (FIPAT, 2019)",
+          "url": "https://fipat.library.dal.ca/ta2/"
+        }
+      ],
+      "reviewStatus": "draft",
+      "pronunciation": "KROOS"
+    },
+    "perineal_body": {
+      "title": "Perineal body",
+      "everydayName": "Centre point of the perineum",
+      "synonyms": [
+        "central tendon of perineum"
+      ],
+      "whatItDoes": "A firm knot of tissue where several pelvic floor muscles meet. It supports the pelvic floor and can stretch or tear during childbirth.",
+      "whereItIs": "Between the vaginal opening and the anus, just under the skin.",
+      "references": [
+        {
+          "title": "OpenStax Anatomy and Physiology 2e, chapter 'The Muscular System'",
+          "url": "https://openstax.org/details/books/anatomy-and-physiology-2e"
+        },
+        {
+          "title": "Terminologia Anatomica, 2nd edition (FIPAT, 2019)",
+          "url": "https://fipat.library.dal.ca/ta2/"
+        }
+      ],
+      "reviewStatus": "draft"
+    },
+    "bladder": {
+      "title": "Urinary bladder",
+      "everydayName": "Bladder",
+      "synonyms": [
+        "bladder",
+        "vesica"
+      ],
+      "whatItDoes": "A stretchy muscular bag that stores urine and squeezes it out when you go to the toilet.",
+      "whereItIs": "At the front of the pelvis, just behind the pubic bones and in front of the uterus and vagina.",
+      "references": [
+        {
+          "title": "OpenStax Anatomy and Physiology 2e, chapter 'The Urinary System'",
+          "url": "https://openstax.org/details/books/anatomy-and-physiology-2e"
+        },
+        {
+          "title": "Terminologia Anatomica, 2nd edition (FIPAT, 2019)",
+          "url": "https://fipat.library.dal.ca/ta2/"
+        }
+      ],
+      "reviewStatus": "draft"
+    },
+    "bladder_trigone": {
+      "title": "Trigone of bladder",
+      "everydayName": "Triangle in the bladder floor",
+      "synonyms": [
+        "vesical trigone"
+      ],
+      "whatItDoes": "A smooth triangle on the inside floor of the bladder. Urine enters at its two back corners and leaves at its front corner.",
+      "whereItIs": "On the inner floor of the bladder, between the two ureter openings and the start of the urethra.",
+      "references": [
+        {
+          "title": "OpenStax Anatomy and Physiology 2e, chapter 'The Urinary System'",
+          "url": "https://openstax.org/details/books/anatomy-and-physiology-2e"
+        },
+        {
+          "title": "Terminologia Anatomica, 2nd edition (FIPAT, 2019)",
+          "url": "https://fipat.library.dal.ca/ta2/"
+        }
+      ],
+      "reviewStatus": "draft",
+      "pronunciation": "TRY-gone"
+    },
+    "ureter_l": {
+      "title": "Left ureter",
+      "everydayName": "Tube from kidney to bladder (left)",
+      "synonyms": [],
+      "whatItDoes": "A narrow muscular tube that carries urine from the kidney down to the bladder by squeezing in waves.",
+      "whereItIs": "From the left kidney, down the back wall of the belly, over the pelvic brim and along the side wall of the pelvis to the bladder. Near the cervix it passes under the uterine artery.",
+      "references": [
+        {
+          "title": "OpenStax Anatomy and Physiology 2e, chapter 'The Urinary System'",
+          "url": "https://openstax.org/details/books/anatomy-and-physiology-2e"
+        },
+        {
+          "title": "Terminologia Anatomica, 2nd edition (FIPAT, 2019)",
+          "url": "https://fipat.library.dal.ca/ta2/"
+        }
+      ],
+      "reviewStatus": "draft",
+      "pronunciation": "yoo-REE-ter",
+      "funFact": "About 25 to 30 cm long."
+    },
+    "ureter_r": {
+      "title": "Right ureter",
+      "everydayName": "Tube from kidney to bladder (right)",
+      "synonyms": [],
+      "whatItDoes": "A narrow muscular tube that carries urine from the kidney down to the bladder by squeezing in waves.",
+      "whereItIs": "From the right kidney, down the back wall of the belly, over the pelvic brim and along the side wall of the pelvis to the bladder. Near the cervix it passes under the uterine artery.",
+      "references": [
+        {
+          "title": "OpenStax Anatomy and Physiology 2e, chapter 'The Urinary System'",
+          "url": "https://openstax.org/details/books/anatomy-and-physiology-2e"
+        },
+        {
+          "title": "Terminologia Anatomica, 2nd edition (FIPAT, 2019)",
+          "url": "https://fipat.library.dal.ca/ta2/"
+        }
+      ],
+      "reviewStatus": "draft",
+      "pronunciation": "yoo-REE-ter",
+      "funFact": "About 25 to 30 cm long."
+    },
+    "urethra": {
+      "title": "Urethra",
+      "everydayName": "Urine tube",
+      "synonyms": [
+        "female urethra"
+      ],
+      "whatItDoes": "A short tube that carries urine from the bladder out of the body.",
+      "whereItIs": "From the bottom of the bladder, down in front of the vagina, to its opening in the vulva between the clitoris and the vaginal opening.",
+      "references": [
+        {
+          "title": "OpenStax Anatomy and Physiology 2e, chapter 'The Urinary System'",
+          "url": "https://openstax.org/details/books/anatomy-and-physiology-2e"
+        },
+        {
+          "title": "Terminologia Anatomica, 2nd edition (FIPAT, 2019)",
+          "url": "https://fipat.library.dal.ca/ta2/"
+        }
+      ],
+      "reviewStatus": "draft",
+      "pronunciation": "yoo-REE-thruh",
+      "funFact": "About 4 cm long, much shorter than in males."
+    },
+    "context": {
+      "title": "Kidneys and upper ureters",
+      "everydayName": "Context (kidneys & upper ureters)",
+      "synonyms": [],
+      "whatItDoes": "These organs sit above the pelvis. They are shown faded so you can follow the ureters all the way up.",
+      "whereItIs": "Above the pelvis, against the back wall of the belly, on each side of the spine.",
+      "references": [
+        {
+          "title": "OpenStax Anatomy and Physiology 2e, chapter 'The Urinary System'",
+          "url": "https://openstax.org/details/books/anatomy-and-physiology-2e"
+        },
+        {
+          "title": "Terminologia Anatomica, 2nd edition (FIPAT, 2019)",
+          "url": "https://fipat.library.dal.ca/ta2/"
+        }
+      ],
+      "reviewStatus": "draft"
+    },
+    "kidney_l": {
+      "title": "Left kidney",
+      "everydayName": "Kidney (left)",
+      "synonyms": [
+        "ren"
+      ],
+      "whatItDoes": "Filters the blood to remove waste and extra water, which leave the body as urine.",
+      "whereItIs": "Above the pelvis, high on the back wall of the belly on the left side, partly protected by the lower ribs. Shown faded as context.",
+      "references": [
+        {
+          "title": "OpenStax Anatomy and Physiology 2e, chapter 'The Urinary System'",
+          "url": "https://openstax.org/details/books/anatomy-and-physiology-2e"
+        },
+        {
+          "title": "Terminologia Anatomica, 2nd edition (FIPAT, 2019)",
+          "url": "https://fipat.library.dal.ca/ta2/"
+        }
+      ],
+      "reviewStatus": "draft",
+      "funFact": "About the size of a fist."
+    },
+    "kidney_r": {
+      "title": "Right kidney",
+      "everydayName": "Kidney (right)",
+      "synonyms": [
+        "ren"
+      ],
+      "whatItDoes": "Filters the blood to remove waste and extra water, which leave the body as urine.",
+      "whereItIs": "Above the pelvis, high on the back wall of the belly on the right side, partly protected by the lower ribs. Shown faded as context.",
+      "references": [
+        {
+          "title": "OpenStax Anatomy and Physiology 2e, chapter 'The Urinary System'",
+          "url": "https://openstax.org/details/books/anatomy-and-physiology-2e"
+        },
+        {
+          "title": "Terminologia Anatomica, 2nd edition (FIPAT, 2019)",
+          "url": "https://fipat.library.dal.ca/ta2/"
+        }
+      ],
+      "reviewStatus": "draft",
+      "funFact": "About the size of a fist."
+    },
+    "rectum": {
+      "title": "Rectum",
+      "everydayName": "Rectum",
+      "synonyms": [],
+      "whatItDoes": "The last straight part of the large intestine. It holds stool until it is convenient to empty the bowel.",
+      "whereItIs": "At the back of the pelvis, in front of the sacrum and behind the uterus and vagina.",
+      "references": [
+        {
+          "title": "OpenStax Anatomy and Physiology 2e, chapter 'The Digestive System'",
+          "url": "https://openstax.org/details/books/anatomy-and-physiology-2e"
+        },
+        {
+          "title": "Terminologia Anatomica, 2nd edition (FIPAT, 2019)",
+          "url": "https://fipat.library.dal.ca/ta2/"
+        }
+      ],
+      "reviewStatus": "draft",
+      "pronunciation": "REK-tum"
+    },
+    "sigmoid_colon": {
+      "title": "Sigmoid colon",
+      "everydayName": "S-shaped part of the large intestine",
+      "synonyms": [
+        "sigmoid"
+      ],
+      "whatItDoes": "The S-shaped part of the large intestine. It moves stool down into the rectum.",
+      "whereItIs": "In the lower left part of the belly and upper pelvis, just above the rectum.",
+      "references": [
+        {
+          "title": "OpenStax Anatomy and Physiology 2e, chapter 'The Digestive System'",
+          "url": "https://openstax.org/details/books/anatomy-and-physiology-2e"
+        },
+        {
+          "title": "Terminologia Anatomica, 2nd edition (FIPAT, 2019)",
+          "url": "https://fipat.library.dal.ca/ta2/"
+        }
+      ],
+      "reviewStatus": "draft",
+      "pronunciation": "SIG-moyd"
+    },
+    "anal_canal": {
+      "title": "Anal canal",
+      "everydayName": "Anal canal",
+      "synonyms": [
+        "anus"
+      ],
+      "whatItDoes": "The last few centimetres of the bowel. Two rings of muscle around it keep it closed until you empty your bowel.",
+      "whereItIs": "Below the rectum, passing through the pelvic floor to the anus, behind the vagina.",
+      "references": [
+        {
+          "title": "OpenStax Anatomy and Physiology 2e, chapter 'The Digestive System'",
+          "url": "https://openstax.org/details/books/anatomy-and-physiology-2e"
+        },
+        {
+          "title": "Terminologia Anatomica, 2nd edition (FIPAT, 2019)",
+          "url": "https://fipat.library.dal.ca/ta2/"
+        }
+      ],
+      "reviewStatus": "draft",
+      "pronunciation": "AY-nul"
+    },
+    "small_intestine": {
+      "title": "Small intestine",
+      "everydayName": "Small bowel",
+      "synonyms": [
+        "small bowel",
+        "ileum",
+        "jejunum"
+      ],
+      "whatItDoes": "A long coiled tube where most food is digested and absorbed. Hidden at first so the pelvic organs are easy to see.",
+      "whereItIs": "Coiled in the middle of the belly. Some loops dip down into the pelvis above the uterus and bladder.",
+      "references": [
+        {
+          "title": "OpenStax Anatomy and Physiology 2e, chapter 'The Digestive System'",
+          "url": "https://openstax.org/details/books/anatomy-and-physiology-2e"
+        },
+        {
+          "title": "Terminologia Anatomica, 2nd edition (FIPAT, 2019)",
+          "url": "https://fipat.library.dal.ca/ta2/"
+        }
+      ],
+      "reviewStatus": "draft"
+    },
+    "aorta_terminal": {
+      "title": "Abdominal aorta",
+      "everydayName": "Lower end of the main artery",
+      "synonyms": [
+        "aorta"
+      ],
+      "whatItDoes": "The body's main artery. Its lowest part brings blood from the heart down toward the pelvis and legs.",
+      "whereItIs": "In front of the lower spine, slightly left of the middle, above the pelvis.",
+      "references": [
+        {
+          "title": "OpenStax Anatomy and Physiology 2e, chapter 'The Cardiovascular System: Blood Vessels and Circulation'",
+          "url": "https://openstax.org/details/books/anatomy-and-physiology-2e"
+        },
+        {
+          "title": "Terminologia Anatomica, 2nd edition (FIPAT, 2019)",
+          "url": "https://fipat.library.dal.ca/ta2/"
+        }
+      ],
+      "reviewStatus": "draft",
+      "pronunciation": "ay-OR-tuh"
+    },
+    "aortic_bifurcation": {
+      "title": "Aortic bifurcation",
+      "everydayName": "Where the main artery splits",
+      "synonyms": [
+        "bifurcation of aorta"
+      ],
+      "whatItDoes": "The point where the aorta divides into the two common iliac arteries, one for each side.",
+      "whereItIs": "In front of the lower lumbar spine, around the fourth lumbar vertebra, about level with the belly button.",
+      "references": [
+        {
+          "title": "OpenStax Anatomy and Physiology 2e, chapter 'The Cardiovascular System: Blood Vessels and Circulation'",
+          "url": "https://openstax.org/details/books/anatomy-and-physiology-2e"
+        },
+        {
+          "title": "Terminologia Anatomica, 2nd edition (FIPAT, 2019)",
+          "url": "https://fipat.library.dal.ca/ta2/"
+        }
+      ],
+      "reviewStatus": "draft"
+    },
+    "common_iliac_artery_l": {
+      "title": "Left common iliac artery",
+      "everydayName": "Main artery to the left side of the pelvis and leg",
+      "synonyms": [],
+      "whatItDoes": "Carries blood from the aorta to one side of the pelvis and one leg.",
+      "whereItIs": "From the aortic bifurcation down and out to the left side, ending in front of the sacro-iliac joint where it splits in two.",
+      "references": [
+        {
+          "title": "OpenStax Anatomy and Physiology 2e, chapter 'The Cardiovascular System: Blood Vessels and Circulation'",
+          "url": "https://openstax.org/details/books/anatomy-and-physiology-2e"
+        },
+        {
+          "title": "Terminologia Anatomica, 2nd edition (FIPAT, 2019)",
+          "url": "https://fipat.library.dal.ca/ta2/"
+        }
+      ],
+      "reviewStatus": "draft",
+      "pronunciation": "ILL-ee-ak"
+    },
+    "common_iliac_artery_r": {
+      "title": "Right common iliac artery",
+      "everydayName": "Main artery to the right side of the pelvis and leg",
+      "synonyms": [],
+      "whatItDoes": "Carries blood from the aorta to one side of the pelvis and one leg.",
+      "whereItIs": "From the aortic bifurcation down and out to the right side, ending in front of the sacro-iliac joint where it splits in two.",
+      "references": [
+        {
+          "title": "OpenStax Anatomy and Physiology 2e, chapter 'The Cardiovascular System: Blood Vessels and Circulation'",
+          "url": "https://openstax.org/details/books/anatomy-and-physiology-2e"
+        },
+        {
+          "title": "Terminologia Anatomica, 2nd edition (FIPAT, 2019)",
+          "url": "https://fipat.library.dal.ca/ta2/"
+        }
+      ],
+      "reviewStatus": "draft",
+      "pronunciation": "ILL-ee-ak"
+    },
+    "internal_iliac_artery_l": {
+      "title": "Left internal iliac artery",
+      "everydayName": "Artery of the pelvic organs (left)",
+      "synonyms": [
+        "hypogastric artery"
+      ],
+      "whatItDoes": "The main supply of blood to the pelvic organs, pelvic floor, buttock and external genitals.",
+      "whereItIs": "From the split of the left common iliac artery, down into the pelvis along the side wall.",
+      "references": [
+        {
+          "title": "OpenStax Anatomy and Physiology 2e, chapter 'The Cardiovascular System: Blood Vessels and Circulation'",
+          "url": "https://openstax.org/details/books/anatomy-and-physiology-2e"
+        },
+        {
+          "title": "Terminologia Anatomica, 2nd edition (FIPAT, 2019)",
+          "url": "https://fipat.library.dal.ca/ta2/"
+        }
+      ],
+      "reviewStatus": "draft"
+    },
+    "internal_iliac_artery_r": {
+      "title": "Right internal iliac artery",
+      "everydayName": "Artery of the pelvic organs (right)",
+      "synonyms": [
+        "hypogastric artery"
+      ],
+      "whatItDoes": "The main supply of blood to the pelvic organs, pelvic floor, buttock and external genitals.",
+      "whereItIs": "From the split of the right common iliac artery, down into the pelvis along the side wall.",
+      "references": [
+        {
+          "title": "OpenStax Anatomy and Physiology 2e, chapter 'The Cardiovascular System: Blood Vessels and Circulation'",
+          "url": "https://openstax.org/details/books/anatomy-and-physiology-2e"
+        },
+        {
+          "title": "Terminologia Anatomica, 2nd edition (FIPAT, 2019)",
+          "url": "https://fipat.library.dal.ca/ta2/"
+        }
+      ],
+      "reviewStatus": "draft"
+    },
+    "external_iliac_artery_l": {
+      "title": "Left external iliac artery",
+      "everydayName": "Artery to the leg (left)",
+      "synonyms": [],
+      "whatItDoes": "Carries blood to the leg. After it passes under the inguinal ligament it is called the femoral artery.",
+      "whereItIs": "Along the left rim of the pelvis, from the split of the common iliac artery to the groin.",
+      "references": [
+        {
+          "title": "OpenStax Anatomy and Physiology 2e, chapter 'The Cardiovascular System: Blood Vessels and Circulation'",
+          "url": "https://openstax.org/details/books/anatomy-and-physiology-2e"
+        },
+        {
+          "title": "Terminologia Anatomica, 2nd edition (FIPAT, 2019)",
+          "url": "https://fipat.library.dal.ca/ta2/"
+        }
+      ],
+      "reviewStatus": "draft"
+    },
+    "external_iliac_artery_r": {
+      "title": "Right external iliac artery",
+      "everydayName": "Artery to the leg (right)",
+      "synonyms": [],
+      "whatItDoes": "Carries blood to the leg. After it passes under the inguinal ligament it is called the femoral artery.",
+      "whereItIs": "Along the right rim of the pelvis, from the split of the common iliac artery to the groin.",
+      "references": [
+        {
+          "title": "OpenStax Anatomy and Physiology 2e, chapter 'The Cardiovascular System: Blood Vessels and Circulation'",
+          "url": "https://openstax.org/details/books/anatomy-and-physiology-2e"
+        },
+        {
+          "title": "Terminologia Anatomica, 2nd edition (FIPAT, 2019)",
+          "url": "https://fipat.library.dal.ca/ta2/"
+        }
+      ],
+      "reviewStatus": "draft"
+    },
+    "internal_pudendal_artery_l": {
+      "title": "Left internal pudendal artery",
+      "everydayName": "Artery of the perineum and external genitals (left)",
+      "synonyms": [],
+      "whatItDoes": "Supplies blood to the perineum, the external genitals and the muscles around the anus.",
+      "whereItIs": "From the left internal iliac artery, out of the back of the pelvis and around to the perineum, together with the pudendal nerve.",
+      "references": [
+        {
+          "title": "OpenStax Anatomy and Physiology 2e, chapter 'The Cardiovascular System: Blood Vessels and Circulation'",
+          "url": "https://openstax.org/details/books/anatomy-and-physiology-2e"
+        },
+        {
+          "title": "Terminologia Anatomica, 2nd edition (FIPAT, 2019)",
+          "url": "https://fipat.library.dal.ca/ta2/"
+        }
+      ],
+      "reviewStatus": "draft",
+      "pronunciation": "pyoo-DEN-dul"
+    },
+    "internal_pudendal_artery_r": {
+      "title": "Right internal pudendal artery",
+      "everydayName": "Artery of the perineum and external genitals (right)",
+      "synonyms": [],
+      "whatItDoes": "Supplies blood to the perineum, the external genitals and the muscles around the anus.",
+      "whereItIs": "From the right internal iliac artery, out of the back of the pelvis and around to the perineum, together with the pudendal nerve.",
+      "references": [
+        {
+          "title": "OpenStax Anatomy and Physiology 2e, chapter 'The Cardiovascular System: Blood Vessels and Circulation'",
+          "url": "https://openstax.org/details/books/anatomy-and-physiology-2e"
+        },
+        {
+          "title": "Terminologia Anatomica, 2nd edition (FIPAT, 2019)",
+          "url": "https://fipat.library.dal.ca/ta2/"
+        }
+      ],
+      "reviewStatus": "draft",
+      "pronunciation": "pyoo-DEN-dul"
+    },
+    "uterine_artery_l": {
+      "title": "Left uterine artery",
+      "everydayName": "Artery of the womb (left)",
+      "synonyms": [],
+      "whatItDoes": "The main blood supply of the uterus. It grows much larger during pregnancy.",
+      "whereItIs": "From the left internal iliac artery, across the floor of the pelvis to the side of the cervix, then up the side of the uterus. Near the cervix it passes over the ureter.",
+      "references": [
+        {
+          "title": "OpenStax Anatomy and Physiology 2e, chapter 'The Cardiovascular System: Blood Vessels and Circulation'",
+          "url": "https://openstax.org/details/books/anatomy-and-physiology-2e"
+        },
+        {
+          "title": "Terminologia Anatomica, 2nd edition (FIPAT, 2019)",
+          "url": "https://fipat.library.dal.ca/ta2/"
+        }
+      ],
+      "reviewStatus": "draft",
+      "funFact": "Students remember its crossing over the ureter as 'water under the bridge'."
+    },
+    "uterine_artery_r": {
+      "title": "Right uterine artery",
+      "everydayName": "Artery of the womb (right)",
+      "synonyms": [],
+      "whatItDoes": "The main blood supply of the uterus. It grows much larger during pregnancy.",
+      "whereItIs": "From the right internal iliac artery, across the floor of the pelvis to the side of the cervix, then up the side of the uterus. Near the cervix it passes over the ureter.",
+      "references": [
+        {
+          "title": "OpenStax Anatomy and Physiology 2e, chapter 'The Cardiovascular System: Blood Vessels and Circulation'",
+          "url": "https://openstax.org/details/books/anatomy-and-physiology-2e"
+        },
+        {
+          "title": "Terminologia Anatomica, 2nd edition (FIPAT, 2019)",
+          "url": "https://fipat.library.dal.ca/ta2/"
+        }
+      ],
+      "reviewStatus": "draft",
+      "funFact": "Students remember its crossing over the ureter as 'water under the bridge'."
+    },
+    "vaginal_artery_l": {
+      "title": "Left vaginal artery",
+      "everydayName": "Artery of the vagina (left)",
+      "synonyms": [],
+      "whatItDoes": "Brings blood to the vagina and nearby parts of the bladder and rectum.",
+      "whereItIs": "From the left internal iliac or uterine artery, down along the left side of the vagina.",
+      "references": [
+        {
+          "title": "OpenStax Anatomy and Physiology 2e, chapter 'The Cardiovascular System: Blood Vessels and Circulation'",
+          "url": "https://openstax.org/details/books/anatomy-and-physiology-2e"
+        },
+        {
+          "title": "Terminologia Anatomica, 2nd edition (FIPAT, 2019)",
+          "url": "https://fipat.library.dal.ca/ta2/"
+        }
+      ],
+      "reviewStatus": "draft"
+    },
+    "vaginal_artery_r": {
+      "title": "Right vaginal artery",
+      "everydayName": "Artery of the vagina (right)",
+      "synonyms": [],
+      "whatItDoes": "Brings blood to the vagina and nearby parts of the bladder and rectum.",
+      "whereItIs": "From the right internal iliac or uterine artery, down along the right side of the vagina.",
+      "references": [
+        {
+          "title": "OpenStax Anatomy and Physiology 2e, chapter 'The Cardiovascular System: Blood Vessels and Circulation'",
+          "url": "https://openstax.org/details/books/anatomy-and-physiology-2e"
+        },
+        {
+          "title": "Terminologia Anatomica, 2nd edition (FIPAT, 2019)",
+          "url": "https://fipat.library.dal.ca/ta2/"
+        }
+      ],
+      "reviewStatus": "draft"
+    },
+    "ovarian_artery_l": {
+      "title": "Left ovarian artery",
+      "everydayName": "Artery of the ovary (left)",
+      "synonyms": [
+        "gonadal artery"
+      ],
+      "whatItDoes": "Brings blood to the ovary and uterine tube.",
+      "whereItIs": "From the aorta near the kidneys, down over the pelvic brim inside the suspensory ligament to the left ovary.",
+      "references": [
+        {
+          "title": "OpenStax Anatomy and Physiology 2e, chapter 'The Cardiovascular System: Blood Vessels and Circulation'",
+          "url": "https://openstax.org/details/books/anatomy-and-physiology-2e"
+        },
+        {
+          "title": "Terminologia Anatomica, 2nd edition (FIPAT, 2019)",
+          "url": "https://fipat.library.dal.ca/ta2/"
+        }
+      ],
+      "reviewStatus": "draft"
+    },
+    "ovarian_artery_r": {
+      "title": "Right ovarian artery",
+      "everydayName": "Artery of the ovary (right)",
+      "synonyms": [
+        "gonadal artery"
+      ],
+      "whatItDoes": "Brings blood to the ovary and uterine tube.",
+      "whereItIs": "From the aorta near the kidneys, down over the pelvic brim inside the suspensory ligament to the right ovary.",
+      "references": [
+        {
+          "title": "OpenStax Anatomy and Physiology 2e, chapter 'The Cardiovascular System: Blood Vessels and Circulation'",
+          "url": "https://openstax.org/details/books/anatomy-and-physiology-2e"
+        },
+        {
+          "title": "Terminologia Anatomica, 2nd edition (FIPAT, 2019)",
+          "url": "https://fipat.library.dal.ca/ta2/"
+        }
+      ],
+      "reviewStatus": "draft"
+    },
+    "ivc_terminal": {
+      "title": "Inferior vena cava",
+      "everydayName": "Lower end of the main vein",
+      "synonyms": [
+        "IVC",
+        "vena cava"
+      ],
+      "whatItDoes": "The body's largest vein. Its lowest part carries blood from the legs and pelvis back toward the heart.",
+      "whereItIs": "In front of the lower spine, to the right of the aorta, above the pelvis.",
+      "references": [
+        {
+          "title": "OpenStax Anatomy and Physiology 2e, chapter 'The Cardiovascular System: Blood Vessels and Circulation'",
+          "url": "https://openstax.org/details/books/anatomy-and-physiology-2e"
+        },
+        {
+          "title": "Terminologia Anatomica, 2nd edition (FIPAT, 2019)",
+          "url": "https://fipat.library.dal.ca/ta2/"
+        }
+      ],
+      "reviewStatus": "draft",
+      "pronunciation": "VEE-nuh KAY-vuh"
+    },
+    "common_iliac_vein_l": {
+      "title": "Left common iliac vein",
+      "everydayName": "Main vein from the left side of the pelvis and leg",
+      "synonyms": [],
+      "whatItDoes": "Collects blood from one side of the pelvis and one leg. The two common iliac veins join to form the inferior vena cava.",
+      "whereItIs": "From in front of the left sacro-iliac joint up to the start of the inferior vena cava.",
+      "references": [
+        {
+          "title": "OpenStax Anatomy and Physiology 2e, chapter 'The Cardiovascular System: Blood Vessels and Circulation'",
+          "url": "https://openstax.org/details/books/anatomy-and-physiology-2e"
+        },
+        {
+          "title": "Terminologia Anatomica, 2nd edition (FIPAT, 2019)",
+          "url": "https://fipat.library.dal.ca/ta2/"
+        }
+      ],
+      "reviewStatus": "draft"
+    },
+    "common_iliac_vein_r": {
+      "title": "Right common iliac vein",
+      "everydayName": "Main vein from the right side of the pelvis and leg",
+      "synonyms": [],
+      "whatItDoes": "Collects blood from one side of the pelvis and one leg. The two common iliac veins join to form the inferior vena cava.",
+      "whereItIs": "From in front of the right sacro-iliac joint up to the start of the inferior vena cava.",
+      "references": [
+        {
+          "title": "OpenStax Anatomy and Physiology 2e, chapter 'The Cardiovascular System: Blood Vessels and Circulation'",
+          "url": "https://openstax.org/details/books/anatomy-and-physiology-2e"
+        },
+        {
+          "title": "Terminologia Anatomica, 2nd edition (FIPAT, 2019)",
+          "url": "https://fipat.library.dal.ca/ta2/"
+        }
+      ],
+      "reviewStatus": "draft"
+    },
+    "internal_iliac_vein_l": {
+      "title": "Left internal iliac vein",
+      "everydayName": "Vein of the pelvic organs (left)",
+      "synonyms": [],
+      "whatItDoes": "Drains blood from the pelvic organs, pelvic floor and buttock.",
+      "whereItIs": "Along the left side wall of the pelvis, close behind the internal iliac artery.",
+      "references": [
+        {
+          "title": "OpenStax Anatomy and Physiology 2e, chapter 'The Cardiovascular System: Blood Vessels and Circulation'",
+          "url": "https://openstax.org/details/books/anatomy-and-physiology-2e"
+        },
+        {
+          "title": "Terminologia Anatomica, 2nd edition (FIPAT, 2019)",
+          "url": "https://fipat.library.dal.ca/ta2/"
+        }
+      ],
+      "reviewStatus": "draft"
+    },
+    "internal_iliac_vein_r": {
+      "title": "Right internal iliac vein",
+      "everydayName": "Vein of the pelvic organs (right)",
+      "synonyms": [],
+      "whatItDoes": "Drains blood from the pelvic organs, pelvic floor and buttock.",
+      "whereItIs": "Along the right side wall of the pelvis, close behind the internal iliac artery.",
+      "references": [
+        {
+          "title": "OpenStax Anatomy and Physiology 2e, chapter 'The Cardiovascular System: Blood Vessels and Circulation'",
+          "url": "https://openstax.org/details/books/anatomy-and-physiology-2e"
+        },
+        {
+          "title": "Terminologia Anatomica, 2nd edition (FIPAT, 2019)",
+          "url": "https://fipat.library.dal.ca/ta2/"
+        }
+      ],
+      "reviewStatus": "draft"
+    },
+    "external_iliac_vein_l": {
+      "title": "Left external iliac vein",
+      "everydayName": "Vein from the leg (left)",
+      "synonyms": [],
+      "whatItDoes": "Carries blood from the leg back into the pelvis. Below the groin it is called the femoral vein.",
+      "whereItIs": "Along the left rim of the pelvis, beside the external iliac artery.",
+      "references": [
+        {
+          "title": "OpenStax Anatomy and Physiology 2e, chapter 'The Cardiovascular System: Blood Vessels and Circulation'",
+          "url": "https://openstax.org/details/books/anatomy-and-physiology-2e"
+        },
+        {
+          "title": "Terminologia Anatomica, 2nd edition (FIPAT, 2019)",
+          "url": "https://fipat.library.dal.ca/ta2/"
+        }
+      ],
+      "reviewStatus": "draft"
+    },
+    "external_iliac_vein_r": {
+      "title": "Right external iliac vein",
+      "everydayName": "Vein from the leg (right)",
+      "synonyms": [],
+      "whatItDoes": "Carries blood from the leg back into the pelvis. Below the groin it is called the femoral vein.",
+      "whereItIs": "Along the right rim of the pelvis, beside the external iliac artery.",
+      "references": [
+        {
+          "title": "OpenStax Anatomy and Physiology 2e, chapter 'The Cardiovascular System: Blood Vessels and Circulation'",
+          "url": "https://openstax.org/details/books/anatomy-and-physiology-2e"
+        },
+        {
+          "title": "Terminologia Anatomica, 2nd edition (FIPAT, 2019)",
+          "url": "https://fipat.library.dal.ca/ta2/"
+        }
+      ],
+      "reviewStatus": "draft"
+    },
+    "uterine_vein_l": {
+      "title": "Left uterine vein",
+      "everydayName": "Vein of the womb (left)",
+      "synonyms": [],
+      "whatItDoes": "Drains blood from the uterus.",
+      "whereItIs": "Beside the left side of the uterus and cervix, running out to the internal iliac vein.",
+      "references": [
+        {
+          "title": "OpenStax Anatomy and Physiology 2e, chapter 'The Cardiovascular System: Blood Vessels and Circulation'",
+          "url": "https://openstax.org/details/books/anatomy-and-physiology-2e"
+        },
+        {
+          "title": "Terminologia Anatomica, 2nd edition (FIPAT, 2019)",
+          "url": "https://fipat.library.dal.ca/ta2/"
+        }
+      ],
+      "reviewStatus": "draft"
+    },
+    "uterine_vein_r": {
+      "title": "Right uterine vein",
+      "everydayName": "Vein of the womb (right)",
+      "synonyms": [],
+      "whatItDoes": "Drains blood from the uterus.",
+      "whereItIs": "Beside the right side of the uterus and cervix, running out to the internal iliac vein.",
+      "references": [
+        {
+          "title": "OpenStax Anatomy and Physiology 2e, chapter 'The Cardiovascular System: Blood Vessels and Circulation'",
+          "url": "https://openstax.org/details/books/anatomy-and-physiology-2e"
+        },
+        {
+          "title": "Terminologia Anatomica, 2nd edition (FIPAT, 2019)",
+          "url": "https://fipat.library.dal.ca/ta2/"
+        }
+      ],
+      "reviewStatus": "draft"
+    },
+    "internal_pudendal_vein_l": {
+      "title": "Left internal pudendal vein",
+      "everydayName": "Vein of the perineum (left)",
+      "synonyms": [],
+      "whatItDoes": "Drains blood from the perineum and external genitals.",
+      "whereItIs": "Alongside the left internal pudendal artery and pudendal nerve, from the perineum back into the pelvis.",
+      "references": [
+        {
+          "title": "OpenStax Anatomy and Physiology 2e, chapter 'The Cardiovascular System: Blood Vessels and Circulation'",
+          "url": "https://openstax.org/details/books/anatomy-and-physiology-2e"
+        },
+        {
+          "title": "Terminologia Anatomica, 2nd edition (FIPAT, 2019)",
+          "url": "https://fipat.library.dal.ca/ta2/"
+        }
+      ],
+      "reviewStatus": "draft"
+    },
+    "internal_pudendal_vein_r": {
+      "title": "Right internal pudendal vein",
+      "everydayName": "Vein of the perineum (right)",
+      "synonyms": [],
+      "whatItDoes": "Drains blood from the perineum and external genitals.",
+      "whereItIs": "Alongside the right internal pudendal artery and pudendal nerve, from the perineum back into the pelvis.",
+      "references": [
+        {
+          "title": "OpenStax Anatomy and Physiology 2e, chapter 'The Cardiovascular System: Blood Vessels and Circulation'",
+          "url": "https://openstax.org/details/books/anatomy-and-physiology-2e"
+        },
+        {
+          "title": "Terminologia Anatomica, 2nd edition (FIPAT, 2019)",
+          "url": "https://fipat.library.dal.ca/ta2/"
+        }
+      ],
+      "reviewStatus": "draft"
+    },
+    "superior_rectal_vessels": {
+      "title": "Superior rectal vessels",
+      "everydayName": "Upper vessels of the rectum",
+      "synonyms": [],
+      "whatItDoes": "Blood vessels that serve the upper rectum. The vein drains toward the liver.",
+      "whereItIs": "Behind the rectum, running down from the sigmoid colon area.",
+      "references": [
+        {
+          "title": "OpenStax Anatomy and Physiology 2e, chapter 'The Cardiovascular System: Blood Vessels and Circulation'",
+          "url": "https://openstax.org/details/books/anatomy-and-physiology-2e"
+        },
+        {
+          "title": "Terminologia Anatomica, 2nd edition (FIPAT, 2019)",
+          "url": "https://fipat.library.dal.ca/ta2/"
+        }
+      ],
+      "reviewStatus": "draft"
+    },
+    "middle_rectal_vessels_l": {
+      "title": "Left middle rectal vessels",
+      "everydayName": "Middle vessels of the rectum (left)",
+      "synonyms": [],
+      "whatItDoes": "Small blood vessels that serve the lower rectum.",
+      "whereItIs": "From the left side wall of the pelvis to the left side of the lower rectum.",
+      "references": [
+        {
+          "title": "OpenStax Anatomy and Physiology 2e, chapter 'The Cardiovascular System: Blood Vessels and Circulation'",
+          "url": "https://openstax.org/details/books/anatomy-and-physiology-2e"
+        },
+        {
+          "title": "Terminologia Anatomica, 2nd edition (FIPAT, 2019)",
+          "url": "https://fipat.library.dal.ca/ta2/"
+        }
+      ],
+      "reviewStatus": "draft"
+    },
+    "middle_rectal_vessels_r": {
+      "title": "Right middle rectal vessels",
+      "everydayName": "Middle vessels of the rectum (right)",
+      "synonyms": [],
+      "whatItDoes": "Small blood vessels that serve the lower rectum.",
+      "whereItIs": "From the right side wall of the pelvis to the right side of the lower rectum.",
+      "references": [
+        {
+          "title": "OpenStax Anatomy and Physiology 2e, chapter 'The Cardiovascular System: Blood Vessels and Circulation'",
+          "url": "https://openstax.org/details/books/anatomy-and-physiology-2e"
+        },
+        {
+          "title": "Terminologia Anatomica, 2nd edition (FIPAT, 2019)",
+          "url": "https://fipat.library.dal.ca/ta2/"
+        }
+      ],
+      "reviewStatus": "draft"
+    },
+    "inferior_rectal_vessels_l": {
+      "title": "Left inferior rectal vessels",
+      "everydayName": "Lower vessels of the rectum (left)",
+      "synonyms": [],
+      "whatItDoes": "Small blood vessels that serve the anal canal and the muscles around it.",
+      "whereItIs": "From the internal pudendal vessels across to the left side of the anal canal, below the pelvic floor.",
+      "references": [
+        {
+          "title": "OpenStax Anatomy and Physiology 2e, chapter 'The Cardiovascular System: Blood Vessels and Circulation'",
+          "url": "https://openstax.org/details/books/anatomy-and-physiology-2e"
+        },
+        {
+          "title": "Terminologia Anatomica, 2nd edition (FIPAT, 2019)",
+          "url": "https://fipat.library.dal.ca/ta2/"
+        }
+      ],
+      "reviewStatus": "draft"
+    },
+    "inferior_rectal_vessels_r": {
+      "title": "Right inferior rectal vessels",
+      "everydayName": "Lower vessels of the rectum (right)",
+      "synonyms": [],
+      "whatItDoes": "Small blood vessels that serve the anal canal and the muscles around it.",
+      "whereItIs": "From the internal pudendal vessels across to the right side of the anal canal, below the pelvic floor.",
+      "references": [
+        {
+          "title": "OpenStax Anatomy and Physiology 2e, chapter 'The Cardiovascular System: Blood Vessels and Circulation'",
+          "url": "https://openstax.org/details/books/anatomy-and-physiology-2e"
+        },
+        {
+          "title": "Terminologia Anatomica, 2nd edition (FIPAT, 2019)",
+          "url": "https://fipat.library.dal.ca/ta2/"
+        }
+      ],
+      "reviewStatus": "draft"
+    },
+    "median_sacral_vein": {
+      "title": "Median sacral vein",
+      "everydayName": "Middle vein on the sacrum",
+      "synonyms": [],
+      "whatItDoes": "A small vein that drains the front of the sacrum.",
+      "whereItIs": "Down the middle of the front of the sacrum.",
+      "references": [
+        {
+          "title": "OpenStax Anatomy and Physiology 2e, chapter 'The Cardiovascular System: Blood Vessels and Circulation'",
+          "url": "https://openstax.org/details/books/anatomy-and-physiology-2e"
+        },
+        {
+          "title": "Terminologia Anatomica, 2nd edition (FIPAT, 2019)",
+          "url": "https://fipat.library.dal.ca/ta2/"
+        }
+      ],
+      "reviewStatus": "draft"
+    },
+    "sigmoid_vessels": {
+      "title": "Sigmoid vessels",
+      "everydayName": "Vessels of the S-shaped colon",
+      "synonyms": [],
+      "whatItDoes": "Blood vessels that serve the sigmoid colon.",
+      "whereItIs": "In the fold of tissue that holds the sigmoid colon, in the lower left part of the belly.",
+      "references": [
+        {
+          "title": "OpenStax Anatomy and Physiology 2e, chapter 'The Cardiovascular System: Blood Vessels and Circulation'",
+          "url": "https://openstax.org/details/books/anatomy-and-physiology-2e"
+        },
+        {
+          "title": "Terminologia Anatomica, 2nd edition (FIPAT, 2019)",
+          "url": "https://fipat.library.dal.ca/ta2/"
+        }
+      ],
+      "reviewStatus": "draft"
+    },
+    "ovarian_vein_l": {
+      "title": "Left ovarian vein",
+      "everydayName": "Vein of the ovary (left)",
+      "synonyms": [
+        "gonadal vein"
+      ],
+      "whatItDoes": "Drains blood from the ovary. The right one empties into the inferior vena cava and the left one into the left kidney vein.",
+      "whereItIs": "From the left ovary, up inside the suspensory ligament and over the pelvic brim toward the kidney.",
+      "references": [
+        {
+          "title": "OpenStax Anatomy and Physiology 2e, chapter 'The Cardiovascular System: Blood Vessels and Circulation'",
+          "url": "https://openstax.org/details/books/anatomy-and-physiology-2e"
+        },
+        {
+          "title": "Terminologia Anatomica, 2nd edition (FIPAT, 2019)",
+          "url": "https://fipat.library.dal.ca/ta2/"
+        }
+      ],
+      "reviewStatus": "draft"
+    },
+    "ovarian_vein_r": {
+      "title": "Right ovarian vein",
+      "everydayName": "Vein of the ovary (right)",
+      "synonyms": [
+        "gonadal vein"
+      ],
+      "whatItDoes": "Drains blood from the ovary. The right one empties into the inferior vena cava and the left one into the left kidney vein.",
+      "whereItIs": "From the right ovary, up inside the suspensory ligament and over the pelvic brim toward the kidney.",
+      "references": [
+        {
+          "title": "OpenStax Anatomy and Physiology 2e, chapter 'The Cardiovascular System: Blood Vessels and Circulation'",
+          "url": "https://openstax.org/details/books/anatomy-and-physiology-2e"
+        },
+        {
+          "title": "Terminologia Anatomica, 2nd edition (FIPAT, 2019)",
+          "url": "https://fipat.library.dal.ca/ta2/"
+        }
+      ],
+      "reviewStatus": "draft"
+    },
+    "femoral_nerve_l": {
+      "title": "Left femoral nerve",
+      "everydayName": "Nerve to the front of the thigh (left)",
+      "synonyms": [],
+      "whatItDoes": "Controls the muscles that straighten the knee and help bend the hip, and gives feeling to the front of the thigh.",
+      "whereItIs": "Down the inner wall of the pelvis on the left side between the psoas and iliacus, then under the inguinal ligament into the thigh.",
+      "references": [
+        {
+          "title": "OpenStax Anatomy and Physiology 2e, chapter 'Anatomy of the Nervous System'",
+          "url": "https://openstax.org/details/books/anatomy-and-physiology-2e"
+        },
+        {
+          "title": "Terminologia Anatomica, 2nd edition (FIPAT, 2019)",
+          "url": "https://fipat.library.dal.ca/ta2/"
+        }
+      ],
+      "reviewStatus": "draft"
+    },
+    "femoral_nerve_r": {
+      "title": "Right femoral nerve",
+      "everydayName": "Nerve to the front of the thigh (right)",
+      "synonyms": [],
+      "whatItDoes": "Controls the muscles that straighten the knee and help bend the hip, and gives feeling to the front of the thigh.",
+      "whereItIs": "Down the inner wall of the pelvis on the right side between the psoas and iliacus, then under the inguinal ligament into the thigh.",
+      "references": [
+        {
+          "title": "OpenStax Anatomy and Physiology 2e, chapter 'Anatomy of the Nervous System'",
+          "url": "https://openstax.org/details/books/anatomy-and-physiology-2e"
+        },
+        {
+          "title": "Terminologia Anatomica, 2nd edition (FIPAT, 2019)",
+          "url": "https://fipat.library.dal.ca/ta2/"
+        }
+      ],
+      "reviewStatus": "draft"
+    },
+    "obturator_nerve_l": {
+      "title": "Left obturator nerve",
+      "everydayName": "Nerve to the inner thigh (left)",
+      "synonyms": [],
+      "whatItDoes": "Controls the inner thigh muscles that pull the legs together, and gives feeling to part of the inner thigh.",
+      "whereItIs": "Along the left side wall of the pelvis and out through the small gap at the top of the obturator membrane.",
+      "references": [
+        {
+          "title": "OpenStax Anatomy and Physiology 2e, chapter 'Anatomy of the Nervous System'",
+          "url": "https://openstax.org/details/books/anatomy-and-physiology-2e"
+        },
+        {
+          "title": "Terminologia Anatomica, 2nd edition (FIPAT, 2019)",
+          "url": "https://fipat.library.dal.ca/ta2/"
+        }
+      ],
+      "reviewStatus": "draft"
+    },
+    "obturator_nerve_r": {
+      "title": "Right obturator nerve",
+      "everydayName": "Nerve to the inner thigh (right)",
+      "synonyms": [],
+      "whatItDoes": "Controls the inner thigh muscles that pull the legs together, and gives feeling to part of the inner thigh.",
+      "whereItIs": "Along the right side wall of the pelvis and out through the small gap at the top of the obturator membrane.",
+      "references": [
+        {
+          "title": "OpenStax Anatomy and Physiology 2e, chapter 'Anatomy of the Nervous System'",
+          "url": "https://openstax.org/details/books/anatomy-and-physiology-2e"
+        },
+        {
+          "title": "Terminologia Anatomica, 2nd edition (FIPAT, 2019)",
+          "url": "https://fipat.library.dal.ca/ta2/"
+        }
+      ],
+      "reviewStatus": "draft"
+    },
+    "genitofemoral_nerve_l": {
+      "title": "Left genitofemoral nerve",
+      "everydayName": "Nerve to the groin and outer lips (left)",
+      "synonyms": [],
+      "whatItDoes": "Gives feeling to the skin of the labium majus and the upper front of the thigh.",
+      "whereItIs": "Down the front of the left psoas major muscle toward the groin.",
+      "references": [
+        {
+          "title": "OpenStax Anatomy and Physiology 2e, chapter 'Anatomy of the Nervous System'",
+          "url": "https://openstax.org/details/books/anatomy-and-physiology-2e"
+        },
+        {
+          "title": "Terminologia Anatomica, 2nd edition (FIPAT, 2019)",
+          "url": "https://fipat.library.dal.ca/ta2/"
+        }
+      ],
+      "reviewStatus": "draft"
+    },
+    "genitofemoral_nerve_r": {
+      "title": "Right genitofemoral nerve",
+      "everydayName": "Nerve to the groin and outer lips (right)",
+      "synonyms": [],
+      "whatItDoes": "Gives feeling to the skin of the labium majus and the upper front of the thigh.",
+      "whereItIs": "Down the front of the right psoas major muscle toward the groin.",
+      "references": [
+        {
+          "title": "OpenStax Anatomy and Physiology 2e, chapter 'Anatomy of the Nervous System'",
+          "url": "https://openstax.org/details/books/anatomy-and-physiology-2e"
+        },
+        {
+          "title": "Terminologia Anatomica, 2nd edition (FIPAT, 2019)",
+          "url": "https://fipat.library.dal.ca/ta2/"
+        }
+      ],
+      "reviewStatus": "draft"
+    },
+    "pudendal_nerve_l": {
+      "title": "Left pudendal nerve",
+      "everydayName": "Main nerve of the perineum (left)",
+      "synonyms": [],
+      "whatItDoes": "Gives feeling to the vulva, clitoris and perineum, and controls the outer sphincter muscles of the urethra and anus.",
+      "whereItIs": "Leaves the back of the pelvis on the left side, curves around the sacrospinous ligament, and runs forward to the perineum.",
+      "references": [
+        {
+          "title": "OpenStax Anatomy and Physiology 2e, chapter 'Anatomy of the Nervous System'",
+          "url": "https://openstax.org/details/books/anatomy-and-physiology-2e"
+        },
+        {
+          "title": "Terminologia Anatomica, 2nd edition (FIPAT, 2019)",
+          "url": "https://fipat.library.dal.ca/ta2/"
+        }
+      ],
+      "reviewStatus": "draft",
+      "pronunciation": "pyoo-DEN-dul",
+      "funFact": "It can be stretched during childbirth."
+    },
+    "pudendal_nerve_r": {
+      "title": "Right pudendal nerve",
+      "everydayName": "Main nerve of the perineum (right)",
+      "synonyms": [],
+      "whatItDoes": "Gives feeling to the vulva, clitoris and perineum, and controls the outer sphincter muscles of the urethra and anus.",
+      "whereItIs": "Leaves the back of the pelvis on the right side, curves around the sacrospinous ligament, and runs forward to the perineum.",
+      "references": [
+        {
+          "title": "OpenStax Anatomy and Physiology 2e, chapter 'Anatomy of the Nervous System'",
+          "url": "https://openstax.org/details/books/anatomy-and-physiology-2e"
+        },
+        {
+          "title": "Terminologia Anatomica, 2nd edition (FIPAT, 2019)",
+          "url": "https://fipat.library.dal.ca/ta2/"
+        }
+      ],
+      "reviewStatus": "draft",
+      "pronunciation": "pyoo-DEN-dul",
+      "funFact": "It can be stretched during childbirth."
+    },
+    "sciatic_nerve_l": {
+      "title": "Left sciatic nerve",
+      "everydayName": "Large nerve to the leg (left)",
+      "synonyms": [],
+      "whatItDoes": "The largest nerve in the body. It controls the muscles at the back of the thigh and most of the lower leg and foot. Only its upper part is shown.",
+      "whereItIs": "Leaves the back of the pelvis on the left side, below the piriformis muscle, and runs down the back of the thigh.",
+      "references": [
+        {
+          "title": "OpenStax Anatomy and Physiology 2e, chapter 'Anatomy of the Nervous System'",
+          "url": "https://openstax.org/details/books/anatomy-and-physiology-2e"
+        },
+        {
+          "title": "Terminologia Anatomica, 2nd edition (FIPAT, 2019)",
+          "url": "https://fipat.library.dal.ca/ta2/"
+        }
+      ],
+      "reviewStatus": "draft",
+      "pronunciation": "sy-AT-ik"
+    },
+    "sciatic_nerve_r": {
+      "title": "Right sciatic nerve",
+      "everydayName": "Large nerve to the leg (right)",
+      "synonyms": [],
+      "whatItDoes": "The largest nerve in the body. It controls the muscles at the back of the thigh and most of the lower leg and foot. Only its upper part is shown.",
+      "whereItIs": "Leaves the back of the pelvis on the right side, below the piriformis muscle, and runs down the back of the thigh.",
+      "references": [
+        {
+          "title": "OpenStax Anatomy and Physiology 2e, chapter 'Anatomy of the Nervous System'",
+          "url": "https://openstax.org/details/books/anatomy-and-physiology-2e"
+        },
+        {
+          "title": "Terminologia Anatomica, 2nd edition (FIPAT, 2019)",
+          "url": "https://fipat.library.dal.ca/ta2/"
+        }
+      ],
+      "reviewStatus": "draft",
+      "pronunciation": "sy-AT-ik"
+    },
+    "superior_gluteal_nerve_l": {
+      "title": "Left superior gluteal nerve",
+      "everydayName": "Nerve to the side hip muscles (left)",
+      "synonyms": [],
+      "whatItDoes": "Controls the hip muscles that keep the pelvis level when you stand on one leg.",
+      "whereItIs": "Leaves the back of the pelvis on the left side, above the piriformis muscle.",
+      "references": [
+        {
+          "title": "OpenStax Anatomy and Physiology 2e, chapter 'Anatomy of the Nervous System'",
+          "url": "https://openstax.org/details/books/anatomy-and-physiology-2e"
+        },
+        {
+          "title": "Terminologia Anatomica, 2nd edition (FIPAT, 2019)",
+          "url": "https://fipat.library.dal.ca/ta2/"
+        }
+      ],
+      "reviewStatus": "draft",
+      "pronunciation": "GLOO-tee-ul"
+    },
+    "superior_gluteal_nerve_r": {
+      "title": "Right superior gluteal nerve",
+      "everydayName": "Nerve to the side hip muscles (right)",
+      "synonyms": [],
+      "whatItDoes": "Controls the hip muscles that keep the pelvis level when you stand on one leg.",
+      "whereItIs": "Leaves the back of the pelvis on the right side, above the piriformis muscle.",
+      "references": [
+        {
+          "title": "OpenStax Anatomy and Physiology 2e, chapter 'Anatomy of the Nervous System'",
+          "url": "https://openstax.org/details/books/anatomy-and-physiology-2e"
+        },
+        {
+          "title": "Terminologia Anatomica, 2nd edition (FIPAT, 2019)",
+          "url": "https://fipat.library.dal.ca/ta2/"
+        }
+      ],
+      "reviewStatus": "draft",
+      "pronunciation": "GLOO-tee-ul"
+    },
+    "iliohypogastric_nerve_l": {
+      "title": "Left iliohypogastric nerve",
+      "everydayName": "Nerve to the lower belly wall (left)",
+      "synonyms": [],
+      "whatItDoes": "Gives feeling to the skin of the lower belly and side of the hip, and supplies belly wall muscles.",
+      "whereItIs": "From the lower spine, around the left side of the belly wall just above the hip bone.",
+      "references": [
+        {
+          "title": "OpenStax Anatomy and Physiology 2e, chapter 'Anatomy of the Nervous System'",
+          "url": "https://openstax.org/details/books/anatomy-and-physiology-2e"
+        },
+        {
+          "title": "Terminologia Anatomica, 2nd edition (FIPAT, 2019)",
+          "url": "https://fipat.library.dal.ca/ta2/"
+        }
+      ],
+      "reviewStatus": "draft"
+    },
+    "iliohypogastric_nerve_r": {
+      "title": "Right iliohypogastric nerve",
+      "everydayName": "Nerve to the lower belly wall (right)",
+      "synonyms": [],
+      "whatItDoes": "Gives feeling to the skin of the lower belly and side of the hip, and supplies belly wall muscles.",
+      "whereItIs": "From the lower spine, around the right side of the belly wall just above the hip bone.",
+      "references": [
+        {
+          "title": "OpenStax Anatomy and Physiology 2e, chapter 'Anatomy of the Nervous System'",
+          "url": "https://openstax.org/details/books/anatomy-and-physiology-2e"
+        },
+        {
+          "title": "Terminologia Anatomica, 2nd edition (FIPAT, 2019)",
+          "url": "https://fipat.library.dal.ca/ta2/"
+        }
+      ],
+      "reviewStatus": "draft"
+    },
+    "sacral_plexus_l": {
+      "title": "Left sacral plexus",
+      "everydayName": "Nerve network at the back of the pelvis (left)",
+      "synonyms": [],
+      "whatItDoes": "A network where nerve roots from the lower spine join and divide to form the nerves of the leg, buttock and perineum, including the sciatic and pudendal nerves.",
+      "whereItIs": "On the left back wall of the pelvis, lying on the piriformis muscle in front of the sacrum.",
+      "references": [
+        {
+          "title": "OpenStax Anatomy and Physiology 2e, chapter 'Anatomy of the Nervous System'",
+          "url": "https://openstax.org/details/books/anatomy-and-physiology-2e"
+        },
+        {
+          "title": "Terminologia Anatomica, 2nd edition (FIPAT, 2019)",
+          "url": "https://fipat.library.dal.ca/ta2/"
+        }
+      ],
+      "reviewStatus": "draft",
+      "pronunciation": "PLEK-sus"
+    },
+    "sacral_plexus_r": {
+      "title": "Right sacral plexus",
+      "everydayName": "Nerve network at the back of the pelvis (right)",
+      "synonyms": [],
+      "whatItDoes": "A network where nerve roots from the lower spine join and divide to form the nerves of the leg, buttock and perineum, including the sciatic and pudendal nerves.",
+      "whereItIs": "On the right back wall of the pelvis, lying on the piriformis muscle in front of the sacrum.",
+      "references": [
+        {
+          "title": "OpenStax Anatomy and Physiology 2e, chapter 'Anatomy of the Nervous System'",
+          "url": "https://openstax.org/details/books/anatomy-and-physiology-2e"
+        },
+        {
+          "title": "Terminologia Anatomica, 2nd edition (FIPAT, 2019)",
+          "url": "https://fipat.library.dal.ca/ta2/"
+        }
+      ],
+      "reviewStatus": "draft",
+      "pronunciation": "PLEK-sus"
+    },
+    "fallopian_tube_l_infundibulum": {
+      "title": "Left infundibulum of uterine tube",
+      "everydayName": "Funnel end of the tube (left)",
+      "synonyms": [
+        "infundibulum"
+      ],
+      "whatItDoes": "The wide, funnel-shaped end of the tube. It opens into the space around the ovary so it can catch the egg.",
+      "whereItIs": "The outer end of the left uterine tube, next to the left ovary.",
+      "references": [
+        {
+          "title": "OpenStax Anatomy and Physiology 2e, chapter 'The Reproductive System'",
+          "url": "https://openstax.org/details/books/anatomy-and-physiology-2e"
+        },
+        {
+          "title": "Terminologia Anatomica, 2nd edition (FIPAT, 2019)",
+          "url": "https://fipat.library.dal.ca/ta2/"
+        }
+      ],
+      "reviewStatus": "draft"
+    },
+    "fallopian_tube_l_fimbriae": {
+      "title": "Left fimbriae of uterine tube",
+      "everydayName": "Finger-like fringe of the tube (left)",
+      "synonyms": [
+        "fimbria",
+        "fimbriae"
+      ],
+      "whatItDoes": "Small finger-like fringes that move over the ovary and sweep the released egg into the tube.",
+      "whereItIs": "Around the open edge of the funnel at the outer end of the left uterine tube, close to the left ovary.",
+      "references": [
+        {
+          "title": "OpenStax Anatomy and Physiology 2e, chapter 'The Reproductive System'",
+          "url": "https://openstax.org/details/books/anatomy-and-physiology-2e"
+        },
+        {
+          "title": "Terminologia Anatomica, 2nd edition (FIPAT, 2019)",
+          "url": "https://fipat.library.dal.ca/ta2/"
+        }
+      ],
+      "reviewStatus": "draft"
+    },
+    "fallopian_tube_l_ampulla": {
+      "title": "Left ampulla of uterine tube",
+      "everydayName": "Widest part of the tube (left)",
+      "synonyms": [
+        "ampulla"
+      ],
+      "whatItDoes": "The longest and widest part of the tube. Fertilisation, when a sperm joins the egg, usually happens here.",
+      "whereItIs": "The middle part of the left uterine tube, curving over the left ovary between the funnel end and the narrow part.",
+      "references": [
+        {
+          "title": "OpenStax Anatomy and Physiology 2e, chapter 'The Reproductive System'",
+          "url": "https://openstax.org/details/books/anatomy-and-physiology-2e"
+        },
+        {
+          "title": "Terminologia Anatomica, 2nd edition (FIPAT, 2019)",
+          "url": "https://fipat.library.dal.ca/ta2/"
+        }
+      ],
+      "reviewStatus": "draft"
+    },
+    "fallopian_tube_l_isthmus": {
+      "title": "Left isthmus of uterine tube",
+      "everydayName": "Narrow part of the tube near the womb (left)",
+      "synonyms": [
+        "isthmus"
+      ],
+      "whatItDoes": "The narrow, thick-walled part of the tube. It carries the egg on into the uterus.",
+      "whereItIs": "The inner third of the left uterine tube, just next to the upper left corner of the uterus.",
+      "references": [
+        {
+          "title": "OpenStax Anatomy and Physiology 2e, chapter 'The Reproductive System'",
+          "url": "https://openstax.org/details/books/anatomy-and-physiology-2e"
+        },
+        {
+          "title": "Terminologia Anatomica, 2nd edition (FIPAT, 2019)",
+          "url": "https://fipat.library.dal.ca/ta2/"
+        }
+      ],
+      "reviewStatus": "draft"
+    },
+    "fallopian_tube_r_infundibulum": {
+      "title": "Right infundibulum of uterine tube",
+      "everydayName": "Funnel end of the tube (right)",
+      "synonyms": [
+        "infundibulum"
+      ],
+      "whatItDoes": "The wide, funnel-shaped end of the tube. It opens into the space around the ovary so it can catch the egg.",
+      "whereItIs": "The outer end of the right uterine tube, next to the right ovary.",
+      "references": [
+        {
+          "title": "OpenStax Anatomy and Physiology 2e, chapter 'The Reproductive System'",
+          "url": "https://openstax.org/details/books/anatomy-and-physiology-2e"
+        },
+        {
+          "title": "Terminologia Anatomica, 2nd edition (FIPAT, 2019)",
+          "url": "https://fipat.library.dal.ca/ta2/"
+        }
+      ],
+      "reviewStatus": "draft"
+    },
+    "fallopian_tube_r_fimbriae": {
+      "title": "Right fimbriae of uterine tube",
+      "everydayName": "Finger-like fringe of the tube (right)",
+      "synonyms": [
+        "fimbria",
+        "fimbriae"
+      ],
+      "whatItDoes": "Small finger-like fringes that move over the ovary and sweep the released egg into the tube.",
+      "whereItIs": "Around the open edge of the funnel at the outer end of the right uterine tube, close to the right ovary.",
+      "references": [
+        {
+          "title": "OpenStax Anatomy and Physiology 2e, chapter 'The Reproductive System'",
+          "url": "https://openstax.org/details/books/anatomy-and-physiology-2e"
+        },
+        {
+          "title": "Terminologia Anatomica, 2nd edition (FIPAT, 2019)",
+          "url": "https://fipat.library.dal.ca/ta2/"
+        }
+      ],
+      "reviewStatus": "draft"
+    },
+    "fallopian_tube_r_ampulla": {
+      "title": "Right ampulla of uterine tube",
+      "everydayName": "Widest part of the tube (right)",
+      "synonyms": [
+        "ampulla"
+      ],
+      "whatItDoes": "The longest and widest part of the tube. Fertilisation, when a sperm joins the egg, usually happens here.",
+      "whereItIs": "The middle part of the right uterine tube, curving over the right ovary between the funnel end and the narrow part.",
+      "references": [
+        {
+          "title": "OpenStax Anatomy and Physiology 2e, chapter 'The Reproductive System'",
+          "url": "https://openstax.org/details/books/anatomy-and-physiology-2e"
+        },
+        {
+          "title": "Terminologia Anatomica, 2nd edition (FIPAT, 2019)",
+          "url": "https://fipat.library.dal.ca/ta2/"
+        }
+      ],
+      "reviewStatus": "draft"
+    },
+    "fallopian_tube_r_isthmus": {
+      "title": "Right isthmus of uterine tube",
+      "everydayName": "Narrow part of the tube near the womb (right)",
+      "synonyms": [
+        "isthmus"
+      ],
+      "whatItDoes": "The narrow, thick-walled part of the tube. It carries the egg on into the uterus.",
+      "whereItIs": "The inner third of the right uterine tube, just next to the upper right corner of the uterus.",
+      "references": [
+        {
+          "title": "OpenStax Anatomy and Physiology 2e, chapter 'The Reproductive System'",
+          "url": "https://openstax.org/details/books/anatomy-and-physiology-2e"
+        },
+        {
+          "title": "Terminologia Anatomica, 2nd edition (FIPAT, 2019)",
+          "url": "https://fipat.library.dal.ca/ta2/"
+        }
+      ],
+      "reviewStatus": "draft"
+    }
+  },
+  "anchors": {}
+}

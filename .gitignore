@@ -1,0 +1,14 @@
+node_modules/
+app/dist/
+app/dist-single/
+app/test-results/
+app/playwright-report/
+pipeline/build/
+pipeline/**/__pycache__/
+__pycache__/
+data/raw/
+.claude/
+*.blend
+*.blend1
+.env*
+*.log

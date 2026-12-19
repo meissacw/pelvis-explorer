@@ -1,0 +1,30 @@
+{
+  "roundSize": 10,
+  "modes": [
+    "findIt",
+    "nameIt"
+  ],
+  "eligible": {
+    "fidelity": [
+      "atlas",
+      "fitted",
+      "modelled"
+    ],
+    "minDiameterMm": 8,
+    "requireClosed": true,
+    "level": [
+      "core"
+    ]
+  },
+  "nameIt": {
+    "choices": 3,
+    "distractors": "sameSystem"
+  },
+  "include": [],
+  "exclude": [
+    "context",
+    "small_intestine",
+    "kidney_l",
+    "kidney_r"
+  ]
+}

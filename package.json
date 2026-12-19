@@ -1,0 +1,18 @@
+{
+  "name": "pelvis-explorer-repo",
+  "private": true,
+  "description": "Pelvis Explorer — free 3D female pelvis anatomy learning tool (pipeline + app + content)",
+  "license": "MIT",
+  "scripts": {
+    "setup": "npm --prefix app ci && npx --prefix app playwright install chromium webkit",
+    "build:model": "python pipeline/build.py",
+    "mock": "npm --prefix app run mock",
+    "dev": "npm --prefix app run dev",
+    "build": "npm --prefix app run build",
+    "build:single": "npm --prefix app run build:single",
+    "preview": "npm --prefix app run preview",
+    "check:contract": "npm --prefix app run check:contract",
+    "test": "npm --prefix app run test",
+    "test:e2e": "npm --prefix app run test:e2e"
+  }
+}

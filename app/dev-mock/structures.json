@@ -1,0 +1,6426 @@
+{
+ "schema": 1,
+ "version": "0.0.1-mock",
+ "units": "m",
+ "up": "+Y",
+ "model": {
+  "file": "pelvis.glb",
+  "bytes": 665204,
+  "tris": 125104
+ },
+ "systems": [
+  "bones",
+  "ligaments",
+  "muscles",
+  "reproductive",
+  "urinary",
+  "digestive",
+  "arteries",
+  "veins",
+  "nerves"
+ ],
+ "structures": [
+  {
+   "id": "hip_bone_l",
+   "kind": "group",
+   "parent": null,
+   "system": "bones",
+   "side": "left",
+   "layer": 5,
+   "level": "core",
+   "defaultState": "shown",
+   "fidelity": "atlas",
+   "source": "hra",
+   "fitError": null,
+   "closed": null,
+   "tris": 0,
+   "bounds": {
+    "center": [
+     0.06924,
+     0.0179,
+     0.01133
+    ],
+    "radius": 0.14884
+   },
+   "labelAnchors": [
+    {
+     "name": "default",
+     "p": [
+      0.06924,
+      0.0179,
+      0.01133
+     ]
+    }
+   ],
+   "neighbours": [
+    "ilium_l",
+    "ischium_l",
+    "pubis_l"
+   ]
+  },
+  {
+   "id": "hip_bone_r",
+   "kind": "group",
+   "parent": null,
+   "system": "bones",
+   "side": "right",
+   "layer": 5,
+   "level": "core",
+   "defaultState": "shown",
+   "fidelity": "atlas",
+   "source": "hra",
+   "fitError": null,
+   "closed": null,
+   "tris": 0,
+   "bounds": {
+    "center": [
+     -0.06924,
+     0.0179,
+     0.01133
+    ],
+    "radius": 0.14884
+   },
+   "labelAnchors": [
+    {
+     "name": "default",
+     "p": [
+      -0.06924,
+      0.0179,
+      0.01133
+     ]
+    }
+   ],
+   "neighbours": [
+    "ilium_r",
+    "ischium_r",
+    "pubis_r"
+   ]
+  },
+  {
+   "id": "ilium_l",
+   "kind": "mesh",
+   "parent": "hip_bone_l",
+   "system": "bones",
+   "side": "left",
+   "layer": 5,
+   "level": "core",
+   "defaultState": "shown",
+   "fidelity": "atlas",
+   "source": "hra",
+   "fitError": null,
+   "closed": true,
+   "tris": 952,
+   "bounds": {
+    "center": [
+     0.095,
+     0.06,
+     -0.015
+    ],
+    "radius": 0.068
+   },
+   "labelAnchors": [
+    {
+     "name": "default",
+     "p": [
+      0.08546,
+      0.06153,
+      -0.02513
+     ]
+    }
+   ],
+   "neighbours": [
+    "psoas_major_l",
+    "ureter_l",
+    "femoral_nerve_l",
+    "iliohypogastric_nerve_l"
+   ]
+  },
+  {
+   "id": "ilium_r",
+   "kind": "mesh",
+   "parent": "hip_bone_r",
+   "system": "bones",
+   "side": "right",
+   "layer": 5,
+   "level": "core",
+   "defaultState": "shown",
+   "fidelity": "atlas",
+   "source": "hra",
+   "fitError": null,
+   "closed": true,
+   "tris": 952,
+   "bounds": {
+    "center": [
+     -0.095,
+     0.06,
+     -0.015
+    ],
+    "radius": 0.068
+   },
+   "labelAnchors": [
+    {
+     "name": "default",
+     "p": [
+      -0.08546,
+      0.06153,
+      -0.02513
+     ]
+    }
+   ],
+   "neighbours": [
+    "psoas_major_r",
+    "ureter_r",
+    "femoral_nerve_r",
+    "iliohypogastric_nerve_r"
+   ]
+  },
+  {
+   "id": "ischium_l",
+   "kind": "mesh",
+   "parent": "hip_bone_l",
+   "system": "bones",
+   "side": "left",
+   "layer": 5,
+   "level": "core",
+   "defaultState": "shown",
+   "fidelity": "atlas",
+   "source": "hra",
+   "fitError": null,
+   "closed": true,
+   "tris": 952,
+   "bounds": {
+    "center": [
+     0.068,
+     -0.05,
+     -0.012
+    ],
+    "radius": 0.042
+   },
+   "labelAnchors": [
+    {
+     "name": "default",
+     "p": [
+      0.08975,
+      -0.04678,
+      -0.01135
+     ]
+    }
+   ],
+   "neighbours": [
+    "pudendal_nerve_l",
+    "femur_l",
+    "tendinous_arch_levator_l",
+    "psoas_major_l"
+   ]
+  },
+  {
+   "id": "ischium_r",
+   "kind": "mesh",
+   "parent": "hip_bone_r",
+   "system": "bones",
+   "side": "right",
+   "layer": 5,
+   "level": "core",
+   "defaultState": "shown",
+   "fidelity": "atlas",
+   "source": "hra",
+   "fitError": null,
+   "closed": true,
+   "tris": 952,
+   "bounds": {
+    "center": [
+     -0.068,
+     -0.05,
+     -0.012
+    ],
+    "radius": 0.042
+   },
+   "labelAnchors": [
+    {
+     "name": "default",
+     "p": [
+      -0.08975,
+      -0.04678,
+      -0.01135
+     ]
+    }
+   ],
+   "neighbours": [
+    "pudendal_nerve_r",
+    "femur_r",
+    "tendinous_arch_levator_r",
+    "psoas_major_r"
+   ]
+  },
+  {
+   "id": "pubis_l",
+   "kind": "mesh",
+   "parent": "hip_bone_l",
+   "system": "bones",
+   "side": "left",
+   "layer": 5,
+   "level": "core",
+   "defaultState": "shown",
+   "fidelity": "atlas",
+   "source": "hra",
+   "fitError": null,
+   "closed": true,
+   "tris": 780,
+   "bounds": {
+    "center": [
+     0.044,
+     -0.0225,
+     0.046
+    ],
+    "radius": 0.05873
+   },
+   "labelAnchors": [
+    {
+     "name": "default",
+     "p": [
+      0.04475,
+      -0.01998,
+      0.04624
+     ]
+    }
+   ],
+   "neighbours": [
+    "psoas_major_l",
+    "femoral_nerve_l",
+    "inguinal_lig_l",
+    "tendinous_arch_levator_l"
+   ]
+  },
+  {
+   "id": "pubis_r",
+   "kind": "mesh",
+   "parent": "hip_bone_r",
+   "system": "bones",
+   "side": "right",
+   "layer": 5,
+   "level": "core",
+   "defaultState": "shown",
+   "fidelity": "atlas",
+   "source": "hra",
+   "fitError": null,
+   "closed": true,
+   "tris": 780,
+   "bounds": {
+    "center": [
+     -0.044,
+     -0.0225,
+     0.046
+    ],
+    "radius": 0.05873
+   },
+   "labelAnchors": [
+    {
+     "name": "default",
+     "p": [
+      -0.04475,
+      -0.01998,
+      0.04624
+     ]
+    }
+   ],
+   "neighbours": [
+    "psoas_major_r",
+    "femoral_nerve_r",
+    "inguinal_lig_r",
+    "tendinous_arch_levator_r"
+   ]
+  },
+  {
+   "id": "sacrum",
+   "kind": "mesh",
+   "parent": null,
+   "system": "bones",
+   "side": "midline",
+   "layer": 5,
+   "level": "core",
+   "defaultState": "shown",
+   "fidelity": "atlas",
+   "source": "hra",
+   "fitError": null,
+   "closed": true,
+   "tris": 952,
+   "bounds": {
+    "center": [
+     0,
+     0.035,
+     -0.075
+    ],
+    "radius": 0.062
+   },
+   "labelAnchors": [
+    {
+     "name": "default",
+     "p": [
+      0,
+      0.04283,
+      -0.05879
+     ]
+    }
+   ],
+   "neighbours": [
+    "psoas_major_l",
+    "psoas_major_r",
+    "ureter_l",
+    "ureter_r"
+   ]
+  },
+  {
+   "id": "coccyx",
+   "kind": "mesh",
+   "parent": null,
+   "system": "bones",
+   "side": "midline",
+   "layer": 5,
+   "level": "core",
+   "defaultState": "shown",
+   "fidelity": "atlas",
+   "source": "hra",
+   "fitError": null,
+   "closed": true,
+   "tris": 520,
+   "bounds": {
+    "center": [
+     0,
+     -0.04,
+     -0.0835
+    ],
+    "radius": 0.02998
+   },
+   "labelAnchors": [
+    {
+     "name": "default",
+     "p": [
+      -0.00216,
+      -0.0403,
+      -0.08299
+     ]
+    }
+   ],
+   "neighbours": [
+    "rectum",
+    "pudendal_nerve_l",
+    "pudendal_nerve_r",
+    "psoas_major_l"
+   ]
+  },
+  {
+   "id": "disc_l5_s1",
+   "kind": "mesh",
+   "parent": null,
+   "system": "bones",
+   "side": "midline",
+   "layer": 5,
+   "level": "detail",
+   "defaultState": "shown",
+   "fidelity": "atlas",
+   "source": "hra",
+   "fitError": null,
+   "closed": true,
+   "tris": 952,
+   "bounds": {
+    "center": [
+     0,
+     0.1,
+     -0.055
+    ],
+    "radius": 0.026
+   },
+   "labelAnchors": [
+    {
+     "name": "default",
+     "p": [
+      0,
+      0.106,
+      -0.055
+     ]
+    }
+   ],
+   "neighbours": [
+    "ureter_l",
+    "ureter_r",
+    "psoas_major_l",
+    "psoas_major_r"
+   ]
+  },
+  {
+   "id": "vertebra_l5",
+   "kind": "mesh",
+   "parent": null,
+   "system": "bones",
+   "side": "midline",
+   "layer": 5,
+   "level": "core",
+   "defaultState": "shown",
+   "fidelity": "fitted",
+   "source": "zanatomy",
+   "fitError": 2.5,
+   "closed": true,
+   "tris": 952,
+   "bounds": {
+    "center": [
+     0,
+     0.122,
+     -0.05
+    ],
+    "radius": 0.028
+   },
+   "labelAnchors": [
+    {
+     "name": "default",
+     "p": [
+      0,
+      0.136,
+      -0.05
+     ]
+    }
+   ],
+   "neighbours": [
+    "ureter_l",
+    "ureter_r",
+    "psoas_major_l",
+    "psoas_major_r"
+   ]
+  },
+  {
+   "id": "femur_l",
+   "kind": "mesh",
+   "parent": null,
+   "system": "bones",
+   "side": "left",
+   "layer": 5,
+   "level": "core",
+   "defaultState": "shown",
+   "fidelity": "fitted",
+   "source": "zanatomy",
+   "fitError": 2.5,
+   "closed": true,
+   "tris": 1080,
+   "bounds": {
+    "center": [
+     0.11513,
+     -0.105,
+     0.00998
+    ],
+    "radius": 0.09102
+   },
+   "labelAnchors": [
+    {
+     "name": "default",
+     "p": [
+      0.11694,
+      -0.10376,
+      0.0138
+     ]
+    }
+   ],
+   "neighbours": [
+    "psoas_major_l",
+    "femoral_nerve_l",
+    "sciatic_nerve_l",
+    "inguinal_lig_l"
+   ]
+  },
+  {
+   "id": "femur_r",
+   "kind": "mesh",
+   "parent": null,
+   "system": "bones",
+   "side": "right",
+   "layer": 5,
+   "level": "core",
+   "defaultState": "shown",
+   "fidelity": "fitted",
+   "source": "zanatomy",
+   "fitError": 2.5,
+   "closed": true,
+   "tris": 1080,
+   "bounds": {
+    "center": [
+     -0.11513,
+     -0.105,
+     0.00998
+    ],
+    "radius": 0.09102
+   },
+   "labelAnchors": [
+    {
+     "name": "default",
+     "p": [
+      -0.11694,
+      -0.10376,
+      0.0138
+     ]
+    }
+   ],
+   "neighbours": [
+    "psoas_major_r",
+    "femoral_nerve_r",
+    "sciatic_nerve_r",
+    "inguinal_lig_r"
+   ]
+  },
+  {
+   "id": "sacrospinous_lig_l",
+   "kind": "mesh",
+   "parent": null,
+   "system": "ligaments",
+   "side": "left",
+   "layer": 2,
+   "level": "core",
+   "defaultState": "shown",
+   "fidelity": "fitted",
+   "source": "zanatomy",
+   "fitError": 2.5,
+   "closed": true,
+   "tris": 580,
+   "bounds": {
+    "center": [
+     0.035,
+     -0.035,
+     -0.06
+    ],
+    "radius": 0.03441
+   },
+   "labelAnchors": [
+    {
+     "name": "default",
+     "p": [
+      0.03821,
+      -0.03314,
+      -0.06389
+     ]
+    }
+   ],
+   "neighbours": [
+    "pudendal_nerve_l",
+    "sciatic_nerve_l",
+    "sacrotuberous_lig_l",
+    "pubococcygeus_l"
+   ]
+  },
+  {
+   "id": "sacrospinous_lig_r",
+   "kind": "mesh",
+   "parent": null,
+   "system": "ligaments",
+   "side": "right",
+   "layer": 2,
+   "level": "core",
+   "defaultState": "shown",
+   "fidelity": "fitted",
+   "source": "zanatomy",
+   "fitError": 2.5,
+   "closed": true,
+   "tris": 580,
+   "bounds": {
+    "center": [
+     -0.035,
+     -0.035,
+     -0.06
+    ],
+    "radius": 0.03441
+   },
+   "labelAnchors": [
+    {
+     "name": "default",
+     "p": [
+      -0.03821,
+      -0.03314,
+      -0.06389
+     ]
+    }
+   ],
+   "neighbours": [
+    "pudendal_nerve_r",
+    "sciatic_nerve_r",
+    "sacrotuberous_lig_r",
+    "pubococcygeus_r"
+   ]
+  },
+  {
+   "id": "sacrotuberous_lig_l",
+   "kind": "mesh",
+   "parent": null,
+   "system": "ligaments",
+   "side": "left",
+   "layer": 2,
+   "level": "core",
+   "defaultState": "shown",
+   "fidelity": "fitted",
+   "source": "zanatomy",
+   "fitError": 2.5,
+   "closed": true,
+   "tris": 780,
+   "bounds": {
+    "center": [
+     0.0475,
+     -0.035,
+     -0.065
+    ],
+    "radius": 0.05525
+   },
+   "labelAnchors": [
+    {
+     "name": "default",
+     "p": [
+      0.04859,
+      -0.03574,
+      -0.0691
+     ]
+    }
+   ],
+   "neighbours": [
+    "sciatic_nerve_l",
+    "pudendal_nerve_l",
+    "piriformis_l",
+    "psoas_major_l"
+   ]
+  },
+  {
+   "id": "sacrotuberous_lig_r",
+   "kind": "mesh",
+   "parent": null,
+   "system": "ligaments",
+   "side": "right",
+   "layer": 2,
+   "level": "core",
+   "defaultState": "shown",
+   "fidelity": "fitted",
+   "source": "zanatomy",
+   "fitError": 2.5,
+   "closed": true,
+   "tris": 780,
+   "bounds": {
+    "center": [
+     -0.0475,
+     -0.035,
+     -0.065
+    ],
+    "radius": 0.05525
+   },
+   "labelAnchors": [
+    {
+     "name": "default",
+     "p": [
+      -0.04859,
+      -0.03574,
+      -0.0691
+     ]
+    }
+   ],
+   "neighbours": [
+    "sciatic_nerve_r",
+    "pudendal_nerve_r",
+    "piriformis_r",
+    "psoas_major_r"
+   ]
+  },
+  {
+   "id": "inguinal_lig_l",
+   "kind": "mesh",
+   "parent": null,
+   "system": "ligaments",
+   "side": "left",
+   "layer": 2,
+   "level": "core",
+   "defaultState": "shown",
+   "fidelity": "fitted",
+   "source": "zanatomy",
+   "fitError": 2.5,
+   "closed": true,
+   "tris": 940,
+   "bounds": {
+    "center": [
+     0.0725,
+     0.0125,
+     0.05855
+    ],
+    "radius": 0.0695
+   },
+   "labelAnchors": [
+    {
+     "name": "default",
+     "p": [
+      0.07612,
+      0.0137,
+      0.06332
+     ]
+    }
+   ],
+   "neighbours": [
+    "psoas_major_l",
+    "femoral_nerve_l",
+    "ureter_l",
+    "psoas_major_r"
+   ]
+  },
+  {
+   "id": "inguinal_lig_r",
+   "kind": "mesh",
+   "parent": null,
+   "system": "ligaments",
+   "side": "right",
+   "layer": 2,
+   "level": "core",
+   "defaultState": "shown",
+   "fidelity": "fitted",
+   "source": "zanatomy",
+   "fitError": 2.5,
+   "closed": true,
+   "tris": 940,
+   "bounds": {
+    "center": [
+     -0.0725,
+     0.0125,
+     0.05855
+    ],
+    "radius": 0.0695
+   },
+   "labelAnchors": [
+    {
+     "name": "default",
+     "p": [
+      -0.07612,
+      0.0137,
+      0.06332
+     ]
+    }
+   ],
+   "neighbours": [
+    "psoas_major_r",
+    "femoral_nerve_r",
+    "ureter_r",
+    "psoas_major_l"
+   ]
+  },
+  {
+   "id": "ant_sacroiliac_lig_l",
+   "kind": "mesh",
+   "parent": null,
+   "system": "ligaments",
+   "side": "left",
+   "layer": 2,
+   "level": "detail",
+   "defaultState": "shown",
+   "fidelity": "fitted",
+   "source": "zanatomy",
+   "fitError": 2.5,
+   "closed": true,
+   "tris": 952,
+   "bounds": {
+    "center": [
+     0.05,
+     0.05,
+     -0.055
+    ],
+    "radius": 0.022
+   },
+   "labelAnchors": [
+    {
+     "name": "default",
+     "p": [
+      0.05,
+      0.05,
+      -0.051
+     ]
+    }
+   ],
+   "neighbours": [
+    "psoas_major_l",
+    "ureter_l",
+    "femoral_nerve_l",
+    "obturator_nerve_l"
+   ]
+  },
+  {
+   "id": "ant_sacroiliac_lig_r",
+   "kind": "mesh",
+   "parent": null,
+   "system": "ligaments",
+   "side": "right",
+   "layer": 2,
+   "level": "detail",
+   "defaultState": "shown",
+   "fidelity": "fitted",
+   "source": "zanatomy",
+   "fitError": 2.5,
+   "closed": true,
+   "tris": 952,
+   "bounds": {
+    "center": [
+     -0.05,
+     0.05,
+     -0.055
+    ],
+    "radius": 0.022
+   },
+   "labelAnchors": [
+    {
+     "name": "default",
+     "p": [
+      -0.05,
+      0.05,
+      -0.051
+     ]
+    }
+   ],
+   "neighbours": [
+    "psoas_major_r",
+    "ureter_r",
+    "femoral_nerve_r",
+    "obturator_nerve_r"
+   ]
+  },
+  {
+   "id": "post_sacroiliac_lig_l",
+   "kind": "mesh",
+   "parent": null,
+   "system": "ligaments",
+   "side": "left",
+   "layer": 2,
+   "level": "detail",
+   "defaultState": "shown",
+   "fidelity": "fitted",
+   "source": "zanatomy",
+   "fitError": 2.5,
+   "closed": true,
+   "tris": 952,
+   "bounds": {
+    "center": [
+     0.05,
+     0.05,
+     -0.088
+    ],
+    "radius": 0.022
+   },
+   "labelAnchors": [
+    {
+     "name": "default",
+     "p": [
+      0.05,
+      0.05,
+      -0.084
+     ]
+    }
+   ],
+   "neighbours": [
+    "psoas_major_l",
+    "ureter_l",
+    "piriformis_l",
+    "ureter_r"
+   ]
+  },
+  {
+   "id": "post_sacroiliac_lig_r",
+   "kind": "mesh",
+   "parent": null,
+   "system": "ligaments",
+   "side": "right",
+   "layer": 2,
+   "level": "detail",
+   "defaultState": "shown",
+   "fidelity": "fitted",
+   "source": "zanatomy",
+   "fitError": 2.5,
+   "closed": true,
+   "tris": 952,
+   "bounds": {
+    "center": [
+     -0.05,
+     0.05,
+     -0.088
+    ],
+    "radius": 0.022
+   },
+   "labelAnchors": [
+    {
+     "name": "default",
+     "p": [
+      -0.05,
+      0.05,
+      -0.084
+     ]
+    }
+   ],
+   "neighbours": [
+    "psoas_major_r",
+    "ureter_r",
+    "piriformis_r",
+    "ureter_l"
+   ]
+  },
+  {
+   "id": "iliolumbar_lig_l",
+   "kind": "mesh",
+   "parent": null,
+   "system": "ligaments",
+   "side": "left",
+   "layer": 2,
+   "level": "detail",
+   "defaultState": "shown",
+   "fidelity": "fitted",
+   "source": "zanatomy",
+   "fitError": 2.5,
+   "closed": true,
+   "tris": 520,
+   "bounds": {
+    "center": [
+     0.0475,
+     0.105,
+     -0.0525
+    ],
+    "radius": 0.02873
+   },
+   "labelAnchors": [
+    {
+     "name": "default",
+     "p": [
+      0.04816,
+      0.10728,
+      -0.05572
+     ]
+    }
+   ],
+   "neighbours": [
+    "ureter_l",
+    "psoas_major_l",
+    "ureter_r",
+    "ovarian_artery_l"
+   ]
+  },
+  {
+   "id": "iliolumbar_lig_r",
+   "kind": "mesh",
+   "parent": null,
+   "system": "ligaments",
+   "side": "right",
+   "layer": 2,
+   "level": "detail",
+   "defaultState": "shown",
+   "fidelity": "fitted",
+   "source": "zanatomy",
+   "fitError": 2.5,
+   "closed": true,
+   "tris": 520,
+   "bounds": {
+    "center": [
+     -0.0475,
+     0.105,
+     -0.0525
+    ],
+    "radius": 0.02873
+   },
+   "labelAnchors": [
+    {
+     "name": "default",
+     "p": [
+      -0.04816,
+      0.10728,
+      -0.05572
+     ]
+    }
+   ],
+   "neighbours": [
+    "ureter_r",
+    "psoas_major_r",
+    "ureter_l",
+    "ovarian_artery_r"
+   ]
+  },
+  {
+   "id": "obturator_membrane_l",
+   "kind": "mesh",
+   "parent": null,
+   "system": "ligaments",
+   "side": "left",
+   "layer": 2,
+   "level": "core",
+   "defaultState": "shown",
+   "fidelity": "fitted",
+   "source": "zanatomy",
+   "fitError": 2.5,
+   "closed": true,
+   "sheet": true,
+   "tris": 32,
+   "bounds": {
+    "center": [
+     0.055,
+     -0.038,
+     0.03
+    ],
+    "radius": 0.01985
+   },
+   "labelAnchors": [
+    {
+     "name": "default",
+     "p": [
+      0.055,
+      -0.038,
+      0.03
+     ]
+    }
+   ],
+   "neighbours": [
+    "pubis_l",
+    "tendinous_arch_levator_l",
+    "psoas_major_l",
+    "femoral_nerve_l"
+   ]
+  },
+  {
+   "id": "obturator_membrane_r",
+   "kind": "mesh",
+   "parent": null,
+   "system": "ligaments",
+   "side": "right",
+   "layer": 2,
+   "level": "core",
+   "defaultState": "shown",
+   "fidelity": "fitted",
+   "source": "zanatomy",
+   "fitError": 2.5,
+   "closed": true,
+   "sheet": true,
+   "tris": 32,
+   "bounds": {
+    "center": [
+     -0.055,
+     -0.038,
+     0.03
+    ],
+    "radius": 0.01985
+   },
+   "labelAnchors": [
+    {
+     "name": "default",
+     "p": [
+      -0.055,
+      -0.038,
+      0.03
+     ]
+    }
+   ],
+   "neighbours": [
+    "pubis_r",
+    "tendinous_arch_levator_r",
+    "psoas_major_r",
+    "femoral_nerve_r"
+   ]
+  },
+  {
+   "id": "pubic_ligaments",
+   "kind": "mesh",
+   "parent": null,
+   "system": "ligaments",
+   "side": "midline",
+   "layer": 2,
+   "level": "detail",
+   "defaultState": "shown",
+   "fidelity": "fitted",
+   "source": "zanatomy",
+   "fitError": 2.5,
+   "closed": true,
+   "tris": 440,
+   "bounds": {
+    "center": [
+     0,
+     -0.052,
+     0.074
+    ],
+    "radius": 0.019
+   },
+   "labelAnchors": [
+    {
+     "name": "default",
+     "p": [
+      0,
+      -0.0482,
+      0.07524
+     ]
+    }
+   ],
+   "neighbours": [
+    "urethra",
+    "pubis_l",
+    "pubis_r",
+    "interpubic_disc"
+   ]
+  },
+  {
+   "id": "interpubic_disc",
+   "kind": "mesh",
+   "parent": null,
+   "system": "ligaments",
+   "side": "midline",
+   "layer": 2,
+   "level": "detail",
+   "defaultState": "shown",
+   "fidelity": "fitted",
+   "source": "zanatomy",
+   "fitError": 2.5,
+   "closed": true,
+   "tris": 12,
+   "bounds": {
+    "center": [
+     0,
+     -0.036,
+     0.072
+    ],
+    "radius": 0.01552
+   },
+   "labelAnchors": [
+    {
+     "name": "default",
+     "p": [
+      0.003,
+      -0.022,
+      0.078
+     ]
+    }
+   ],
+   "neighbours": [
+    "urethra",
+    "pubic_ligaments",
+    "pubis_l",
+    "pubis_r"
+   ]
+  },
+  {
+   "id": "broad_lig_l",
+   "kind": "mesh",
+   "parent": null,
+   "system": "ligaments",
+   "side": "left",
+   "layer": 2,
+   "level": "core",
+   "defaultState": "shown",
+   "fidelity": "modelled",
+   "source": "project",
+   "fitError": null,
+   "closed": true,
+   "sheet": true,
+   "tris": 32,
+   "bounds": {
+    "center": [
+     0.045,
+     0.02,
+     -0.006
+    ],
+    "radius": 0.03182
+   },
+   "labelAnchors": [
+    {
+     "name": "default",
+     "p": [
+      0.045,
+      0.02,
+      -0.006
+     ]
+    }
+   ],
+   "neighbours": [
+    "psoas_major_l",
+    "femoral_nerve_l",
+    "obturator_nerve_l",
+    "external_iliac_vein_l"
+   ]
+  },
+  {
+   "id": "broad_lig_r",
+   "kind": "mesh",
+   "parent": null,
+   "system": "ligaments",
+   "side": "right",
+   "layer": 2,
+   "level": "core",
+   "defaultState": "shown",
+   "fidelity": "modelled",
+   "source": "project",
+   "fitError": null,
+   "closed": true,
+   "sheet": true,
+   "tris": 32,
+   "bounds": {
+    "center": [
+     -0.045,
+     0.02,
+     -0.006
+    ],
+    "radius": 0.03182
+   },
+   "labelAnchors": [
+    {
+     "name": "default",
+     "p": [
+      -0.045,
+      0.02,
+      -0.006
+     ]
+    }
+   ],
+   "neighbours": [
+    "psoas_major_r",
+    "femoral_nerve_r",
+    "obturator_nerve_r",
+    "external_iliac_vein_r"
+   ]
+  },
+  {
+   "id": "round_lig_l",
+   "kind": "mesh",
+   "parent": null,
+   "system": "ligaments",
+   "side": "left",
+   "layer": 2,
+   "level": "core",
+   "defaultState": "shown",
+   "fidelity": "modelled",
+   "source": "project",
+   "fitError": null,
+   "closed": true,
+   "tris": 860,
+   "bounds": {
+    "center": [
+     0.04958,
+     0.0185,
+     0.045
+    ],
+    "radius": 0.05392
+   },
+   "labelAnchors": [
+    {
+     "name": "default",
+     "p": [
+      0.06433,
+      0.03136,
+      0.03876
+     ]
+    }
+   ],
+   "neighbours": [
+    "psoas_major_l",
+    "femoral_nerve_l",
+    "obturator_nerve_l",
+    "external_iliac_artery_l"
+   ]
+  },
+  {
+   "id": "round_lig_r",
+   "kind": "mesh",
+   "parent": null,
+   "system": "ligaments",
+   "side": "right",
+   "layer": 2,
+   "level": "core",
+   "defaultState": "shown",
+   "fidelity": "modelled",
+   "source": "project",
+   "fitError": null,
+   "closed": true,
+   "tris": 860,
+   "bounds": {
+    "center": [
+     -0.04958,
+     0.0185,
+     0.045
+    ],
+    "radius": 0.05392
+   },
+   "labelAnchors": [
+    {
+     "name": "default",
+     "p": [
+      -0.06433,
+      0.03136,
+      0.03876
+     ]
+    }
+   ],
+   "neighbours": [
+    "psoas_major_r",
+    "femoral_nerve_r",
+    "obturator_nerve_r",
+    "external_iliac_artery_r"
+   ]
+  },
+  {
+   "id": "ovarian_lig_l",
+   "kind": "mesh",
+   "parent": null,
+   "system": "ligaments",
+   "side": "left",
+   "layer": 2,
+   "level": "core",
+   "defaultState": "shown",
+   "fidelity": "modelled",
+   "source": "project",
+   "fitError": null,
+   "closed": true,
+   "tris": 440,
+   "bounds": {
+    "center": [
+     0.0375,
+     0.0325,
+     -0.01
+    ],
+    "radius": 0.01392
+   },
+   "labelAnchors": [
+    {
+     "name": "default",
+     "p": [
+      0.03801,
+      0.03494,
+      -0.01019
+     ]
+    }
+   ],
+   "neighbours": [
+    "psoas_major_l",
+    "femoral_nerve_l",
+    "obturator_nerve_l",
+    "external_iliac_vein_l"
+   ]
+  },
+  {
+   "id": "ovarian_lig_r",
+   "kind": "mesh",
+   "parent": null,
+   "system": "ligaments",
+   "side": "right",
+   "layer": 2,
+   "level": "core",
+   "defaultState": "shown",
+   "fidelity": "modelled",
+   "source": "project",
+   "fitError": null,
+   "closed": true,
+   "tris": 440,
+   "bounds": {
+    "center": [
+     -0.0375,
+     0.0325,
+     -0.01
+    ],
+    "radius": 0.01392
+   },
+   "labelAnchors": [
+    {
+     "name": "default",
+     "p": [
+      -0.03801,
+      0.03494,
+      -0.01019
+     ]
+    }
+   ],
+   "neighbours": [
+    "psoas_major_r",
+    "femoral_nerve_r",
+    "obturator_nerve_r",
+    "external_iliac_vein_r"
+   ]
+  },
+  {
+   "id": "suspensory_lig_ovary_l",
+   "kind": "mesh",
+   "parent": null,
+   "system": "ligaments",
+   "side": "left",
+   "layer": 2,
+   "level": "core",
+   "defaultState": "shown",
+   "fidelity": "modelled",
+   "source": "project",
+   "fitError": null,
+   "closed": true,
+   "tris": 500,
+   "bounds": {
+    "center": [
+     0.08,
+     0.051,
+     -0.0275
+    ],
+    "radius": 0.02441
+   },
+   "labelAnchors": [
+    {
+     "name": "default",
+     "p": [
+      0.07894,
+      0.04849,
+      -0.02917
+     ]
+    }
+   ],
+   "neighbours": [
+    "psoas_major_l",
+    "femoral_nerve_l",
+    "ureter_l",
+    "obturator_nerve_l"
+   ]
+  },
+  {
+   "id": "suspensory_lig_ovary_r",
+   "kind": "mesh",
+   "parent": null,
+   "system": "ligaments",
+   "side": "right",
+   "layer": 2,
+   "level": "core",
+   "defaultState": "shown",
+   "fidelity": "modelled",
+   "source": "project",
+   "fitError": null,
+   "closed": true,
+   "tris": 500,
+   "bounds": {
+    "center": [
+     -0.08,
+     0.051,
+     -0.0275
+    ],
+    "radius": 0.02441
+   },
+   "labelAnchors": [
+    {
+     "name": "default",
+     "p": [
+      -0.07894,
+      0.04849,
+      -0.02917
+     ]
+    }
+   ],
+   "neighbours": [
+    "psoas_major_r",
+    "femoral_nerve_r",
+    "ureter_r",
+    "obturator_nerve_r"
+   ]
+  },
+  {
+   "id": "uterosacral_lig_l",
+   "kind": "mesh",
+   "parent": null,
+   "system": "ligaments",
+   "side": "left",
+   "layer": 2,
+   "level": "core",
+   "defaultState": "shown",
+   "fidelity": "modelled",
+   "source": "project",
+   "fitError": null,
+   "closed": true,
+   "tris": 580,
+   "bounds": {
+    "center": [
+     0.01759,
+     0.0075,
+     -0.046
+    ],
+    "radius": 0.0311
+   },
+   "labelAnchors": [
+    {
+     "name": "default",
+     "p": [
+      0.0217,
+      0.00031,
+      -0.04731
+     ]
+    }
+   ],
+   "neighbours": [
+    "psoas_major_l",
+    "rectum",
+    "psoas_major_r",
+    "femoral_nerve_l"
+   ]
+  },
+  {
+   "id": "uterosacral_lig_r",
+   "kind": "mesh",
+   "parent": null,
+   "system": "ligaments",
+   "side": "right",
+   "layer": 2,
+   "level": "core",
+   "defaultState": "shown",
+   "fidelity": "modelled",
+   "source": "project",
+   "fitError": null,
+   "closed": true,
+   "tris": 580,
+   "bounds": {
+    "center": [
+     -0.01759,
+     0.0075,
+     -0.046
+    ],
+    "radius": 0.0311
+   },
+   "labelAnchors": [
+    {
+     "name": "default",
+     "p": [
+      -0.0217,
+      0.00031,
+      -0.04731
+     ]
+    }
+   ],
+   "neighbours": [
+    "psoas_major_r",
+    "rectum",
+    "psoas_major_l",
+    "femoral_nerve_r"
+   ]
+  },
+  {
+   "id": "cardinal_lig_l",
+   "kind": "mesh",
+   "parent": null,
+   "system": "ligaments",
+   "side": "left",
+   "layer": 2,
+   "level": "core",
+   "defaultState": "shown",
+   "fidelity": "modelled",
+   "source": "project",
+   "fitError": null,
+   "closed": true,
+   "tris": 520,
+   "bounds": {
+    "center": [
+     0.036,
+     -0.014,
+     -0.0135
+    ],
+    "radius": 0.02811
+   },
+   "labelAnchors": [
+    {
+     "name": "default",
+     "p": [
+      0.03639,
+      -0.01022,
+      -0.01227
+     ]
+    }
+   ],
+   "neighbours": [
+    "pudendal_nerve_l",
+    "psoas_major_l",
+    "femoral_nerve_l",
+    "tendinous_arch_levator_l"
+   ]
+  },
+  {
+   "id": "cardinal_lig_r",
+   "kind": "mesh",
+   "parent": null,
+   "system": "ligaments",
+   "side": "right",
+   "layer": 2,
+   "level": "core",
+   "defaultState": "shown",
+   "fidelity": "modelled",
+   "source": "project",
+   "fitError": null,
+   "closed": true,
+   "tris": 520,
+   "bounds": {
+    "center": [
+     -0.036,
+     -0.014,
+     -0.0135
+    ],
+    "radius": 0.02811
+   },
+   "labelAnchors": [
+    {
+     "name": "default",
+     "p": [
+      -0.03639,
+      -0.01022,
+      -0.01227
+     ]
+    }
+   ],
+   "neighbours": [
+    "pudendal_nerve_r",
+    "psoas_major_r",
+    "femoral_nerve_r",
+    "tendinous_arch_levator_r"
+   ]
+  },
+  {
+   "id": "levator_ani_l",
+   "kind": "group",
+   "parent": null,
+   "system": "muscles",
+   "side": "left",
+   "layer": 2,
+   "level": "core",
+   "defaultState": "shown",
+   "fidelity": "fitted",
+   "source": "zanatomy",
+   "fitError": 2.5,
+   "closed": null,
+   "tris": 0,
+   "bounds": {
+    "center": [
+     0.02996,
+     -0.05572,
+     -0.0065
+    ],
+    "radius": 0.08567
+   },
+   "labelAnchors": [
+    {
+     "name": "default",
+     "p": [
+      0.02996,
+      -0.05572,
+      -0.0065
+     ]
+    }
+   ],
+   "neighbours": [
+    "pubococcygeus_l",
+    "puborectalis_l",
+    "iliococcygeus_l"
+   ]
+  },
+  {
+   "id": "levator_ani_r",
+   "kind": "group",
+   "parent": null,
+   "system": "muscles",
+   "side": "right",
+   "layer": 2,
+   "level": "core",
+   "defaultState": "shown",
+   "fidelity": "fitted",
+   "source": "zanatomy",
+   "fitError": 2.5,
+   "closed": null,
+   "tris": 0,
+   "bounds": {
+    "center": [
+     -0.02996,
+     -0.05572,
+     -0.0065
+    ],
+    "radius": 0.08567
+   },
+   "labelAnchors": [
+    {
+     "name": "default",
+     "p": [
+      -0.02996,
+      -0.05572,
+      -0.0065
+     ]
+    }
+   ],
+   "neighbours": [
+    "pubococcygeus_r",
+    "puborectalis_r",
+    "iliococcygeus_r"
+   ]
+  },
+  {
+   "id": "pubococcygeus_l",
+   "kind": "mesh",
+   "parent": "levator_ani_l",
+   "system": "muscles",
+   "side": "left",
+   "layer": 2,
+   "level": "core",
+   "defaultState": "shown",
+   "fidelity": "fitted",
+   "source": "zanatomy",
+   "fitError": 2.5,
+   "closed": true,
+   "tris": 940,
+   "bounds": {
+    "center": [
+     0.01293,
+     -0.05402,
+     -0.01
+    ],
+    "radius": 0.07205
+   },
+   "labelAnchors": [
+    {
+     "name": "default",
+     "p": [
+      0.01512,
+      -0.0559,
+      -0.0118
+     ]
+    }
+   ],
+   "neighbours": [
+    "pudendal_nerve_l",
+    "puborectalis_l",
+    "pubococcygeus_r",
+    "vagina"
+   ]
+  },
+  {
+   "id": "pubococcygeus_r",
+   "kind": "mesh",
+   "parent": "levator_ani_r",
+   "system": "muscles",
+   "side": "right",
+   "layer": 2,
+   "level": "core",
+   "defaultState": "shown",
+   "fidelity": "fitted",
+   "source": "zanatomy",
+   "fitError": 2.5,
+   "closed": true,
+   "tris": 940,
+   "bounds": {
+    "center": [
+     -0.01293,
+     -0.05402,
+     -0.01
+    ],
+    "radius": 0.07205
+   },
+   "labelAnchors": [
+    {
+     "name": "default",
+     "p": [
+      -0.01512,
+      -0.0559,
+      -0.0118
+     ]
+    }
+   ],
+   "neighbours": [
+    "pudendal_nerve_r",
+    "puborectalis_r",
+    "pubococcygeus_l",
+    "vagina"
+   ]
+  },
+  {
+   "id": "puborectalis_l",
+   "kind": "mesh",
+   "parent": "levator_ani_l",
+   "system": "muscles",
+   "side": "left",
+   "layer": 2,
+   "level": "core",
+   "defaultState": "shown",
+   "fidelity": "fitted",
+   "source": "zanatomy",
+   "fitError": 2.5,
+   "closed": true,
+   "tris": 880,
+   "bounds": {
+    "center": [
+     0.01242,
+     -0.063,
+     0.0085
+    ],
+    "radius": 0.0618
+   },
+   "labelAnchors": [
+    {
+     "name": "default",
+     "p": [
+      0.01774,
+      -0.06492,
+      0.00785
+     ]
+    }
+   ],
+   "neighbours": [
+    "pubococcygeus_l",
+    "pubococcygeus_r",
+    "pudendal_nerve_l",
+    "puborectalis_r"
+   ]
+  },
+  {
+   "id": "puborectalis_r",
+   "kind": "mesh",
+   "parent": "levator_ani_r",
+   "system": "muscles",
+   "side": "right",
+   "layer": 2,
+   "level": "core",
+   "defaultState": "shown",
+   "fidelity": "fitted",
+   "source": "zanatomy",
+   "fitError": 2.5,
+   "closed": true,
+   "tris": 880,
+   "bounds": {
+    "center": [
+     -0.01242,
+     -0.063,
+     0.0085
+    ],
+    "radius": 0.0618
+   },
+   "labelAnchors": [
+    {
+     "name": "default",
+     "p": [
+      -0.01774,
+      -0.06492,
+      0.00785
+     ]
+    }
+   ],
+   "neighbours": [
+    "pubococcygeus_r",
+    "pubococcygeus_l",
+    "pudendal_nerve_r",
+    "puborectalis_l"
+   ]
+  },
+  {
+   "id": "iliococcygeus_l",
+   "kind": "mesh",
+   "parent": "levator_ani_l",
+   "system": "muscles",
+   "side": "left",
+   "layer": 2,
+   "level": "core",
+   "defaultState": "shown",
+   "fidelity": "fitted",
+   "source": "zanatomy",
+   "fitError": 2.5,
+   "closed": true,
+   "tris": 952,
+   "bounds": {
+    "center": [
+     0.042,
+     -0.045,
+     -0.035
+    ],
+    "radius": 0.034
+   },
+   "labelAnchors": [
+    {
+     "name": "default",
+     "p": [
+      0.04029,
+      -0.0497,
+      -0.035
+     ]
+    }
+   ],
+   "neighbours": [
+    "sciatic_nerve_l",
+    "pudendal_nerve_l",
+    "pubococcygeus_l",
+    "tendinous_arch_levator_l"
+   ]
+  },
+  {
+   "id": "iliococcygeus_r",
+   "kind": "mesh",
+   "parent": "levator_ani_r",
+   "system": "muscles",
+   "side": "right",
+   "layer": 2,
+   "level": "core",
+   "defaultState": "shown",
+   "fidelity": "fitted",
+   "source": "zanatomy",
+   "fitError": 2.5,
+   "closed": true,
+   "tris": 952,
+   "bounds": {
+    "center": [
+     -0.042,
+     -0.045,
+     -0.035
+    ],
+    "radius": 0.034
+   },
+   "labelAnchors": [
+    {
+     "name": "default",
+     "p": [
+      -0.04029,
+      -0.0497,
+      -0.035
+     ]
+    }
+   ],
+   "neighbours": [
+    "sciatic_nerve_r",
+    "pudendal_nerve_r",
+    "pubococcygeus_r",
+    "tendinous_arch_levator_r"
+   ]
+  },
+  {
+   "id": "coccygeus_l",
+   "kind": "mesh",
+   "parent": null,
+   "system": "muscles",
+   "side": "left",
+   "layer": 2,
+   "level": "core",
+   "defaultState": "shown",
+   "fidelity": "fitted",
+   "source": "zanatomy",
+   "fitError": 2.5,
+   "closed": true,
+   "tris": 952,
+   "bounds": {
+    "center": [
+     0.03,
+     -0.03,
+     -0.078
+    ],
+    "radius": 0.022
+   },
+   "labelAnchors": [
+    {
+     "name": "default",
+     "p": [
+      0.03148,
+      -0.02522,
+      -0.078
+     ]
+    }
+   ],
+   "neighbours": [
+    "sciatic_nerve_l",
+    "sacrotuberous_lig_l",
+    "pudendal_nerve_l",
+    "rectum"
+   ]
+  },
+  {
+   "id": "coccygeus_r",
+   "kind": "mesh",
+   "parent": null,
+   "system": "muscles",
+   "side": "right",
+   "layer": 2,
+   "level": "core",
+   "defaultState": "shown",
+   "fidelity": "fitted",
+   "source": "zanatomy",
+   "fitError": 2.5,
+   "closed": true,
+   "tris": 952,
+   "bounds": {
+    "center": [
+     -0.03,
+     -0.03,
+     -0.078
+    ],
+    "radius": 0.022
+   },
+   "labelAnchors": [
+    {
+     "name": "default",
+     "p": [
+      -0.03148,
+      -0.02522,
+      -0.078
+     ]
+    }
+   ],
+   "neighbours": [
+    "sciatic_nerve_r",
+    "sacrotuberous_lig_r",
+    "pudendal_nerve_r",
+    "rectum"
+   ]
+  },
+  {
+   "id": "tendinous_arch_levator_l",
+   "kind": "mesh",
+   "parent": null,
+   "system": "muscles",
+   "side": "left",
+   "layer": 2,
+   "level": "detail",
+   "defaultState": "shown",
+   "fidelity": "fitted",
+   "source": "zanatomy",
+   "fitError": 2.5,
+   "closed": true,
+   "tris": 880,
+   "bounds": {
+    "center": [
+     0.05205,
+     -0.0375,
+     0.0025
+    ],
+    "radius": 0.06079
+   },
+   "labelAnchors": [
+    {
+     "name": "default",
+     "p": [
+      0.0584,
+      -0.03596,
+      0.00312
+     ]
+    }
+   ],
+   "neighbours": [
+    "pudendal_nerve_l",
+    "sciatic_nerve_l",
+    "internal_pudendal_artery_l",
+    "internal_pudendal_vein_l"
+   ]
+  },
+  {
+   "id": "tendinous_arch_levator_r",
+   "kind": "mesh",
+   "parent": null,
+   "system": "muscles",
+   "side": "right",
+   "layer": 2,
+   "level": "detail",
+   "defaultState": "shown",
+   "fidelity": "fitted",
+   "source": "zanatomy",
+   "fitError": 2.5,
+   "closed": true,
+   "tris": 880,
+   "bounds": {
+    "center": [
+     -0.05205,
+     -0.0375,
+     0.0025
+    ],
+    "radius": 0.06079
+   },
+   "labelAnchors": [
+    {
+     "name": "default",
+     "p": [
+      -0.0584,
+      -0.03596,
+      0.00312
+     ]
+    }
+   ],
+   "neighbours": [
+    "pudendal_nerve_r",
+    "sciatic_nerve_r",
+    "internal_pudendal_artery_r",
+    "internal_pudendal_vein_r"
+   ]
+  },
+  {
+   "id": "obturator_internus_l",
+   "kind": "mesh",
+   "parent": null,
+   "system": "muscles",
+   "side": "left",
+   "layer": 2,
+   "level": "core",
+   "defaultState": "shown",
+   "fidelity": "fitted",
+   "source": "zanatomy",
+   "fitError": 2.5,
+   "closed": true,
+   "tris": 952,
+   "bounds": {
+    "center": [
+     0.072,
+     -0.032,
+     0
+    ],
+    "radius": 0.04
+   },
+   "labelAnchors": [
+    {
+     "name": "default",
+     "p": [
+      0.064,
+      -0.032,
+      0
+     ]
+    }
+   ],
+   "neighbours": [
+    "psoas_major_l",
+    "femoral_nerve_l",
+    "sciatic_nerve_l",
+    "pudendal_nerve_l"
+   ]
+  },
+  {
+   "id": "obturator_internus_r",
+   "kind": "mesh",
+   "parent": null,
+   "system": "muscles",
+   "side": "right",
+   "layer": 2,
+   "level": "core",
+   "defaultState": "shown",
+   "fidelity": "fitted",
+   "source": "zanatomy",
+   "fitError": 2.5,
+   "closed": true,
+   "tris": 952,
+   "bounds": {
+    "center": [
+     -0.072,
+     -0.032,
+     0
+    ],
+    "radius": 0.04
+   },
+   "labelAnchors": [
+    {
+     "name": "default",
+     "p": [
+      -0.08,
+      -0.032,
+      0
+     ]
+    }
+   ],
+   "neighbours": [
+    "psoas_major_r",
+    "femoral_nerve_r",
+    "sciatic_nerve_r",
+    "pudendal_nerve_r"
+   ]
+  },
+  {
+   "id": "piriformis_l",
+   "kind": "mesh",
+   "parent": null,
+   "system": "muscles",
+   "side": "left",
+   "layer": 2,
+   "level": "core",
+   "defaultState": "shown",
+   "fidelity": "fitted",
+   "source": "zanatomy",
+   "fitError": 2.5,
+   "closed": true,
+   "tris": 900,
+   "bounds": {
+    "center": [
+     0.075,
+     0.005,
+     -0.0625
+    ],
+    "radius": 0.07058
+   },
+   "labelAnchors": [
+    {
+     "name": "default",
+     "p": [
+      0.07457,
+      0.00839,
+      -0.06202
+     ]
+    }
+   ],
+   "neighbours": [
+    "psoas_major_l",
+    "femoral_nerve_l",
+    "pudendal_nerve_l",
+    "sciatic_nerve_l"
+   ]
+  },
+  {
+   "id": "piriformis_r",
+   "kind": "mesh",
+   "parent": null,
+   "system": "muscles",
+   "side": "right",
+   "layer": 2,
+   "level": "core",
+   "defaultState": "shown",
+   "fidelity": "fitted",
+   "source": "zanatomy",
+   "fitError": 2.5,
+   "closed": true,
+   "tris": 900,
+   "bounds": {
+    "center": [
+     -0.075,
+     0.005,
+     -0.0625
+    ],
+    "radius": 0.07058
+   },
+   "labelAnchors": [
+    {
+     "name": "default",
+     "p": [
+      -0.07457,
+      0.00839,
+      -0.06202
+     ]
+    }
+   ],
+   "neighbours": [
+    "psoas_major_r",
+    "femoral_nerve_r",
+    "pudendal_nerve_r",
+    "sciatic_nerve_r"
+   ]
+  },
+  {
+   "id": "iliacus_l",
+   "kind": "mesh",
+   "parent": null,
+   "system": "muscles",
+   "side": "left",
+   "layer": 2,
+   "level": "core",
+   "defaultState": "shown",
+   "fidelity": "fitted",
+   "source": "zanatomy",
+   "fitError": 2.5,
+   "closed": true,
+   "tris": 952,
+   "bounds": {
+    "center": [
+     0.09,
+     0.07,
+     0.008
+    ],
+    "radius": 0.055
+   },
+   "labelAnchors": [
+    {
+     "name": "default",
+     "p": [
+      0.09682,
+      0.06891,
+      0.01523
+     ]
+    }
+   ],
+   "neighbours": [
+    "psoas_major_l",
+    "ureter_l",
+    "femoral_nerve_l",
+    "iliohypogastric_nerve_l"
+   ]
+  },
+  {
+   "id": "iliacus_r",
+   "kind": "mesh",
+   "parent": null,
+   "system": "muscles",
+   "side": "right",
+   "layer": 2,
+   "level": "core",
+   "defaultState": "shown",
+   "fidelity": "fitted",
+   "source": "zanatomy",
+   "fitError": 2.5,
+   "closed": true,
+   "tris": 952,
+   "bounds": {
+    "center": [
+     -0.09,
+     0.07,
+     0.008
+    ],
+    "radius": 0.055
+   },
+   "labelAnchors": [
+    {
+     "name": "default",
+     "p": [
+      -0.09682,
+      0.06891,
+      0.01523
+     ]
+    }
+   ],
+   "neighbours": [
+    "psoas_major_r",
+    "ureter_r",
+    "femoral_nerve_r",
+    "iliohypogastric_nerve_r"
+   ]
+  },
+  {
+   "id": "psoas_major_l",
+   "kind": "mesh",
+   "parent": null,
+   "system": "muscles",
+   "side": "left",
+   "layer": 2,
+   "level": "core",
+   "defaultState": "shown",
+   "fidelity": "fitted",
+   "source": "zanatomy",
+   "fitError": 2.5,
+   "closed": true,
+   "tris": 1660,
+   "bounds": {
+    "center": [
+     0.0625,
+     0.0875,
+     0.00256
+    ],
+    "radius": 0.15253
+   },
+   "labelAnchors": [
+    {
+     "name": "default",
+     "p": [
+      0.06811,
+      0.09133,
+      0.00876
+     ]
+    }
+   ],
+   "neighbours": [
+    "ureter_l",
+    "femoral_nerve_l",
+    "iliohypogastric_nerve_l",
+    "ureter_r"
+   ]
+  },
+  {
+   "id": "psoas_major_r",
+   "kind": "mesh",
+   "parent": null,
+   "system": "muscles",
+   "side": "right",
+   "layer": 2,
+   "level": "core",
+   "defaultState": "shown",
+   "fidelity": "fitted",
+   "source": "zanatomy",
+   "fitError": 2.5,
+   "closed": true,
+   "tris": 1660,
+   "bounds": {
+    "center": [
+     -0.0625,
+     0.0875,
+     0.00256
+    ],
+    "radius": 0.15253
+   },
+   "labelAnchors": [
+    {
+     "name": "default",
+     "p": [
+      -0.06811,
+      0.09133,
+      0.00876
+     ]
+    }
+   ],
+   "neighbours": [
+    "ureter_r",
+    "femoral_nerve_r",
+    "iliohypogastric_nerve_r",
+    "ureter_l"
+   ]
+  },
+  {
+   "id": "external_anal_sphincter",
+   "kind": "mesh",
+   "parent": null,
+   "system": "muscles",
+   "side": "midline",
+   "layer": 2,
+   "level": "core",
+   "defaultState": "shown",
+   "fidelity": "fitted",
+   "source": "zanatomy",
+   "fitError": 2.5,
+   "closed": true,
+   "tris": 560,
+   "bounds": {
+    "center": [
+     0,
+     -0.088,
+     -0.035
+    ],
+    "radius": 0.0155
+   },
+   "labelAnchors": [
+    {
+     "name": "default",
+     "p": [
+      -0.00586,
+      -0.0891,
+      -0.0376
+     ]
+    }
+   ],
+   "neighbours": [
+    "pubococcygeus_l",
+    "pubococcygeus_r",
+    "puborectalis_l",
+    "puborectalis_r"
+   ]
+  },
+  {
+   "id": "perineal_membrane",
+   "kind": "mesh",
+   "parent": null,
+   "system": "muscles",
+   "side": "midline",
+   "layer": 1,
+   "level": "core",
+   "defaultState": "shown",
+   "fidelity": "modelled",
+   "source": "project",
+   "fitError": null,
+   "closed": true,
+   "sheet": true,
+   "tris": 32,
+   "bounds": {
+    "center": [
+     0,
+     -0.074,
+     0.04
+    ],
+    "radius": 0.03354
+   },
+   "labelAnchors": [
+    {
+     "name": "default",
+     "p": [
+      0,
+      -0.074,
+      0.04
+     ]
+    }
+   ],
+   "neighbours": [
+    "puborectalis_l",
+    "puborectalis_r",
+    "ischiocavernosus_l",
+    "ischiocavernosus_r"
+   ]
+  },
+  {
+   "id": "superficial_transverse_perineal_l",
+   "kind": "mesh",
+   "parent": null,
+   "system": "muscles",
+   "side": "left",
+   "layer": 1,
+   "level": "core",
+   "defaultState": "shown",
+   "fidelity": "modelled",
+   "source": "project",
+   "fitError": null,
+   "closed": true,
+   "tris": 520,
+   "bounds": {
+    "center": [
+     0.027,
+     -0.0845,
+     0.008
+    ],
+    "radius": 0.02642
+   },
+   "labelAnchors": [
+    {
+     "name": "default",
+     "p": [
+      0.02695,
+      -0.08691,
+      0.00622
+     ]
+    }
+   ],
+   "neighbours": [
+    "puborectalis_l",
+    "pubococcygeus_l",
+    "pubococcygeus_r",
+    "puborectalis_r"
+   ]
+  },
+  {
+   "id": "superficial_transverse_perineal_r",
+   "kind": "mesh",
+   "parent": null,
+   "system": "muscles",
+   "side": "right",
+   "layer": 1,
+   "level": "core",
+   "defaultState": "shown",
+   "fidelity": "modelled",
+   "source": "project",
+   "fitError": null,
+   "closed": true,
+   "tris": 520,
+   "bounds": {
+    "center": [
+     -0.027,
+     -0.0845,
+     0.008
+    ],
+    "radius": 0.02642
+   },
+   "labelAnchors": [
+    {
+     "name": "default",
+     "p": [
+      -0.02695,
+      -0.08691,
+      0.00622
+     ]
+    }
+   ],
+   "neighbours": [
+    "puborectalis_r",
+    "pubococcygeus_r",
+    "pubococcygeus_l",
+    "puborectalis_l"
+   ]
+  },
+  {
+   "id": "bulbospongiosus_l",
+   "kind": "mesh",
+   "parent": null,
+   "system": "muscles",
+   "side": "left",
+   "layer": 1,
+   "level": "core",
+   "defaultState": "shown",
+   "fidelity": "modelled",
+   "source": "project",
+   "fitError": null,
+   "closed": true,
+   "tris": 540,
+   "bounds": {
+    "center": [
+     0.00942,
+     -0.08949,
+     0.041
+    ],
+    "radius": 0.02742
+   },
+   "labelAnchors": [
+    {
+     "name": "default",
+     "p": [
+      0.01021,
+      -0.09148,
+      0.04232
+     ]
+    }
+   ],
+   "neighbours": [
+    "puborectalis_l",
+    "puborectalis_r",
+    "pubococcygeus_l",
+    "pubococcygeus_r"
+   ]
+  },
+  {
+   "id": "bulbospongiosus_r",
+   "kind": "mesh",
+   "parent": null,
+   "system": "muscles",
+   "side": "right",
+   "layer": 1,
+   "level": "core",
+   "defaultState": "shown",
+   "fidelity": "modelled",
+   "source": "project",
+   "fitError": null,
+   "closed": true,
+   "tris": 540,
+   "bounds": {
+    "center": [
+     -0.00942,
+     -0.08949,
+     0.041
+    ],
+    "radius": 0.02742
+   },
+   "labelAnchors": [
+    {
+     "name": "default",
+     "p": [
+      -0.01021,
+      -0.09148,
+      0.04232
+     ]
+    }
+   ],
+   "neighbours": [
+    "puborectalis_r",
+    "puborectalis_l",
+    "pubococcygeus_r",
+    "pubococcygeus_l"
+   ]
+  },
+  {
+   "id": "ischiocavernosus_l",
+   "kind": "mesh",
+   "parent": null,
+   "system": "muscles",
+   "side": "left",
+   "layer": 1,
+   "level": "core",
+   "defaultState": "shown",
+   "fidelity": "modelled",
+   "source": "project",
+   "fitError": null,
+   "closed": true,
+   "tris": 700,
+   "bounds": {
+    "center": [
+     0.0325,
+     -0.078,
+     0.035
+    ],
+    "radius": 0.04505
+   },
+   "labelAnchors": [
+    {
+     "name": "default",
+     "p": [
+      0.0366,
+      -0.07734,
+      0.03573
+     ]
+    }
+   ],
+   "neighbours": [
+    "pubococcygeus_l",
+    "puborectalis_l",
+    "pubococcygeus_r",
+    "puborectalis_r"
+   ]
+  },
+  {
+   "id": "ischiocavernosus_r",
+   "kind": "mesh",
+   "parent": null,
+   "system": "muscles",
+   "side": "right",
+   "layer": 1,
+   "level": "core",
+   "defaultState": "shown",
+   "fidelity": "modelled",
+   "source": "project",
+   "fitError": null,
+   "closed": true,
+   "tris": 700,
+   "bounds": {
+    "center": [
+     -0.0325,
+     -0.078,
+     0.035
+    ],
+    "radius": 0.04505
+   },
+   "labelAnchors": [
+    {
+     "name": "default",
+     "p": [
+      -0.0366,
+      -0.07734,
+      0.03573
+     ]
+    }
+   ],
+   "neighbours": [
+    "pubococcygeus_r",
+    "puborectalis_r",
+    "pubococcygeus_l",
+    "puborectalis_l"
+   ]
+  },
+  {
+   "id": "uterus",
+   "kind": "group",
+   "parent": null,
+   "system": "reproductive",
+   "side": "midline",
+   "layer": 3,
+   "level": "core",
+   "defaultState": "shown",
+   "fidelity": "atlas",
+   "source": "hra",
+   "fitError": null,
+   "closed": null,
+   "tris": 0,
+   "bounds": {
+    "center": [
+     0,
+     0.016,
+     -0.00271
+    ],
+    "radius": 0.06598
+   },
+   "labelAnchors": [
+    {
+     "name": "default",
+     "p": [
+      0,
+      0.016,
+      -0.00271
+     ]
+    }
+   ],
+   "neighbours": [
+    "uterus_fundus",
+    "uterus_body",
+    "uterus_cervix"
+   ]
+  },
+  {
+   "id": "uterus_fundus",
+   "kind": "mesh",
+   "parent": "uterus",
+   "system": "reproductive",
+   "side": "midline",
+   "layer": 3,
+   "level": "core",
+   "defaultState": "shown",
+   "fidelity": "atlas",
+   "source": "hra",
+   "fitError": null,
+   "closed": true,
+   "tris": 952,
+   "bounds": {
+    "center": [
+     0,
+     0.05,
+     0.01
+    ],
+    "radius": 0.028
+   },
+   "labelAnchors": [
+    {
+     "name": "default",
+     "p": [
+      0,
+      0.066,
+      0.01
+     ]
+    }
+   ],
+   "neighbours": [
+    "psoas_major_l",
+    "psoas_major_r",
+    "ureter_l",
+    "ureter_r"
+   ]
+  },
+  {
+   "id": "uterus_body",
+   "kind": "mesh",
+   "parent": "uterus",
+   "system": "reproductive",
+   "side": "midline",
+   "layer": 3,
+   "level": "core",
+   "defaultState": "shown",
+   "fidelity": "atlas",
+   "source": "hra",
+   "fitError": null,
+   "closed": true,
+   "tris": 952,
+   "bounds": {
+    "center": [
+     0,
+     0.027,
+     0.002
+    ],
+    "radius": 0.025
+   },
+   "labelAnchors": [
+    {
+     "name": "default",
+     "p": [
+      0,
+      0.02014,
+      0.02079
+     ]
+    }
+   ],
+   "neighbours": [
+    "psoas_major_l",
+    "psoas_major_r",
+    "ureter_l",
+    "ureter_r"
+   ]
+  },
+  {
+   "id": "uterus_cervix",
+   "kind": "mesh",
+   "parent": "uterus",
+   "system": "reproductive",
+   "side": "midline",
+   "layer": 3,
+   "level": "core",
+   "defaultState": "shown",
+   "fidelity": "atlas",
+   "source": "hra",
+   "fitError": null,
+   "closed": true,
+   "tris": 440,
+   "bounds": {
+    "center": [
+     0,
+     -0.009,
+     -0.016
+    ],
+    "radius": 0.02711
+   },
+   "labelAnchors": [
+    {
+     "name": "default",
+     "p": [
+      0.00142,
+      -0.00709,
+      -0.01237
+     ]
+    }
+   ],
+   "neighbours": [
+    "psoas_major_l",
+    "psoas_major_r",
+    "pubococcygeus_l",
+    "pubococcygeus_r"
+   ]
+  },
+  {
+   "id": "fallopian_tube_l",
+   "kind": "group",
+   "parent": null,
+   "system": "reproductive",
+   "side": "left",
+   "layer": 3,
+   "level": "core",
+   "defaultState": "shown",
+   "fidelity": "atlas",
+   "source": "hra",
+   "fitError": null,
+   "closed": null,
+   "tris": 0,
+   "bounds": {
+    "center": [
+     0.053,
+     0.03425,
+     -0.01179
+    ],
+    "radius": 0.04308
+   },
+   "labelAnchors": [
+    {
+     "name": "default",
+     "p": [
+      0.053,
+      0.03425,
+      -0.01179
+     ]
+    }
+   ],
+   "neighbours": [
+    "fallopian_tube_l_isthmus",
+    "fallopian_tube_l_ampulla",
+    "fallopian_tube_l_infundibulum",
+    "fallopian_tube_l_fimbriae"
+   ]
+  },
+  {
+   "id": "fallopian_tube_r",
+   "kind": "group",
+   "parent": null,
+   "system": "reproductive",
+   "side": "right",
+   "layer": 3,
+   "level": "core",
+   "defaultState": "shown",
+   "fidelity": "atlas",
+   "source": "hra",
+   "fitError": null,
+   "closed": null,
+   "tris": 0,
+   "bounds": {
+    "center": [
+     -0.053,
+     0.03425,
+     -0.01179
+    ],
+    "radius": 0.04308
+   },
+   "labelAnchors": [
+    {
+     "name": "default",
+     "p": [
+      -0.053,
+      0.03425,
+      -0.01179
+     ]
+    }
+   ],
+   "neighbours": [
+    "fallopian_tube_r_isthmus",
+    "fallopian_tube_r_ampulla",
+    "fallopian_tube_r_infundibulum",
+    "fallopian_tube_r_fimbriae"
+   ]
+  },
+  {
+   "id": "fallopian_tube_l_isthmus",
+   "kind": "mesh",
+   "parent": "fallopian_tube_l",
+   "system": "reproductive",
+   "side": "left",
+   "layer": 3,
+   "level": "detail",
+   "defaultState": "shown",
+   "fidelity": "atlas",
+   "source": "hra",
+   "fitError": null,
+   "closed": true,
+   "tris": 440,
+   "bounds": {
+    "center": [
+     0.0335,
+     0.049,
+     0.002
+    ],
+    "radius": 0.01267
+   },
+   "labelAnchors": [
+    {
+     "name": "default",
+     "p": [
+      0.03261,
+      0.05222,
+      0.00306
+     ]
+    }
+   ],
+   "neighbours": [
+    "psoas_major_l",
+    "femoral_nerve_l",
+    "obturator_nerve_l",
+    "ureter_l"
+   ]
+  },
+  {
+   "id": "fallopian_tube_r_isthmus",
+   "kind": "mesh",
+   "parent": "fallopian_tube_r",
+   "system": "reproductive",
+   "side": "right",
+   "layer": 3,
+   "level": "detail",
+   "defaultState": "shown",
+   "fidelity": "atlas",
+   "source": "hra",
+   "fitError": null,
+   "closed": true,
+   "tris": 440,
+   "bounds": {
+    "center": [
+     -0.0335,
+     0.049,
+     0.002
+    ],
+    "radius": 0.01267
+   },
+   "labelAnchors": [
+    {
+     "name": "default",
+     "p": [
+      -0.03261,
+      0.05222,
+      0.00306
+     ]
+    }
+   ],
+   "neighbours": [
+    "psoas_major_r",
+    "femoral_nerve_r",
+    "obturator_nerve_r",
+    "ureter_r"
+   ]
+  },
+  {
+   "id": "fallopian_tube_l_ampulla",
+   "kind": "mesh",
+   "parent": "fallopian_tube_l",
+   "system": "reproductive",
+   "side": "left",
+   "layer": 3,
+   "level": "detail",
+   "defaultState": "shown",
+   "fidelity": "atlas",
+   "source": "hra",
+   "fitError": null,
+   "closed": true,
+   "tris": 460,
+   "bounds": {
+    "center": [
+     0.058,
+     0.047,
+     -0.007
+    ],
+    "radius": 0.02257
+   },
+   "labelAnchors": [
+    {
+     "name": "default",
+     "p": [
+      0.05689,
+      0.0466,
+      -0.00585
+     ]
+    }
+   ],
+   "neighbours": [
+    "psoas_major_l",
+    "femoral_nerve_l",
+    "obturator_nerve_l",
+    "ureter_l"
+   ]
+  },
+  {
+   "id": "fallopian_tube_r_ampulla",
+   "kind": "mesh",
+   "parent": "fallopian_tube_r",
+   "system": "reproductive",
+   "side": "right",
+   "layer": 3,
+   "level": "detail",
+   "defaultState": "shown",
+   "fidelity": "atlas",
+   "source": "hra",
+   "fitError": null,
+   "closed": true,
+   "tris": 460,
+   "bounds": {
+    "center": [
+     -0.058,
+     0.047,
+     -0.007
+    ],
+    "radius": 0.02257
+   },
+   "labelAnchors": [
+    {
+     "name": "default",
+     "p": [
+      -0.05689,
+      0.0466,
+      -0.00585
+     ]
+    }
+   ],
+   "neighbours": [
+    "psoas_major_r",
+    "femoral_nerve_r",
+    "obturator_nerve_r",
+    "ureter_r"
+   ]
+  },
+  {
+   "id": "fallopian_tube_l_infundibulum",
+   "kind": "mesh",
+   "parent": "fallopian_tube_l",
+   "system": "reproductive",
+   "side": "left",
+   "layer": 3,
+   "level": "detail",
+   "defaultState": "shown",
+   "fidelity": "atlas",
+   "source": "hra",
+   "fitError": null,
+   "closed": true,
+   "tris": 440,
+   "bounds": {
+    "center": [
+     0.0765,
+     0.036,
+     -0.017
+    ],
+    "radius": 0.01259
+   },
+   "labelAnchors": [
+    {
+     "name": "default",
+     "p": [
+      0.0773,
+      0.03508,
+      -0.01876
+     ]
+    }
+   ],
+   "neighbours": [
+    "psoas_major_l",
+    "femoral_nerve_l",
+    "obturator_nerve_l",
+    "ureter_l"
+   ]
+  },
+  {
+   "id": "fallopian_tube_r_infundibulum",
+   "kind": "mesh",
+   "parent": "fallopian_tube_r",
+   "system": "reproductive",
+   "side": "right",
+   "layer": 3,
+   "level": "detail",
+   "defaultState": "shown",
+   "fidelity": "atlas",
+   "source": "hra",
+   "fitError": null,
+   "closed": true,
+   "tris": 440,
+   "bounds": {
+    "center": [
+     -0.0765,
+     0.036,
+     -0.017
+    ],
+    "radius": 0.01259
+   },
+   "labelAnchors": [
+    {
+     "name": "default",
+     "p": [
+      -0.0773,
+      0.03508,
+      -0.01876
+     ]
+    }
+   ],
+   "neighbours": [
+    "psoas_major_r",
+    "femoral_nerve_r",
+    "obturator_nerve_r",
+    "ureter_r"
+   ]
+  },
+  {
+   "id": "fallopian_tube_l_fimbriae",
+   "kind": "mesh",
+   "parent": "fallopian_tube_l",
+   "system": "reproductive",
+   "side": "left",
+   "layer": 3,
+   "level": "detail",
+   "defaultState": "shown",
+   "fidelity": "atlas",
+   "source": "hra",
+   "fitError": null,
+   "closed": true,
+   "tris": 952,
+   "bounds": {
+    "center": [
+     0.074,
+     0.02,
+     -0.026
+    ],
+    "radius": 0.008
+   },
+   "labelAnchors": [
+    {
+     "name": "default",
+     "p": [
+      0.074,
+      0.02,
+      -0.021
+     ]
+    }
+   ],
+   "neighbours": [
+    "psoas_major_l",
+    "femoral_nerve_l",
+    "obturator_nerve_l",
+    "external_iliac_vein_l"
+   ]
+  },
+  {
+   "id": "fallopian_tube_r_fimbriae",
+   "kind": "mesh",
+   "parent": "fallopian_tube_r",
+   "system": "reproductive",
+   "side": "right",
+   "layer": 3,
+   "level": "detail",
+   "defaultState": "shown",
+   "fidelity": "atlas",
+   "source": "hra",
+   "fitError": null,
+   "closed": true,
+   "tris": 952,
+   "bounds": {
+    "center": [
+     -0.074,
+     0.02,
+     -0.026
+    ],
+    "radius": 0.008
+   },
+   "labelAnchors": [
+    {
+     "name": "default",
+     "p": [
+      -0.074,
+      0.02,
+      -0.021
+     ]
+    }
+   ],
+   "neighbours": [
+    "psoas_major_r",
+    "femoral_nerve_r",
+    "obturator_nerve_r",
+    "external_iliac_vein_r"
+   ]
+  },
+  {
+   "id": "ovary_l",
+   "kind": "mesh",
+   "parent": null,
+   "system": "reproductive",
+   "side": "left",
+   "layer": 3,
+   "level": "core",
+   "defaultState": "shown",
+   "fidelity": "atlas",
+   "source": "hra",
+   "fitError": null,
+   "closed": true,
+   "tris": 952,
+   "bounds": {
+    "center": [
+     0.058,
+     0.03,
+     -0.022
+    ],
+    "radius": 0.015
+   },
+   "labelAnchors": [
+    {
+     "name": "default",
+     "p": [
+      0.05488,
+      0.03,
+      -0.02937
+     ]
+    }
+   ],
+   "neighbours": [
+    "psoas_major_l",
+    "femoral_nerve_l",
+    "obturator_nerve_l",
+    "external_iliac_vein_l"
+   ]
+  },
+  {
+   "id": "ovary_r",
+   "kind": "mesh",
+   "parent": null,
+   "system": "reproductive",
+   "side": "right",
+   "layer": 3,
+   "level": "core",
+   "defaultState": "shown",
+   "fidelity": "atlas",
+   "source": "hra",
+   "fitError": null,
+   "closed": true,
+   "tris": 952,
+   "bounds": {
+    "center": [
+     -0.058,
+     0.03,
+     -0.022
+    ],
+    "radius": 0.015
+   },
+   "labelAnchors": [
+    {
+     "name": "default",
+     "p": [
+      -0.05488,
+      0.03,
+      -0.02937
+     ]
+    }
+   ],
+   "neighbours": [
+    "psoas_major_r",
+    "femoral_nerve_r",
+    "obturator_nerve_r",
+    "external_iliac_vein_r"
+   ]
+  },
+  {
+   "id": "vagina",
+   "kind": "mesh",
+   "parent": null,
+   "system": "reproductive",
+   "side": "midline",
+   "layer": 3,
+   "level": "core",
+   "defaultState": "shown",
+   "fidelity": "modelled",
+   "source": "project",
+   "fitError": null,
+   "closed": true,
+   "tris": 700,
+   "bounds": {
+    "center": [
+     0,
+     -0.049,
+     -0.004
+    ],
+    "radius": 0.05375
+   },
+   "labelAnchors": [
+    {
+     "name": "default",
+     "p": [
+      -0.00371,
+      -0.04527,
+      0.00298
+     ]
+    }
+   ],
+   "neighbours": [
+    "pubococcygeus_l",
+    "pubococcygeus_r",
+    "puborectalis_l",
+    "puborectalis_r"
+   ]
+  },
+  {
+   "id": "vulva",
+   "kind": "group",
+   "parent": null,
+   "system": "reproductive",
+   "side": "midline",
+   "layer": 1,
+   "level": "core",
+   "defaultState": "shown",
+   "fidelity": "modelled",
+   "source": "project",
+   "fitError": null,
+   "closed": null,
+   "tris": 0,
+   "bounds": {
+    "center": [
+     0,
+     -0.09075,
+     0.04716
+    ],
+    "radius": 0.0501
+   },
+   "labelAnchors": [
+    {
+     "name": "default",
+     "p": [
+      0,
+      -0.09075,
+      0.04716
+     ]
+    }
+   ],
+   "neighbours": [
+    "clitoris_glans",
+    "clitoris_body",
+    "clitoris_crus_l",
+    "clitoris_crus_r"
+   ]
+  },
+  {
+   "id": "clitoris",
+   "kind": "group",
+   "parent": "vulva",
+   "system": "reproductive",
+   "side": "midline",
+   "layer": 1,
+   "level": "core",
+   "defaultState": "shown",
+   "fidelity": "modelled",
+   "source": "project",
+   "fitError": null,
+   "closed": null,
+   "tris": 0,
+   "bounds": {
+    "center": [
+     0,
+     -0.084,
+     0.05583
+    ],
+    "radius": 0.04305
+   },
+   "labelAnchors": [
+    {
+     "name": "default",
+     "p": [
+      0,
+      -0.084,
+      0.05583
+     ]
+    }
+   ],
+   "neighbours": [
+    "clitoris_glans",
+    "clitoris_body",
+    "clitoris_crus_l",
+    "clitoris_crus_r"
+   ]
+  },
+  {
+   "id": "labium_majus_l",
+   "kind": "mesh",
+   "parent": "vulva",
+   "system": "reproductive",
+   "side": "left",
+   "layer": 1,
+   "level": "core",
+   "defaultState": "shown",
+   "fidelity": "modelled",
+   "source": "project",
+   "fitError": null,
+   "closed": true,
+   "tris": 952,
+   "bounds": {
+    "center": [
+     0.018,
+     -0.1,
+     0.045
+    ],
+    "radius": 0.03
+   },
+   "labelAnchors": [
+    {
+     "name": "default",
+     "p": [
+      0.018,
+      -0.093,
+      0.045
+     ]
+    }
+   ],
+   "neighbours": [
+    "puborectalis_l",
+    "ischiocavernosus_l",
+    "pubococcygeus_l",
+    "bulbospongiosus_l"
+   ]
+  },
+  {
+   "id": "labium_majus_r",
+   "kind": "mesh",
+   "parent": "vulva",
+   "system": "reproductive",
+   "side": "right",
+   "layer": 1,
+   "level": "core",
+   "defaultState": "shown",
+   "fidelity": "modelled",
+   "source": "project",
+   "fitError": null,
+   "closed": true,
+   "tris": 952,
+   "bounds": {
+    "center": [
+     -0.018,
+     -0.1,
+     0.045
+    ],
+    "radius": 0.03
+   },
+   "labelAnchors": [
+    {
+     "name": "default",
+     "p": [
+      -0.018,
+      -0.093,
+      0.045
+     ]
+    }
+   ],
+   "neighbours": [
+    "puborectalis_r",
+    "ischiocavernosus_r",
+    "pubococcygeus_r",
+    "bulbospongiosus_r"
+   ]
+  },
+  {
+   "id": "labium_minus_l",
+   "kind": "mesh",
+   "parent": "vulva",
+   "system": "reproductive",
+   "side": "left",
+   "layer": 1,
+   "level": "core",
+   "defaultState": "shown",
+   "fidelity": "modelled",
+   "source": "project",
+   "fitError": null,
+   "closed": true,
+   "tris": 952,
+   "bounds": {
+    "center": [
+     0.008,
+     -0.096,
+     0.045
+    ],
+    "radius": 0.02
+   },
+   "labelAnchors": [
+    {
+     "name": "default",
+     "p": [
+      0.005,
+      -0.096,
+      0.045
+     ]
+    }
+   ],
+   "neighbours": [
+    "puborectalis_l",
+    "bulbospongiosus_l",
+    "puborectalis_r",
+    "labium_majus_l"
+   ]
+  },
+  {
+   "id": "labium_minus_r",
+   "kind": "mesh",
+   "parent": "vulva",
+   "system": "reproductive",
+   "side": "right",
+   "layer": 1,
+   "level": "core",
+   "defaultState": "shown",
+   "fidelity": "modelled",
+   "source": "project",
+   "fitError": null,
+   "closed": true,
+   "tris": 952,
+   "bounds": {
+    "center": [
+     -0.008,
+     -0.096,
+     0.045
+    ],
+    "radius": 0.02
+   },
+   "labelAnchors": [
+    {
+     "name": "default",
+     "p": [
+      -0.011,
+      -0.096,
+      0.045
+     ]
+    }
+   ],
+   "neighbours": [
+    "puborectalis_r",
+    "bulbospongiosus_r",
+    "puborectalis_l",
+    "labium_majus_r"
+   ]
+  },
+  {
+   "id": "vestibular_bulb_l",
+   "kind": "mesh",
+   "parent": "vulva",
+   "system": "reproductive",
+   "side": "left",
+   "layer": 1,
+   "level": "core",
+   "defaultState": "shown",
+   "fidelity": "modelled",
+   "source": "project",
+   "fitError": null,
+   "closed": true,
+   "tris": 952,
+   "bounds": {
+    "center": [
+     0.013,
+     -0.088,
+     0.04
+    ],
+    "radius": 0.015
+   },
+   "labelAnchors": [
+    {
+     "name": "default",
+     "p": [
+      0.009,
+      -0.088,
+      0.04
+     ]
+    }
+   ],
+   "neighbours": [
+    "puborectalis_l",
+    "ischiocavernosus_l",
+    "puborectalis_r",
+    "bulbospongiosus_l"
+   ]
+  },
+  {
+   "id": "vestibular_bulb_r",
+   "kind": "mesh",
+   "parent": "vulva",
+   "system": "reproductive",
+   "side": "right",
+   "layer": 1,
+   "level": "core",
+   "defaultState": "shown",
+   "fidelity": "modelled",
+   "source": "project",
+   "fitError": null,
+   "closed": true,
+   "tris": 952,
+   "bounds": {
+    "center": [
+     -0.013,
+     -0.088,
+     0.04
+    ],
+    "radius": 0.015
+   },
+   "labelAnchors": [
+    {
+     "name": "default",
+     "p": [
+      -0.017,
+      -0.088,
+      0.04
+     ]
+    }
+   ],
+   "neighbours": [
+    "puborectalis_r",
+    "ischiocavernosus_r",
+    "puborectalis_l",
+    "bulbospongiosus_r"
+   ]
+  },
+  {
+   "id": "clitoris_glans",
+   "kind": "mesh",
+   "parent": "clitoris",
+   "system": "reproductive",
+   "side": "midline",
+   "layer": 1,
+   "level": "core",
+   "defaultState": "shown",
+   "fidelity": "modelled",
+   "source": "project",
+   "fitError": null,
+   "closed": true,
+   "tris": 952,
+   "bounds": {
+    "center": [
+     0,
+     -0.09,
+     0.069
+    ],
+    "radius": 0.004
+   },
+   "labelAnchors": [
+    {
+     "name": "default",
+     "p": [
+      -0.0012,
+      -0.08671,
+      0.069
+     ]
+    }
+   ],
+   "neighbours": [
+    "clitoris_crus_l",
+    "clitoris_crus_r",
+    "perineal_membrane",
+    "clitoris_body"
+   ]
+  },
+  {
+   "id": "clitoris_body",
+   "kind": "mesh",
+   "parent": "clitoris",
+   "system": "reproductive",
+   "side": "midline",
+   "layer": 1,
+   "level": "core",
+   "defaultState": "shown",
+   "fidelity": "modelled",
+   "source": "project",
+   "fitError": null,
+   "closed": true,
+   "tris": 440,
+   "bounds": {
+    "center": [
+     0,
+     -0.0825,
+     0.0735
+    ],
+    "radius": 0.00862
+   },
+   "labelAnchors": [
+    {
+     "name": "default",
+     "p": [
+      0.00041,
+      -0.08123,
+      0.07473
+     ]
+    }
+   ],
+   "neighbours": [
+    "urethra",
+    "clitoris_crus_l",
+    "clitoris_crus_r",
+    "perineal_membrane"
+   ]
+  },
+  {
+   "id": "clitoris_crus_l",
+   "kind": "mesh",
+   "parent": "clitoris",
+   "system": "reproductive",
+   "side": "left",
+   "layer": 1,
+   "level": "core",
+   "defaultState": "shown",
+   "fidelity": "modelled",
+   "source": "project",
+   "fitError": null,
+   "closed": true,
+   "tris": 540,
+   "bounds": {
+    "center": [
+     0.017,
+     -0.079,
+     0.055
+    ],
+    "radius": 0.02771
+   },
+   "labelAnchors": [
+    {
+     "name": "default",
+     "p": [
+      0.01922,
+      -0.07994,
+      0.05448
+     ]
+    }
+   ],
+   "neighbours": [
+    "ischiocavernosus_l",
+    "puborectalis_l",
+    "puborectalis_r",
+    "perineal_membrane"
+   ]
+  },
+  {
+   "id": "clitoris_crus_r",
+   "kind": "mesh",
+   "parent": "clitoris",
+   "system": "reproductive",
+   "side": "right",
+   "layer": 1,
+   "level": "core",
+   "defaultState": "shown",
+   "fidelity": "modelled",
+   "source": "project",
+   "fitError": null,
+   "closed": true,
+   "tris": 540,
+   "bounds": {
+    "center": [
+     -0.017,
+     -0.079,
+     0.055
+    ],
+    "radius": 0.02771
+   },
+   "labelAnchors": [
+    {
+     "name": "default",
+     "p": [
+      -0.01922,
+      -0.07994,
+      0.05448
+     ]
+    }
+   ],
+   "neighbours": [
+    "ischiocavernosus_r",
+    "puborectalis_r",
+    "puborectalis_l",
+    "perineal_membrane"
+   ]
+  },
+  {
+   "id": "perineal_body",
+   "kind": "mesh",
+   "parent": null,
+   "system": "reproductive",
+   "side": "midline",
+   "layer": 1,
+   "level": "core",
+   "defaultState": "shown",
+   "fidelity": "modelled",
+   "source": "project",
+   "fitError": null,
+   "closed": true,
+   "tris": 952,
+   "bounds": {
+    "center": [
+     0,
+     -0.086,
+     0.006
+    ],
+    "radius": 0.008
+   },
+   "labelAnchors": [
+    {
+     "name": "default",
+     "p": [
+      -0.00114,
+      -0.07987,
+      0.01101
+     ]
+    }
+   ],
+   "neighbours": [
+    "pubococcygeus_l",
+    "pubococcygeus_r",
+    "puborectalis_l",
+    "puborectalis_r"
+   ]
+  },
+  {
+   "id": "bladder",
+   "kind": "mesh",
+   "parent": null,
+   "system": "urinary",
+   "side": "midline",
+   "layer": 3,
+   "level": "core",
+   "defaultState": "shown",
+   "fidelity": "atlas",
+   "source": "hra",
+   "fitError": null,
+   "closed": true,
+   "tris": 952,
+   "bounds": {
+    "center": [
+     0,
+     0.002,
+     0.048
+    ],
+    "radius": 0.034
+   },
+   "labelAnchors": [
+    {
+     "name": "default",
+     "p": [
+      0,
+      0.002,
+      0.072
+     ]
+    }
+   ],
+   "neighbours": [
+    "psoas_major_l",
+    "psoas_major_r",
+    "femoral_nerve_l",
+    "femoral_nerve_r"
+   ]
+  },
+  {
+   "id": "bladder_trigone",
+   "kind": "mesh",
+   "parent": null,
+   "system": "urinary",
+   "side": "midline",
+   "layer": 3,
+   "level": "detail",
+   "defaultState": "shown",
+   "fidelity": "atlas",
+   "source": "hra",
+   "fitError": null,
+   "closed": true,
+   "tris": 952,
+   "bounds": {
+    "center": [
+     0,
+     -0.016,
+     0.042
+    ],
+    "radius": 0.014
+   },
+   "labelAnchors": [
+    {
+     "name": "default",
+     "p": [
+      0,
+      -0.012,
+      0.042
+     ]
+    }
+   ],
+   "neighbours": [
+    "psoas_major_l",
+    "psoas_major_r",
+    "pubis_l",
+    "pubis_r"
+   ]
+  },
+  {
+   "id": "ureter_l",
+   "kind": "mesh",
+   "parent": null,
+   "system": "urinary",
+   "side": "left",
+   "layer": 3,
+   "level": "core",
+   "defaultState": "shown",
+   "fidelity": "atlas",
+   "source": "hra",
+   "fitError": null,
+   "closed": true,
+   "tris": 1940,
+   "bounds": {
+    "center": [
+     0.038,
+     0.13,
+     -0.00506
+    ],
+    "radius": 0.1492
+   },
+   "labelAnchors": [
+    {
+     "name": "default",
+     "p": [
+      0.04781,
+      0.13389,
+      -0.03869
+     ]
+    }
+   ],
+   "neighbours": [
+    "psoas_major_l",
+    "femoral_nerve_l",
+    "ureter_r",
+    "ovarian_artery_l"
+   ]
+  },
+  {
+   "id": "ureter_r",
+   "kind": "mesh",
+   "parent": null,
+   "system": "urinary",
+   "side": "right",
+   "layer": 3,
+   "level": "core",
+   "defaultState": "shown",
+   "fidelity": "atlas",
+   "source": "hra",
+   "fitError": null,
+   "closed": true,
+   "tris": 1940,
+   "bounds": {
+    "center": [
+     -0.038,
+     0.13,
+     -0.00506
+    ],
+    "radius": 0.1492
+   },
+   "labelAnchors": [
+    {
+     "name": "default",
+     "p": [
+      -0.04781,
+      0.13389,
+      -0.03869
+     ]
+    }
+   ],
+   "neighbours": [
+    "psoas_major_r",
+    "femoral_nerve_r",
+    "ureter_l",
+    "ovarian_artery_r"
+   ]
+  },
+  {
+   "id": "urethra",
+   "kind": "mesh",
+   "parent": null,
+   "system": "urinary",
+   "side": "midline",
+   "layer": 3,
+   "level": "core",
+   "defaultState": "shown",
+   "fidelity": "modelled",
+   "source": "project",
+   "fitError": null,
+   "closed": true,
+   "tris": 620,
+   "bounds": {
+    "center": [
+     0,
+     -0.056,
+     0.05303
+    ],
+    "radius": 0.03712
+   },
+   "labelAnchors": [
+    {
+     "name": "default",
+     "p": [
+      0.00093,
+      -0.05412,
+      0.05266
+     ]
+    }
+   ],
+   "neighbours": [
+    "perineal_membrane",
+    "psoas_major_l",
+    "psoas_major_r",
+    "puborectalis_l"
+   ]
+  },
+  {
+   "id": "context",
+   "kind": "group",
+   "parent": null,
+   "system": "urinary",
+   "side": "midline",
+   "layer": 3,
+   "level": "core",
+   "defaultState": "shown",
+   "fidelity": "atlas",
+   "source": "hra",
+   "fitError": null,
+   "closed": null,
+   "tris": 0,
+   "bounds": {
+    "center": [
+     0,
+     0.3,
+     -0.05
+    ],
+    "radius": 0.10855
+   },
+   "labelAnchors": [
+    {
+     "name": "default",
+     "p": [
+      0,
+      0.3,
+      -0.05
+     ]
+    }
+   ],
+   "neighbours": [
+    "kidney_l",
+    "kidney_r"
+   ]
+  },
+  {
+   "id": "kidney_l",
+   "kind": "mesh",
+   "parent": "context",
+   "system": "urinary",
+   "side": "left",
+   "layer": 3,
+   "level": "core",
+   "defaultState": "ghost",
+   "fidelity": "atlas",
+   "source": "hra",
+   "fitError": null,
+   "closed": true,
+   "tris": 952,
+   "bounds": {
+    "center": [
+     0.062,
+     0.3,
+     -0.05
+    ],
+    "radius": 0.055
+   },
+   "labelAnchors": [
+    {
+     "name": "default",
+     "p": [
+      0.062,
+      0.3,
+      -0.028
+     ]
+    }
+   ],
+   "neighbours": [
+    "ureter_l",
+    "ureter_r",
+    "psoas_major_l",
+    "aorta_terminal"
+   ]
+  },
+  {
+   "id": "kidney_r",
+   "kind": "mesh",
+   "parent": "context",
+   "system": "urinary",
+   "side": "right",
+   "layer": 3,
+   "level": "core",
+   "defaultState": "ghost",
+   "fidelity": "atlas",
+   "source": "hra",
+   "fitError": null,
+   "closed": true,
+   "tris": 952,
+   "bounds": {
+    "center": [
+     -0.062,
+     0.3,
+     -0.05
+    ],
+    "radius": 0.055
+   },
+   "labelAnchors": [
+    {
+     "name": "default",
+     "p": [
+      -0.062,
+      0.3,
+      -0.028
+     ]
+    }
+   ],
+   "neighbours": [
+    "ureter_r",
+    "ureter_l",
+    "psoas_major_r",
+    "ivc_terminal"
+   ]
+  },
+  {
+   "id": "rectum",
+   "kind": "mesh",
+   "parent": null,
+   "system": "digestive",
+   "side": "midline",
+   "layer": 3,
+   "level": "core",
+   "defaultState": "shown",
+   "fidelity": "atlas",
+   "source": "hra",
+   "fitError": null,
+   "closed": true,
+   "tris": 840,
+   "bounds": {
+    "center": [
+     0,
+     0.0115,
+     -0.06206
+    ],
+    "radius": 0.07022
+   },
+   "labelAnchors": [
+    {
+     "name": "default",
+     "p": [
+      -0.00494,
+      0.01272,
+      -0.05643
+     ]
+    }
+   ],
+   "neighbours": [
+    "psoas_major_l",
+    "psoas_major_r",
+    "ureter_l",
+    "ureter_r"
+   ]
+  },
+  {
+   "id": "sigmoid_colon",
+   "kind": "mesh",
+   "parent": null,
+   "system": "digestive",
+   "side": "midline",
+   "layer": 3,
+   "level": "core",
+   "defaultState": "shown",
+   "fidelity": "atlas",
+   "source": "hra",
+   "fitError": null,
+   "closed": true,
+   "tris": 860,
+   "bounds": {
+    "center": [
+     0.0375,
+     0.09,
+     -0.0275
+    ],
+    "radius": 0.06747
+   },
+   "labelAnchors": [
+    {
+     "name": "default",
+     "p": [
+      0.037,
+      0.09884,
+      -0.02411
+     ]
+    }
+   ],
+   "neighbours": [
+    "psoas_major_l",
+    "ureter_l",
+    "ureter_r",
+    "femoral_nerve_l"
+   ]
+  },
+  {
+   "id": "anal_canal",
+   "kind": "mesh",
+   "parent": null,
+   "system": "digestive",
+   "side": "midline",
+   "layer": 3,
+   "level": "core",
+   "defaultState": "shown",
+   "fidelity": "modelled",
+   "source": "project",
+   "fitError": null,
+   "closed": true,
+   "tris": 500,
+   "bounds": {
+    "center": [
+     0,
+     -0.0665,
+     -0.0425
+    ],
+    "radius": 0.03072
+   },
+   "labelAnchors": [
+    {
+     "name": "default",
+     "p": [
+      -0.00647,
+      -0.063,
+      -0.03874
+     ]
+    }
+   ],
+   "neighbours": [
+    "pubococcygeus_l",
+    "pubococcygeus_r",
+    "pudendal_nerve_l",
+    "pudendal_nerve_r"
+   ]
+  },
+  {
+   "id": "small_intestine",
+   "kind": "mesh",
+   "parent": null,
+   "system": "digestive",
+   "side": "midline",
+   "layer": 3,
+   "level": "core",
+   "defaultState": "hidden",
+   "fidelity": "atlas",
+   "source": "hra",
+   "fitError": null,
+   "closed": true,
+   "tris": 952,
+   "bounds": {
+    "center": [
+     0,
+     0.13,
+     0.03
+    ],
+    "radius": 0.09
+   },
+   "labelAnchors": [
+    {
+     "name": "default",
+     "p": [
+      0,
+      0.1733,
+      0.005
+     ]
+    }
+   ],
+   "neighbours": [
+    "psoas_major_l",
+    "psoas_major_r",
+    "ureter_l",
+    "ureter_r"
+   ]
+  },
+  {
+   "id": "aorta_terminal",
+   "kind": "mesh",
+   "parent": null,
+   "system": "arteries",
+   "side": "midline",
+   "layer": 4,
+   "level": "core",
+   "defaultState": "shown",
+   "fidelity": "atlas",
+   "source": "hra",
+   "fitError": null,
+   "closed": true,
+   "tris": 680,
+   "bounds": {
+    "center": [
+     0.004,
+     0.18,
+     -0.035
+    ],
+    "radius": 0.049
+   },
+   "labelAnchors": [
+    {
+     "name": "default",
+     "p": [
+      -0.00129,
+      0.18,
+      -0.02772
+     ]
+    }
+   ],
+   "neighbours": [
+    "ureter_l",
+    "ureter_r",
+    "psoas_major_l",
+    "psoas_major_r"
+   ]
+  },
+  {
+   "id": "aortic_bifurcation",
+   "kind": "mesh",
+   "parent": null,
+   "system": "arteries",
+   "side": "midline",
+   "layer": 4,
+   "level": "core",
+   "defaultState": "shown",
+   "fidelity": "modelled",
+   "source": "project",
+   "fitError": null,
+   "closed": true,
+   "tris": 952,
+   "bounds": {
+    "center": [
+     0.004,
+     0.135,
+     -0.035
+    ],
+    "radius": 0.011
+   },
+   "labelAnchors": [
+    {
+     "name": "default",
+     "p": [
+      0.004,
+      0.143,
+      -0.035
+     ]
+    }
+   ],
+   "neighbours": [
+    "ureter_l",
+    "ureter_r",
+    "psoas_major_l",
+    "psoas_major_r"
+   ]
+  },
+  {
+   "id": "common_iliac_artery_l",
+   "kind": "mesh",
+   "parent": null,
+   "system": "arteries",
+   "side": "left",
+   "layer": 4,
+   "level": "core",
+   "defaultState": "shown",
+   "fidelity": "modelled",
+   "source": "project",
+   "fitError": null,
+   "closed": true,
+   "tris": 580,
+   "bounds": {
+    "center": [
+     0.023,
+     0.109,
+     -0.0365
+    ],
+    "radius": 0.03488
+   },
+   "labelAnchors": [
+    {
+     "name": "default",
+     "p": [
+      0.02609,
+      0.11369,
+      -0.0381
+     ]
+    }
+   ],
+   "neighbours": [
+    "ureter_l",
+    "psoas_major_l",
+    "ureter_r",
+    "ovarian_artery_l"
+   ]
+  },
+  {
+   "id": "common_iliac_artery_r",
+   "kind": "mesh",
+   "parent": null,
+   "system": "arteries",
+   "side": "right",
+   "layer": 4,
+   "level": "core",
+   "defaultState": "shown",
+   "fidelity": "modelled",
+   "source": "project",
+   "fitError": null,
+   "closed": true,
+   "tris": 580,
+   "bounds": {
+    "center": [
+     -0.023,
+     0.109,
+     -0.0365
+    ],
+    "radius": 0.03488
+   },
+   "labelAnchors": [
+    {
+     "name": "default",
+     "p": [
+      -0.02609,
+      0.11369,
+      -0.0381
+     ]
+    }
+   ],
+   "neighbours": [
+    "ureter_r",
+    "psoas_major_r",
+    "ureter_l",
+    "ovarian_artery_r"
+   ]
+  },
+  {
+   "id": "internal_iliac_artery_l",
+   "kind": "mesh",
+   "parent": null,
+   "system": "arteries",
+   "side": "left",
+   "layer": 4,
+   "level": "core",
+   "defaultState": "shown",
+   "fidelity": "modelled",
+   "source": "project",
+   "fitError": null,
+   "closed": true,
+   "tris": 720,
+   "bounds": {
+    "center": [
+     0.04374,
+     0.045,
+     -0.04814
+    ],
+    "radius": 0.0454
+   },
+   "labelAnchors": [
+    {
+     "name": "default",
+     "p": [
+      0.04544,
+      0.04631,
+      -0.05397
+     ]
+    }
+   ],
+   "neighbours": [
+    "psoas_major_l",
+    "ureter_l",
+    "femoral_nerve_l",
+    "obturator_nerve_l"
+   ]
+  },
+  {
+   "id": "internal_iliac_artery_r",
+   "kind": "mesh",
+   "parent": null,
+   "system": "arteries",
+   "side": "right",
+   "layer": 4,
+   "level": "core",
+   "defaultState": "shown",
+   "fidelity": "modelled",
+   "source": "project",
+   "fitError": null,
+   "closed": true,
+   "tris": 720,
+   "bounds": {
+    "center": [
+     -0.04374,
+     0.045,
+     -0.04814
+    ],
+    "radius": 0.0454
+   },
+   "labelAnchors": [
+    {
+     "name": "default",
+     "p": [
+      -0.04544,
+      0.04631,
+      -0.05397
+     ]
+    }
+   ],
+   "neighbours": [
+    "psoas_major_r",
+    "ureter_r",
+    "femoral_nerve_r",
+    "obturator_nerve_r"
+   ]
+  },
+  {
+   "id": "external_iliac_artery_l",
+   "kind": "mesh",
+   "parent": null,
+   "system": "arteries",
+   "side": "left",
+   "layer": 4,
+   "level": "core",
+   "defaultState": "shown",
+   "fidelity": "modelled",
+   "source": "project",
+   "fitError": null,
+   "closed": true,
+   "tris": 940,
+   "bounds": {
+    "center": [
+     0.065,
+     0.0425,
+     0.006
+    ],
+    "radius": 0.07082
+   },
+   "labelAnchors": [
+    {
+     "name": "default",
+     "p": [
+      0.06841,
+      0.04236,
+      0.00672
+     ]
+    }
+   ],
+   "neighbours": [
+    "psoas_major_l",
+    "femoral_nerve_l",
+    "ureter_l",
+    "obturator_nerve_l"
+   ]
+  },
+  {
+   "id": "external_iliac_artery_r",
+   "kind": "mesh",
+   "parent": null,
+   "system": "arteries",
+   "side": "right",
+   "layer": 4,
+   "level": "core",
+   "defaultState": "shown",
+   "fidelity": "modelled",
+   "source": "project",
+   "fitError": null,
+   "closed": true,
+   "tris": 940,
+   "bounds": {
+    "center": [
+     -0.065,
+     0.0425,
+     0.006
+    ],
+    "radius": 0.07082
+   },
+   "labelAnchors": [
+    {
+     "name": "default",
+     "p": [
+      -0.06841,
+      0.04236,
+      0.00672
+     ]
+    }
+   ],
+   "neighbours": [
+    "psoas_major_r",
+    "femoral_nerve_r",
+    "ureter_r",
+    "obturator_nerve_r"
+   ]
+  },
+  {
+   "id": "uterine_artery_l",
+   "kind": "mesh",
+   "parent": null,
+   "system": "arteries",
+   "side": "left",
+   "layer": 4,
+   "level": "core",
+   "defaultState": "shown",
+   "fidelity": "atlas",
+   "source": "hra",
+   "fitError": null,
+   "closed": true,
+   "tris": 800,
+   "bounds": {
+    "center": [
+     0.03381,
+     0.01993,
+     -0.02398
+    ],
+    "radius": 0.03797
+   },
+   "labelAnchors": [
+    {
+     "name": "default",
+     "p": [
+      0.04316,
+      0.00955,
+      -0.03062
+     ]
+    }
+   ],
+   "neighbours": [
+    "psoas_major_l",
+    "femoral_nerve_l",
+    "obturator_nerve_l",
+    "external_iliac_vein_l"
+   ]
+  },
+  {
+   "id": "uterine_artery_r",
+   "kind": "mesh",
+   "parent": null,
+   "system": "arteries",
+   "side": "right",
+   "layer": 4,
+   "level": "core",
+   "defaultState": "shown",
+   "fidelity": "atlas",
+   "source": "hra",
+   "fitError": null,
+   "closed": true,
+   "tris": 800,
+   "bounds": {
+    "center": [
+     -0.03381,
+     0.01993,
+     -0.02398
+    ],
+    "radius": 0.03797
+   },
+   "labelAnchors": [
+    {
+     "name": "default",
+     "p": [
+      -0.04316,
+      0.00955,
+      -0.03062
+     ]
+    }
+   ],
+   "neighbours": [
+    "psoas_major_r",
+    "femoral_nerve_r",
+    "obturator_nerve_r",
+    "external_iliac_vein_r"
+   ]
+  },
+  {
+   "id": "internal_pudendal_artery_l",
+   "kind": "mesh",
+   "parent": null,
+   "system": "arteries",
+   "side": "left",
+   "layer": 4,
+   "level": "core",
+   "defaultState": "shown",
+   "fidelity": "modelled",
+   "source": "project",
+   "fitError": null,
+   "closed": true,
+   "tris": 900,
+   "bounds": {
+    "center": [
+     0.04801,
+     -0.0375,
+     -0.016
+    ],
+    "radius": 0.05459
+   },
+   "labelAnchors": [
+    {
+     "name": "default",
+     "p": [
+      0.05178,
+      -0.05974,
+      -0.02307
+     ]
+    }
+   ],
+   "neighbours": [
+    "pudendal_nerve_l",
+    "psoas_major_l",
+    "sciatic_nerve_l",
+    "tendinous_arch_levator_l"
+   ]
+  },
+  {
+   "id": "internal_pudendal_artery_r",
+   "kind": "mesh",
+   "parent": null,
+   "system": "arteries",
+   "side": "right",
+   "layer": 4,
+   "level": "core",
+   "defaultState": "shown",
+   "fidelity": "modelled",
+   "source": "project",
+   "fitError": null,
+   "closed": true,
+   "tris": 900,
+   "bounds": {
+    "center": [
+     -0.04801,
+     -0.0375,
+     -0.016
+    ],
+    "radius": 0.05459
+   },
+   "labelAnchors": [
+    {
+     "name": "default",
+     "p": [
+      -0.05178,
+      -0.05974,
+      -0.02307
+     ]
+    }
+   ],
+   "neighbours": [
+    "pudendal_nerve_r",
+    "psoas_major_r",
+    "sciatic_nerve_r",
+    "tendinous_arch_levator_r"
+   ]
+  },
+  {
+   "id": "vaginal_artery_l",
+   "kind": "mesh",
+   "parent": null,
+   "system": "arteries",
+   "side": "left",
+   "layer": 4,
+   "level": "core",
+   "defaultState": "shown",
+   "fidelity": "modelled",
+   "source": "project",
+   "fitError": null,
+   "closed": true,
+   "tris": 660,
+   "bounds": {
+    "center": [
+     0.0305,
+     -0.0175,
+     -0.032
+    ],
+    "radius": 0.03957
+   },
+   "labelAnchors": [
+    {
+     "name": "default",
+     "p": [
+      0.03057,
+      -0.01567,
+      -0.03315
+     ]
+    }
+   ],
+   "neighbours": [
+    "pudendal_nerve_l",
+    "psoas_major_l",
+    "pubococcygeus_l",
+    "femoral_nerve_l"
+   ]
+  },
+  {
+   "id": "vaginal_artery_r",
+   "kind": "mesh",
+   "parent": null,
+   "system": "arteries",
+   "side": "right",
+   "layer": 4,
+   "level": "core",
+   "defaultState": "shown",
+   "fidelity": "modelled",
+   "source": "project",
+   "fitError": null,
+   "closed": true,
+   "tris": 660,
+   "bounds": {
+    "center": [
+     -0.0305,
+     -0.0175,
+     -0.032
+    ],
+    "radius": 0.03957
+   },
+   "labelAnchors": [
+    {
+     "name": "default",
+     "p": [
+      -0.03057,
+      -0.01567,
+      -0.03315
+     ]
+    }
+   ],
+   "neighbours": [
+    "pudendal_nerve_r",
+    "psoas_major_r",
+    "pubococcygeus_r",
+    "femoral_nerve_r"
+   ]
+  },
+  {
+   "id": "ovarian_artery_l",
+   "kind": "mesh",
+   "parent": null,
+   "system": "arteries",
+   "side": "left",
+   "layer": 4,
+   "level": "core",
+   "defaultState": "shown",
+   "fidelity": "modelled",
+   "source": "project",
+   "fitError": null,
+   "closed": true,
+   "tris": 1240,
+   "bounds": {
+    "center": [
+     0.04746,
+     0.117,
+     -0.02643
+    ],
+    "radius": 0.09273
+   },
+   "labelAnchors": [
+    {
+     "name": "default",
+     "p": [
+      0.04988,
+      0.11693,
+      -0.02871
+     ]
+    }
+   ],
+   "neighbours": [
+    "ureter_l",
+    "psoas_major_l",
+    "ureter_r",
+    "femoral_nerve_l"
+   ]
+  },
+  {
+   "id": "ovarian_artery_r",
+   "kind": "mesh",
+   "parent": null,
+   "system": "arteries",
+   "side": "right",
+   "layer": 4,
+   "level": "core",
+   "defaultState": "shown",
+   "fidelity": "modelled",
+   "source": "project",
+   "fitError": null,
+   "closed": true,
+   "tris": 1240,
+   "bounds": {
+    "center": [
+     -0.04746,
+     0.117,
+     -0.02643
+    ],
+    "radius": 0.09273
+   },
+   "labelAnchors": [
+    {
+     "name": "default",
+     "p": [
+      -0.04988,
+      0.11693,
+      -0.02871
+     ]
+    }
+   ],
+   "neighbours": [
+    "ureter_r",
+    "psoas_major_r",
+    "ureter_l",
+    "femoral_nerve_r"
+   ]
+  },
+  {
+   "id": "ivc_terminal",
+   "kind": "mesh",
+   "parent": null,
+   "system": "veins",
+   "side": "midline",
+   "layer": 4,
+   "level": "core",
+   "defaultState": "shown",
+   "fidelity": "atlas",
+   "source": "hra",
+   "fitError": null,
+   "closed": true,
+   "tris": 680,
+   "bounds": {
+    "center": [
+     -0.022,
+     0.18,
+     -0.043
+    ],
+    "radius": 0.05101
+   },
+   "labelAnchors": [
+    {
+     "name": "default",
+     "p": [
+      -0.0254,
+      0.17974,
+      -0.03254
+     ]
+    }
+   ],
+   "neighbours": [
+    "ureter_r",
+    "ureter_l",
+    "psoas_major_r",
+    "ovarian_artery_r"
+   ]
+  },
+  {
+   "id": "common_iliac_vein_l",
+   "kind": "mesh",
+   "parent": null,
+   "system": "veins",
+   "side": "left",
+   "layer": 4,
+   "level": "core",
+   "defaultState": "shown",
+   "fidelity": "atlas",
+   "source": "hra",
+   "fitError": null,
+   "closed": true,
+   "tris": 680,
+   "bounds": {
+    "center": [
+     0.008,
+     0.1065,
+     -0.048
+    ],
+    "radius": 0.0465
+   },
+   "labelAnchors": [
+    {
+     "name": "default",
+     "p": [
+      0.01248,
+      0.11076,
+      -0.04599
+     ]
+    }
+   ],
+   "neighbours": [
+    "ureter_l",
+    "ureter_r",
+    "psoas_major_l",
+    "psoas_major_r"
+   ]
+  },
+  {
+   "id": "common_iliac_vein_r",
+   "kind": "mesh",
+   "parent": null,
+   "system": "veins",
+   "side": "right",
+   "layer": 4,
+   "level": "core",
+   "defaultState": "shown",
+   "fidelity": "atlas",
+   "source": "hra",
+   "fitError": null,
+   "closed": true,
+   "tris": 680,
+   "bounds": {
+    "center": [
+     -0.008,
+     0.1065,
+     -0.048
+    ],
+    "radius": 0.0465
+   },
+   "labelAnchors": [
+    {
+     "name": "default",
+     "p": [
+      -0.01248,
+      0.11076,
+      -0.04599
+     ]
+    }
+   ],
+   "neighbours": [
+    "ureter_r",
+    "ureter_l",
+    "psoas_major_r",
+    "psoas_major_l"
+   ]
+  },
+  {
+   "id": "internal_iliac_vein_l",
+   "kind": "mesh",
+   "parent": null,
+   "system": "veins",
+   "side": "left",
+   "layer": 4,
+   "level": "core",
+   "defaultState": "shown",
+   "fidelity": "atlas",
+   "source": "hra",
+   "fitError": null,
+   "closed": true,
+   "tris": 700,
+   "bounds": {
+    "center": [
+     0.03867,
+     0.039,
+     -0.05808
+    ],
+    "radius": 0.04485
+   },
+   "labelAnchors": [
+    {
+     "name": "default",
+     "p": [
+      0.03907,
+      0.04109,
+      -0.06078
+     ]
+    }
+   ],
+   "neighbours": [
+    "psoas_major_l",
+    "ureter_l",
+    "ureter_r",
+    "femoral_nerve_l"
+   ]
+  },
+  {
+   "id": "internal_iliac_vein_r",
+   "kind": "mesh",
+   "parent": null,
+   "system": "veins",
+   "side": "right",
+   "layer": 4,
+   "level": "core",
+   "defaultState": "shown",
+   "fidelity": "atlas",
+   "source": "hra",
+   "fitError": null,
+   "closed": true,
+   "tris": 700,
+   "bounds": {
+    "center": [
+     -0.03867,
+     0.039,
+     -0.05808
+    ],
+    "radius": 0.04485
+   },
+   "labelAnchors": [
+    {
+     "name": "default",
+     "p": [
+      -0.03907,
+      0.04109,
+      -0.06078
+     ]
+    }
+   ],
+   "neighbours": [
+    "psoas_major_r",
+    "ureter_r",
+    "ureter_l",
+    "femoral_nerve_r"
+   ]
+  },
+  {
+   "id": "external_iliac_vein_l",
+   "kind": "mesh",
+   "parent": null,
+   "system": "veins",
+   "side": "left",
+   "layer": 4,
+   "level": "core",
+   "defaultState": "shown",
+   "fidelity": "modelled",
+   "source": "project",
+   "fitError": null,
+   "closed": true,
+   "tris": 940,
+   "bounds": {
+    "center": [
+     0.058,
+     0.039,
+     -0.003
+    ],
+    "radius": 0.07064
+   },
+   "labelAnchors": [
+    {
+     "name": "default",
+     "p": [
+      0.05956,
+      0.03759,
+      -0.00233
+     ]
+    }
+   ],
+   "neighbours": [
+    "psoas_major_l",
+    "femoral_nerve_l",
+    "ureter_l",
+    "obturator_nerve_l"
+   ]
+  },
+  {
+   "id": "external_iliac_vein_r",
+   "kind": "mesh",
+   "parent": null,
+   "system": "veins",
+   "side": "right",
+   "layer": 4,
+   "level": "core",
+   "defaultState": "shown",
+   "fidelity": "modelled",
+   "source": "project",
+   "fitError": null,
+   "closed": true,
+   "tris": 940,
+   "bounds": {
+    "center": [
+     -0.058,
+     0.039,
+     -0.003
+    ],
+    "radius": 0.07064
+   },
+   "labelAnchors": [
+    {
+     "name": "default",
+     "p": [
+      -0.05956,
+      0.03759,
+      -0.00233
+     ]
+    }
+   ],
+   "neighbours": [
+    "psoas_major_r",
+    "femoral_nerve_r",
+    "ureter_r",
+    "obturator_nerve_r"
+   ]
+  },
+  {
+   "id": "uterine_vein_l",
+   "kind": "mesh",
+   "parent": null,
+   "system": "veins",
+   "side": "left",
+   "layer": 4,
+   "level": "core",
+   "defaultState": "shown",
+   "fidelity": "atlas",
+   "source": "hra",
+   "fitError": null,
+   "closed": true,
+   "tris": 620,
+   "bounds": {
+    "center": [
+     0.03,
+     0.004,
+     -0.0315
+    ],
+    "radius": 0.03201
+   },
+   "labelAnchors": [
+    {
+     "name": "default",
+     "p": [
+      0.03728,
+      0.00257,
+      -0.03248
+     ]
+    }
+   ],
+   "neighbours": [
+    "psoas_major_l",
+    "femoral_nerve_l",
+    "rectum",
+    "pudendal_nerve_l"
+   ]
+  },
+  {
+   "id": "uterine_vein_r",
+   "kind": "mesh",
+   "parent": null,
+   "system": "veins",
+   "side": "right",
+   "layer": 4,
+   "level": "core",
+   "defaultState": "shown",
+   "fidelity": "atlas",
+   "source": "hra",
+   "fitError": null,
+   "closed": true,
+   "tris": 620,
+   "bounds": {
+    "center": [
+     -0.03,
+     0.004,
+     -0.0315
+    ],
+    "radius": 0.03201
+   },
+   "labelAnchors": [
+    {
+     "name": "default",
+     "p": [
+      -0.03728,
+      0.00257,
+      -0.03248
+     ]
+    }
+   ],
+   "neighbours": [
+    "psoas_major_r",
+    "femoral_nerve_r",
+    "rectum",
+    "pudendal_nerve_r"
+   ]
+  },
+  {
+   "id": "internal_pudendal_vein_l",
+   "kind": "mesh",
+   "parent": null,
+   "system": "veins",
+   "side": "left",
+   "layer": 4,
+   "level": "core",
+   "defaultState": "shown",
+   "fidelity": "atlas",
+   "source": "hra",
+   "fitError": null,
+   "closed": true,
+   "tris": 880,
+   "bounds": {
+    "center": [
+     0.042,
+     -0.0425,
+     -0.0215
+    ],
+    "radius": 0.05425
+   },
+   "labelAnchors": [
+    {
+     "name": "default",
+     "p": [
+      0.04621,
+      -0.06405,
+      -0.02998
+     ]
+    }
+   ],
+   "neighbours": [
+    "pudendal_nerve_l",
+    "psoas_major_l",
+    "sciatic_nerve_l",
+    "tendinous_arch_levator_l"
+   ]
+  },
+  {
+   "id": "internal_pudendal_vein_r",
+   "kind": "mesh",
+   "parent": null,
+   "system": "veins",
+   "side": "right",
+   "layer": 4,
+   "level": "core",
+   "defaultState": "shown",
+   "fidelity": "atlas",
+   "source": "hra",
+   "fitError": null,
+   "closed": true,
+   "tris": 880,
+   "bounds": {
+    "center": [
+     -0.042,
+     -0.0425,
+     -0.0215
+    ],
+    "radius": 0.05425
+   },
+   "labelAnchors": [
+    {
+     "name": "default",
+     "p": [
+      -0.04621,
+      -0.06405,
+      -0.02998
+     ]
+    }
+   ],
+   "neighbours": [
+    "pudendal_nerve_r",
+    "psoas_major_r",
+    "sciatic_nerve_r",
+    "tendinous_arch_levator_r"
+   ]
+  },
+  {
+   "id": "superior_rectal_vessels",
+   "kind": "mesh",
+   "parent": null,
+   "system": "veins",
+   "side": "midline",
+   "layer": 4,
+   "level": "core",
+   "defaultState": "shown",
+   "fidelity": "atlas",
+   "source": "hra",
+   "fitError": null,
+   "closed": true,
+   "tris": 740,
+   "bounds": {
+    "center": [
+     0,
+     0.07,
+     -0.07
+    ],
+    "radius": 0.04749
+   },
+   "labelAnchors": [
+    {
+     "name": "default",
+     "p": [
+      -0.00087,
+      0.07488,
+      -0.07625
+     ]
+    }
+   ],
+   "neighbours": [
+    "ureter_l",
+    "ureter_r",
+    "psoas_major_l",
+    "psoas_major_r"
+   ]
+  },
+  {
+   "id": "middle_rectal_vessels_l",
+   "kind": "mesh",
+   "parent": null,
+   "system": "veins",
+   "side": "left",
+   "layer": 4,
+   "level": "detail",
+   "defaultState": "shown",
+   "fidelity": "atlas",
+   "source": "hra",
+   "fitError": null,
+   "closed": true,
+   "tris": 440,
+   "bounds": {
+    "center": [
+     0.0285,
+     -0.01,
+     -0.066
+    ],
+    "radius": 0.01844
+   },
+   "labelAnchors": [
+    {
+     "name": "default",
+     "p": [
+      0.02888,
+      -0.0097,
+      -0.06794
+     ]
+    }
+   ],
+   "neighbours": [
+    "rectum",
+    "psoas_major_l",
+    "sciatic_nerve_l",
+    "sacrotuberous_lig_l"
+   ]
+  },
+  {
+   "id": "middle_rectal_vessels_r",
+   "kind": "mesh",
+   "parent": null,
+   "system": "veins",
+   "side": "right",
+   "layer": 4,
+   "level": "detail",
+   "defaultState": "shown",
+   "fidelity": "atlas",
+   "source": "hra",
+   "fitError": null,
+   "closed": true,
+   "tris": 440,
+   "bounds": {
+    "center": [
+     -0.0285,
+     -0.01,
+     -0.066
+    ],
+    "radius": 0.01844
+   },
+   "labelAnchors": [
+    {
+     "name": "default",
+     "p": [
+      -0.02888,
+      -0.0097,
+      -0.06794
+     ]
+    }
+   ],
+   "neighbours": [
+    "rectum",
+    "psoas_major_r",
+    "sciatic_nerve_r",
+    "sacrotuberous_lig_r"
+   ]
+  },
+  {
+   "id": "inferior_rectal_vessels_l",
+   "kind": "mesh",
+   "parent": null,
+   "system": "veins",
+   "side": "left",
+   "layer": 4,
+   "level": "detail",
+   "defaultState": "shown",
+   "fidelity": "atlas",
+   "source": "hra",
+   "fitError": null,
+   "closed": true,
+   "tris": 480,
+   "bounds": {
+    "center": [
+     0.028,
+     -0.069,
+     -0.044
+    ],
+    "radius": 0.02221
+   },
+   "labelAnchors": [
+    {
+     "name": "default",
+     "p": [
+      0.0272,
+      -0.06727,
+      -0.04462
+     ]
+    }
+   ],
+   "neighbours": [
+    "sciatic_nerve_l",
+    "pudendal_nerve_l",
+    "pubococcygeus_l",
+    "pubococcygeus_r"
+   ]
+  },
+  {
+   "id": "inferior_rectal_vessels_r",
+   "kind": "mesh",
+   "parent": null,
+   "system": "veins",
+   "side": "right",
+   "layer": 4,
+   "level": "detail",
+   "defaultState": "shown",
+   "fidelity": "atlas",
+   "source": "hra",
+   "fitError": null,
+   "closed": true,
+   "tris": 480,
+   "bounds": {
+    "center": [
+     -0.028,
+     -0.069,
+     -0.044
+    ],
+    "radius": 0.02221
+   },
+   "labelAnchors": [
+    {
+     "name": "default",
+     "p": [
+      -0.0272,
+      -0.06727,
+      -0.04462
+     ]
+    }
+   ],
+   "neighbours": [
+    "sciatic_nerve_r",
+    "pudendal_nerve_r",
+    "pubococcygeus_r",
+    "pubococcygeus_l"
+   ]
+  },
+  {
+   "id": "median_sacral_vein",
+   "kind": "mesh",
+   "parent": null,
+   "system": "veins",
+   "side": "midline",
+   "layer": 4,
+   "level": "detail",
+   "defaultState": "shown",
+   "fidelity": "atlas",
+   "source": "hra",
+   "fitError": null,
+   "closed": true,
+   "tris": 800,
+   "bounds": {
+    "center": [
+     0,
+     0.0775,
+     -0.081
+    ],
+    "radius": 0.05315
+   },
+   "labelAnchors": [
+    {
+     "name": "default",
+     "p": [
+      0.00162,
+      0.07794,
+      -0.08209
+     ]
+    }
+   ],
+   "neighbours": [
+    "ureter_l",
+    "ureter_r",
+    "psoas_major_l",
+    "psoas_major_r"
+   ]
+  },
+  {
+   "id": "sigmoid_vessels",
+   "kind": "mesh",
+   "parent": null,
+   "system": "veins",
+   "side": "midline",
+   "layer": 4,
+   "level": "detail",
+   "defaultState": "shown",
+   "fidelity": "atlas",
+   "source": "hra",
+   "fitError": null,
+   "closed": true,
+   "tris": 560,
+   "bounds": {
+    "center": [
+     0.025,
+     0.1125,
+     -0.0325
+    ],
+    "radius": 0.03136
+   },
+   "labelAnchors": [
+    {
+     "name": "default",
+     "p": [
+      0.02412,
+      0.11028,
+      -0.03325
+     ]
+    }
+   ],
+   "neighbours": [
+    "ureter_l",
+    "psoas_major_l",
+    "ureter_r",
+    "ovarian_artery_l"
+   ]
+  },
+  {
+   "id": "ovarian_vein_l",
+   "kind": "mesh",
+   "parent": null,
+   "system": "veins",
+   "side": "left",
+   "layer": 4,
+   "level": "core",
+   "defaultState": "shown",
+   "fidelity": "modelled",
+   "source": "project",
+   "fitError": null,
+   "closed": true,
+   "tris": 1140,
+   "bounds": {
+    "center": [
+     0.044,
+     0.12,
+     -0.03159
+    ],
+    "radius": 0.08694
+   },
+   "labelAnchors": [
+    {
+     "name": "default",
+     "p": [
+      0.05426,
+      0.1246,
+      -0.0365
+     ]
+    }
+   ],
+   "neighbours": [
+    "ureter_l",
+    "psoas_major_l",
+    "ureter_r",
+    "ovarian_artery_l"
+   ]
+  },
+  {
+   "id": "ovarian_vein_r",
+   "kind": "mesh",
+   "parent": null,
+   "system": "veins",
+   "side": "right",
+   "layer": 4,
+   "level": "core",
+   "defaultState": "shown",
+   "fidelity": "modelled",
+   "source": "project",
+   "fitError": null,
+   "closed": true,
+   "tris": 1140,
+   "bounds": {
+    "center": [
+     -0.044,
+     0.12,
+     -0.03159
+    ],
+    "radius": 0.08694
+   },
+   "labelAnchors": [
+    {
+     "name": "default",
+     "p": [
+      -0.05426,
+      0.1246,
+      -0.0365
+     ]
+    }
+   ],
+   "neighbours": [
+    "ureter_r",
+    "psoas_major_r",
+    "ureter_l",
+    "ovarian_artery_r"
+   ]
+  },
+  {
+   "id": "femoral_nerve_l",
+   "kind": "mesh",
+   "parent": null,
+   "system": "nerves",
+   "side": "left",
+   "layer": 4,
+   "level": "core",
+   "defaultState": "shown",
+   "fidelity": "fitted",
+   "source": "zanatomy",
+   "fitError": 2.5,
+   "closed": true,
+   "tris": 1440,
+   "bounds": {
+    "center": [
+     0.075,
+     0.055,
+     0.00799
+    ],
+    "radius": 0.11585
+   },
+   "labelAnchors": [
+    {
+     "name": "default",
+     "p": [
+      0.08249,
+      0.0486,
+      0.00038
+     ]
+    }
+   ],
+   "neighbours": [
+    "psoas_major_l",
+    "ureter_l",
+    "iliohypogastric_nerve_l",
+    "ovarian_artery_l"
+   ]
+  },
+  {
+   "id": "femoral_nerve_r",
+   "kind": "mesh",
+   "parent": null,
+   "system": "nerves",
+   "side": "right",
+   "layer": 4,
+   "level": "core",
+   "defaultState": "shown",
+   "fidelity": "fitted",
+   "source": "zanatomy",
+   "fitError": 2.5,
+   "closed": true,
+   "tris": 1440,
+   "bounds": {
+    "center": [
+     -0.075,
+     0.055,
+     0.00799
+    ],
+    "radius": 0.11585
+   },
+   "labelAnchors": [
+    {
+     "name": "default",
+     "p": [
+      -0.08249,
+      0.0486,
+      0.00038
+     ]
+    }
+   ],
+   "neighbours": [
+    "psoas_major_r",
+    "ureter_r",
+    "iliohypogastric_nerve_r",
+    "ovarian_artery_r"
+   ]
+  },
+  {
+   "id": "obturator_nerve_l",
+   "kind": "mesh",
+   "parent": null,
+   "system": "nerves",
+   "side": "left",
+   "layer": 4,
+   "level": "core",
+   "defaultState": "shown",
+   "fidelity": "fitted",
+   "source": "zanatomy",
+   "fitError": 2.5,
+   "closed": true,
+   "tris": 1240,
+   "bounds": {
+    "center": [
+     0.05,
+     0.06,
+     -0.00804
+    ],
+    "radius": 0.09201
+   },
+   "labelAnchors": [
+    {
+     "name": "default",
+     "p": [
+      0.0572,
+      0.05303,
+      -0.03317
+     ]
+    }
+   ],
+   "neighbours": [
+    "psoas_major_l",
+    "ureter_l",
+    "femoral_nerve_l",
+    "ovarian_artery_l"
+   ]
+  },
+  {
+   "id": "obturator_nerve_r",
+   "kind": "mesh",
+   "parent": null,
+   "system": "nerves",
+   "side": "right",
+   "layer": 4,
+   "level": "core",
+   "defaultState": "shown",
+   "fidelity": "fitted",
+   "source": "zanatomy",
+   "fitError": 2.5,
+   "closed": true,
+   "tris": 1240,
+   "bounds": {
+    "center": [
+     -0.05,
+     0.06,
+     -0.00804
+    ],
+    "radius": 0.09201
+   },
+   "labelAnchors": [
+    {
+     "name": "default",
+     "p": [
+      -0.0572,
+      0.05303,
+      -0.03317
+     ]
+    }
+   ],
+   "neighbours": [
+    "psoas_major_r",
+    "ureter_r",
+    "femoral_nerve_r",
+    "ovarian_artery_r"
+   ]
+  },
+  {
+   "id": "genitofemoral_nerve_l",
+   "kind": "mesh",
+   "parent": null,
+   "system": "nerves",
+   "side": "left",
+   "layer": 4,
+   "level": "core",
+   "defaultState": "shown",
+   "fidelity": "fitted",
+   "source": "zanatomy",
+   "fitError": 2.5,
+   "closed": true,
+   "tris": 1160,
+   "bounds": {
+    "center": [
+     0.063,
+     0.09,
+     0.01998
+    ],
+    "radius": 0.08487
+   },
+   "labelAnchors": [
+    {
+     "name": "default",
+     "p": [
+      0.06734,
+      0.08071,
+      -0.00394
+     ]
+    }
+   ],
+   "neighbours": [
+    "psoas_major_l",
+    "ureter_l",
+    "femoral_nerve_l",
+    "iliohypogastric_nerve_l"
+   ]
+  },
+  {
+   "id": "genitofemoral_nerve_r",
+   "kind": "mesh",
+   "parent": null,
+   "system": "nerves",
+   "side": "right",
+   "layer": 4,
+   "level": "core",
+   "defaultState": "shown",
+   "fidelity": "fitted",
+   "source": "zanatomy",
+   "fitError": 2.5,
+   "closed": true,
+   "tris": 1160,
+   "bounds": {
+    "center": [
+     -0.063,
+     0.09,
+     0.01998
+    ],
+    "radius": 0.08487
+   },
+   "labelAnchors": [
+    {
+     "name": "default",
+     "p": [
+      -0.06734,
+      0.08071,
+      -0.00394
+     ]
+    }
+   ],
+   "neighbours": [
+    "psoas_major_r",
+    "ureter_r",
+    "femoral_nerve_r",
+    "iliohypogastric_nerve_r"
+   ]
+  },
+  {
+   "id": "pudendal_nerve_l",
+   "kind": "mesh",
+   "parent": null,
+   "system": "nerves",
+   "side": "left",
+   "layer": 4,
+   "level": "core",
+   "defaultState": "shown",
+   "fidelity": "fitted",
+   "source": "zanatomy",
+   "fitError": 2.5,
+   "closed": true,
+   "tris": 1120,
+   "bounds": {
+    "center": [
+     0.03817,
+     -0.035,
+     -0.027
+    ],
+    "radius": 0.07684
+   },
+   "labelAnchors": [
+    {
+     "name": "default",
+     "p": [
+      0.05363,
+      -0.05036,
+      -0.03726
+     ]
+    }
+   ],
+   "neighbours": [
+    "psoas_major_l",
+    "femoral_nerve_l",
+    "sciatic_nerve_l",
+    "pubococcygeus_l"
+   ]
+  },
+  {
+   "id": "pudendal_nerve_r",
+   "kind": "mesh",
+   "parent": null,
+   "system": "nerves",
+   "side": "right",
+   "layer": 4,
+   "level": "core",
+   "defaultState": "shown",
+   "fidelity": "fitted",
+   "source": "zanatomy",
+   "fitError": 2.5,
+   "closed": true,
+   "tris": 1120,
+   "bounds": {
+    "center": [
+     -0.03817,
+     -0.035,
+     -0.027
+    ],
+    "radius": 0.07684
+   },
+   "labelAnchors": [
+    {
+     "name": "default",
+     "p": [
+      -0.05363,
+      -0.05036,
+      -0.03726
+     ]
+    }
+   ],
+   "neighbours": [
+    "psoas_major_r",
+    "femoral_nerve_r",
+    "sciatic_nerve_r",
+    "pubococcygeus_r"
+   ]
+  },
+  {
+   "id": "sciatic_nerve_l",
+   "kind": "mesh",
+   "parent": null,
+   "system": "nerves",
+   "side": "left",
+   "layer": 4,
+   "level": "core",
+   "defaultState": "shown",
+   "fidelity": "fitted",
+   "source": "zanatomy",
+   "fitError": 2.5,
+   "closed": true,
+   "tris": 1140,
+   "bounds": {
+    "center": [
+     0.075,
+     -0.05,
+     -0.06744
+    ],
+    "radius": 0.08566
+   },
+   "labelAnchors": [
+    {
+     "name": "default",
+     "p": [
+      0.09381,
+      -0.04345,
+      -0.06281
+     ]
+    }
+   ],
+   "neighbours": [
+    "psoas_major_l",
+    "piriformis_l",
+    "pudendal_nerve_l",
+    "femoral_nerve_l"
+   ]
+  },
+  {
+   "id": "sciatic_nerve_r",
+   "kind": "mesh",
+   "parent": null,
+   "system": "nerves",
+   "side": "right",
+   "layer": 4,
+   "level": "core",
+   "defaultState": "shown",
+   "fidelity": "fitted",
+   "source": "zanatomy",
+   "fitError": 2.5,
+   "closed": true,
+   "tris": 1140,
+   "bounds": {
+    "center": [
+     -0.075,
+     -0.05,
+     -0.06744
+    ],
+    "radius": 0.08566
+   },
+   "labelAnchors": [
+    {
+     "name": "default",
+     "p": [
+      -0.09381,
+      -0.04345,
+      -0.06281
+     ]
+    }
+   ],
+   "neighbours": [
+    "psoas_major_r",
+    "piriformis_r",
+    "pudendal_nerve_r",
+    "femoral_nerve_r"
+   ]
+  },
+  {
+   "id": "superior_gluteal_nerve_l",
+   "kind": "mesh",
+   "parent": null,
+   "system": "nerves",
+   "side": "left",
+   "layer": 4,
+   "level": "detail",
+   "defaultState": "shown",
+   "fidelity": "fitted",
+   "source": "zanatomy",
+   "fitError": 2.5,
+   "closed": true,
+   "tris": 580,
+   "bounds": {
+    "center": [
+     0.07,
+     0.05,
+     -0.085
+    ],
+    "radius": 0.03259
+   },
+   "labelAnchors": [
+    {
+     "name": "default",
+     "p": [
+      0.06766,
+      0.05173,
+      -0.08432
+     ]
+    }
+   ],
+   "neighbours": [
+    "psoas_major_l",
+    "ureter_l",
+    "piriformis_l",
+    "femoral_nerve_l"
+   ]
+  },
+  {
+   "id": "superior_gluteal_nerve_r",
+   "kind": "mesh",
+   "parent": null,
+   "system": "nerves",
+   "side": "right",
+   "layer": 4,
+   "level": "detail",
+   "defaultState": "shown",
+   "fidelity": "fitted",
+   "source": "zanatomy",
+   "fitError": 2.5,
+   "closed": true,
+   "tris": 580,
+   "bounds": {
+    "center": [
+     -0.07,
+     0.05,
+     -0.085
+    ],
+    "radius": 0.03259
+   },
+   "labelAnchors": [
+    {
+     "name": "default",
+     "p": [
+      -0.06766,
+      0.05173,
+      -0.08568
+     ]
+    }
+   ],
+   "neighbours": [
+    "psoas_major_r",
+    "ureter_r",
+    "piriformis_r",
+    "femoral_nerve_r"
+   ]
+  },
+  {
+   "id": "iliohypogastric_nerve_l",
+   "kind": "mesh",
+   "parent": null,
+   "system": "nerves",
+   "side": "left",
+   "layer": 4,
+   "level": "detail",
+   "defaultState": "shown",
+   "fidelity": "fitted",
+   "source": "zanatomy",
+   "fitError": 2.5,
+   "closed": true,
+   "tris": 1440,
+   "bounds": {
+    "center": [
+     0.08029,
+     0.125,
+     0.015
+    ],
+    "radius": 0.10392
+   },
+   "labelAnchors": [
+    {
+     "name": "default",
+     "p": [
+      0.11218,
+      0.1338,
+      -0.00859
+     ]
+    }
+   ],
+   "neighbours": [
+    "psoas_major_l",
+    "ureter_l",
+    "femoral_nerve_l",
+    "ovarian_artery_l"
+   ]
+  },
+  {
+   "id": "iliohypogastric_nerve_r",
+   "kind": "mesh",
+   "parent": null,
+   "system": "nerves",
+   "side": "right",
+   "layer": 4,
+   "level": "detail",
+   "defaultState": "shown",
+   "fidelity": "fitted",
+   "source": "zanatomy",
+   "fitError": 2.5,
+   "closed": true,
+   "tris": 1440,
+   "bounds": {
+    "center": [
+     -0.08029,
+     0.125,
+     0.015
+    ],
+    "radius": 0.10392
+   },
+   "labelAnchors": [
+    {
+     "name": "default",
+     "p": [
+      -0.11218,
+      0.1338,
+      -0.00859
+     ]
+    }
+   ],
+   "neighbours": [
+    "psoas_major_r",
+    "ureter_r",
+    "femoral_nerve_r",
+    "ovarian_artery_r"
+   ]
+  },
+  {
+   "id": "sacral_plexus_l",
+   "kind": "mesh",
+   "parent": null,
+   "system": "nerves",
+   "side": "left",
+   "layer": 4,
+   "level": "core",
+   "defaultState": "shown",
+   "fidelity": "modelled",
+   "source": "project",
+   "fitError": null,
+   "closed": true,
+   "tris": 952,
+   "bounds": {
+    "center": [
+     0.036,
+     0.02,
+     -0.08
+    ],
+    "radius": 0.025
+   },
+   "labelAnchors": [
+    {
+     "name": "default",
+     "p": [
+      0.036,
+      0.02195,
+      -0.07539
+     ]
+    }
+   ],
+   "neighbours": [
+    "psoas_major_l",
+    "rectum",
+    "piriformis_l",
+    "ureter_l"
+   ]
+  },
+  {
+   "id": "sacral_plexus_r",
+   "kind": "mesh",
+   "parent": null,
+   "system": "nerves",
+   "side": "right",
+   "layer": 4,
+   "level": "core",
+   "defaultState": "shown",
+   "fidelity": "modelled",
+   "source": "project",
+   "fitError": null,
+   "closed": true,
+   "tris": 952,
+   "bounds": {
+    "center": [
+     -0.036,
+     0.02,
+     -0.08
+    ],
+    "radius": 0.025
+   },
+   "labelAnchors": [
+    {
+     "name": "default",
+     "p": [
+      -0.036,
+      0.02195,
+      -0.07539
+     ]
+    }
+   ],
+   "neighbours": [
+    "psoas_major_r",
+    "rectum",
+    "piriformis_r",
+    "ureter_r"
+   ]
+  }
+ ],
+ "attributions": {
+  "project": {
+   "title": "Pelvis Explorer placeholder geometry (mock, not anatomy)",
+   "license": "CC-BY-SA-4.0",
+   "url": null,
+   "note": "Generated by app/scripts/make-mock.ts"
+  }
+ }
+}

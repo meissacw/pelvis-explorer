@@ -1,0 +1,13 @@
+{
+  "name": "pelvis-explorer-pipeline",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Build-time tooling for the Pelvis Explorer model pipeline (glTF compression + validation).",
+  "license": "MIT",
+  "scripts": {
+    "build": "python build.py"
+  },
+  "devDependencies": {
+    "@gltf-transform/cli": "^4.5.1"
+  }
+}
