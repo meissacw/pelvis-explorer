@@ -17,10 +17,10 @@ export default defineConfig({
   workers: 2,
   retries: process.env.CI ? 1 : 0,
   reporter: [['list'], ['html', { open: 'never', outputFolder: 'playwright-report' }]],
-  use: { baseURL: 'http://localhost:4173', trace: 'retain-on-failure', launchOptions: { args: chromiumArgs } },
+  use: { baseURL: 'http://localhost:4173', trace: 'retain-on-failure' },
   projects: [
-    { name: 'desktop', use: { ...devices['Desktop Chrome'], viewport: { width: 1366, height: 820 } } },
-    { name: 'pixel7', use: { ...devices['Pixel 7'] } },
+    { name: 'desktop', use: { ...devices['Desktop Chrome'], viewport: { width: 1366, height: 820 }, launchOptions: { args: chromiumArgs } } },
+    { name: 'pixel7', use: { ...devices['Pixel 7'], launchOptions: { args: chromiumArgs } } },
     { name: 'iphone14', use: { ...devices['iPhone 14'] }, testIgnore: /offline|single-file|a11y/ },
   ],
   webServer: {
