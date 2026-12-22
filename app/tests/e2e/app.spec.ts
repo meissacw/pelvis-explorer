@@ -77,6 +77,45 @@ test.describe('core app (hosted build)', () => {
     expect(ti.project.name).toBeTruthy();
   });
 
+  test('bottom-up cut removes the lower part', async ({ page }) => {
+    await open(page);
+    await page.getByRole('button', { name: 'Cut' }).click();
+    await page.getByRole('radio', { name: 'Bottom-up' }).click();
+    expect((await state(page)).clip).toEqual({ plane: 'axialUp', offset: -0.55 });
+    await page.waitForTimeout(700);
+    // the labia lie below the cut, the hip muscle runs above it
+    const tap = (id: string) => page.evaluate((i) => (window as any).__pelvis.findTapPoint(i), id);
+    expect(await tap('labium_majus_l')).toBeNull();
+    await page.evaluate(() => (window as any).__pelvis.view('front'));
+    await page.waitForTimeout(300);
+    expect(await tap('psoas_major_l')).not.toBeNull();
+  });
+
+  test('Look inside cuts the part open and names its layers', async ({ page }) => {
+    await page.emulateMedia({ reducedMotion: 'reduce' }); // no camera glide
+    await open(page);
+    await page.evaluate(() => (window as any).__pelvis.select('uterus'));
+    await page.getByRole('button', { name: 'Look inside' }).click();
+    expect((await state(page)).clip).toMatchObject({ plane: 'sagittal' });
+    await expect(page.locator('.label', { hasText: /Space inside the womb|Canal of the cervix/ }).filter({ visible: true }).first()).toBeVisible() /* small screens have no room for all labels */;
+    await expect(page.locator('.label', { hasText: 'Womb lining' })).toBeVisible();
+    await expect(page.locator('.inside')).toContainText('Muscle wall of the womb');
+    await page.getByRole('button', { name: 'Close the cut' }).click();
+    expect((await state(page)).clip).toBeNull();
+    await expect(page.locator('.label', { hasText: /Womb lining|Canal of the cervix/ })).toHaveCount(0);
+  });
+
+  test('tapping a cut face names the layer under the finger', async ({ page }, ti) => {
+    await page.emulateMedia({ reducedMotion: 'reduce' }); // no camera glide
+    await open(page);
+    await page.evaluate(() => (window as any).__pelvis.lookInside('femur_l'));
+    await expect(async () => { // a slow renderer may still be laying out the view: read the position again
+      const p = await page.evaluate(() => (window as any).__pelvis.insidePoint('femur_l', 'core'));
+      await tapAt(page, ti, p.x, p.y);
+      await expect(page.locator('.label.primary', { hasText: 'Spongy bone' })).toBeVisible({ timeout: 4000 });
+    }).toPass({ timeout: 40_000 });
+  });
+
   test('hide from the card can be undone from the toast', async ({ page }, ti) => {
     await open(page);
     await tapStructure(page, ti, 'bladder');

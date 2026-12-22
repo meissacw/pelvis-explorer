@@ -1,5 +1,5 @@
 import { batch, computed, signal } from '@preact/signals';
-import type { ClipPlane, ViewState } from '../data/contract';
+import type { ClipPlane, LayerId, ViewState } from '../data/contract';
 import type { PaletteId } from '../config/palette';
 import { UndoStack } from './undo';
 
@@ -20,6 +20,8 @@ export const overrides = signal<Record<string, 'shown' | 'hidden'>>({});
 export const isolate = signal<string | null>(null);
 export const hiddenSystems = signal<string[]>([]);
 export const clip = signal<{ plane: ClipPlane; offset: number } | null>(null);
+/** layer last tapped on a cut face */
+export const insideTap = signal<{ id: string; layer: LayerId; p: [number, number, number] } | null>(null);
 export const highlight = signal<string[]>([]); // tour extra outlines / anchors ("id" or "id#anchor")
 
 // ---- app / UI state

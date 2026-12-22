@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from 'preact/hooks';
 import type { ClipPlane } from '../data/contract';
 import { PALETTES } from '../config/palette';
 import * as S from '../state/store';
-import { getCatalog, resetView, setClip, setClipOffset, setPeel, toggleFade, toggleHideBones, toggleSystem, view } from '../state/actions';
+import { CUT_START, CUT_VIEW, getCatalog, resetView, setClip, setClipOffset, setPeel, toggleFade, toggleHideBones, toggleSystem, view } from '../state/actions';
 import type { Preset } from '../engine/engine';
 import { IconCut, IconLayers, IconRedo, IconReset, IconTag, IconUndo, IconXray, IconCube } from './icons';
 
@@ -13,10 +13,11 @@ const PRESETS: { id: Preset; label: string }[] = [
   { id: 'below', label: 'From below' },
 ];
 export const PEEL_LABELS = ['Everything', 'Without muscles & ligaments', 'Bones, vessels & nerves', 'Bones only'];
-const PLANES: { id: ClipPlane; label: string; preset: Preset }[] = [
-  { id: 'coronal', label: 'Front-back', preset: 'front' },
-  { id: 'sagittal', label: 'Side-side', preset: 'side' },
-  { id: 'axial', label: 'Top-down', preset: 'top' },
+const PLANES: { id: ClipPlane; label: string }[] = [
+  { id: 'coronal', label: 'Front-back' },
+  { id: 'sagittal', label: 'Side-side' },
+  { id: 'axial', label: 'Top-down' },
+  { id: 'axialUp', label: 'Bottom-up' },
 ];
 
 type Pop = null | 'views' | 'cut' | 'layers';
@@ -44,16 +45,16 @@ export function CutControl() {
   const c = S.clip.value;
   return (
     <div class="cut">
-      <div class="seg" role="radiogroup" aria-label="Cut direction">
+      <div class="seg five" role="radiogroup" aria-label="Cut direction">
         <button role="radio" aria-checked={!c} class={!c ? 'on' : ''} onClick={() => setClip(null)}>Off</button>
         {PLANES.map((p) => (
           <button role="radio" aria-checked={c?.plane === p.id} class={c?.plane === p.id ? 'on' : ''}
-            onClick={() => { setClip(p.id, c?.offset ?? 0); view(p.preset); }}>{p.label}</button>
+            onClick={() => { setClip(p.id, CUT_START[p.id]); view(CUT_VIEW[p.id]); }}>{p.label}</button>
         ))}
       </div>
       <label class={`slider${c ? '' : ' disabled'}`}>
         <span>Cut position</span>
-        <input type="range" min={-1} max={1} step={0.01} value={c?.offset ?? 0} disabled={!c} aria-label="Cut position"
+        <input type="range" min={-1} max={1} step={0.005} value={c?.offset ?? 0} disabled={!c} aria-label="Cut position"
           onInput={(e) => setClipOffset(Number((e.target as HTMLInputElement).value))} />
       </label>
     </div>

@@ -2,7 +2,7 @@
 """Pelvis Explorer model build — one command:
 
     python pipeline/build.py                 # full build
-    python pipeline/build.py --from 40       # rerun from a stage (10 20 30 40 50 60)
+    python pipeline/build.py --from 40       # rerun from a stage (10 20 30 40 45 50 60)
     python pipeline/build.py --no-render     # skip preview renders
 
 Steps: Blender stages (headless) -> gltf-transform meshopt (+quantise) -> glTF validator -> contract and budget
@@ -23,7 +23,7 @@ PROJECT = os.path.dirname(PIPE)
 BUILD = os.path.join(PIPE, "build")
 OUT = os.path.join(PIPE, "out")
 APP_MODELS = os.path.join(PROJECT, "app", "public", "models")
-STAGES = ["10_import", "20_fit_zanatomy", "30_model_gaps", "40_clean_decimate", "50_export", "60_render"]
+STAGES = ["10_import", "20_fit_zanatomy", "30_model_gaps", "40_clean_decimate", "45_insides", "50_export", "60_render"]
 BUDGET = {"tris_target": 200_000, "tris_cap": 250_000, "bytes_target": 1_500_000, "bytes_cap": 2_000_000}
 FIT_FLAG_MM = 5.0
 SYSTEMS = ["bones", "ligaments", "muscles", "reproductive", "urinary", "digestive", "arteries", "veins", "nerves"]
@@ -231,7 +231,8 @@ def write_report(st, exp, clean, fit, timings, problems, warnings, size, tris, v
           "TA2 terms in content/en.json (Track C).",
           "- Modelled (`fidelity: modelled`) structures are simplified drawings placed from textbook relations to their "
           "HRA / fitted neighbours (pipeline/config/anchors.yaml); they are not measured anatomy.",
-          "- Hollow organs are solid (no lumen).",
+          "- Insides (cavities, linings, spongy bone, follicles, kidney layers; stage 45) are drawn from textbook proportions, "
+          "not measured. The outer shapes come from the sources.",
           "- Left ovarian vein ends where it would join the left renal vein; the renal vein is not part of the model.",
           "- Not clinically reviewed."]
     with open(os.path.join(OUT, "report.md"), "w", encoding="utf-8") as f:

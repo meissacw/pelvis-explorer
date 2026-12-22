@@ -4,12 +4,13 @@ import { MeshoptDecoder } from 'three/examples/jsm/libs/meshopt_decoder.module.j
 import { acceleratedRaycast, computeBoundsTree, disposeBoundsTree } from 'three-mesh-bvh';
 import CameraControls from 'camera-controls';
 import type { Catalog } from '../data/catalog';
-import type { ClipPlane, SystemId, Vec3, VisState } from '../data/contract';
+import type { ClipPlane, LayerId, SystemId, Vec3, VisState } from '../data/contract';
 import { PALETTES, partColour, SHADE_STEPS, type PaletteId } from '../config/palette';
 import { tissueOf } from '../config/tissue';
+import { insideOf, TAG_SIDES } from '../config/insides';
 import tissueUrl from '../assets/tissue.webp';
 import { BUDGETS, ORGANISATIONAL_GROUPS } from '../config/budgets';
-import { loadTissueTexture, makeDepthOnly, makeDim, makeGhost, makeNear, makeOutline, makeReveal, makeSolid, shade, studioEnvironment, surface } from './materials';
+import { loadTissueTexture, makeDepthOnly, makeDim, makeGhost, makeNear, makeOutline, makeReveal, makeSolid, paintInside, shade, studioEnvironment, surface } from './materials';
 import { Labels, type LabelSpec } from './labels';
 import type { MeshVis } from './visibility';
 
@@ -37,6 +38,8 @@ interface Entry {
   pickable: boolean;
   system: SystemId;
   outline?: THREE.Mesh;
+  /** triangles of the outer surface come first; how many index entries they take */
+  outerCount?: number;
   near?: THREE.MeshStandardMaterial;
   nearDepth?: THREE.Mesh;
   reveal?: THREE.Mesh;
@@ -185,7 +188,9 @@ export class Engine {
       mesh.matrixAutoUpdate = false;
       this.root.add(mesh);
       this.entries.set(id, { id, mesh, solid: null as unknown as THREE.MeshStandardMaterial, base: new THREE.Color(), state: 'shown', pickable: true, system: s.system });
+      if (s.inside && !s.insideOpen) this.entries.get(id)!.outerCount = geo.userData.outerCount;
     }
+    this.showInsides();
     const missing = this.cat.meshes.filter((s) => !this.entries.has(s.id)).map((s) => s.id);
     if (missing.length) console.warn('[pelvis] structures without GLB node:', missing);
 
@@ -230,11 +235,40 @@ export class Engine {
     copy('_shade', 'aShade', 2, 1, 1);
     copy('_fib', 'aFib', 3, FIB_SCALE, 0);
     if (src.geometry.index) g.setIndex(src.geometry.index);
+    if (g.index) this.outerFirst(g);
     g.applyMatrix4(src.matrixWorld);
     if (!nor) g.computeVertexNormals();
     g.computeBoundingSphere();
-    g.computeBoundsTree();
+    g.computeBoundsTree({ indirect: true }); // keeps the triangle order: outer surface first
     return g;
+  }
+
+  /** Sort the triangles so the outer surface can be drawn alone while nothing is cut. */
+  private outerFirst(g: THREE.BufferGeometry) {
+    const idx = g.index!;
+    const shade = g.getAttribute('aShade');
+    const outer: number[] = []; const inner: number[] = [];
+    for (let i = 0; i < idx.count; i += 3) {
+      const list = shade.getY(idx.getX(i)) * 15 > 11 ? outer : inner;
+      list.push(idx.getX(i), idx.getX(i + 1), idx.getX(i + 2));
+    }
+    g.userData.outerCount = outer.length;
+    g.setIndex(outer.concat(inner));
+  }
+
+  /** The outer surface alone (shares the vertex data): outlines must not trace the inner layers. */
+  private outerGeometry(g: THREE.BufferGeometry): THREE.BufferGeometry {
+    if (!g.index || g.userData.outerCount === g.index.count) return g;
+    const o = new THREE.BufferGeometry();
+    for (const n of ['position', 'normal']) o.setAttribute(n, g.getAttribute(n));
+    o.setIndex(new THREE.BufferAttribute((g.index.array as Uint32Array).slice(0, g.userData.outerCount), 1));
+    o.boundingSphere = g.boundingSphere;
+    return o;
+  }
+
+  /** Inner surfaces are drawn only while cutting (parts whose hollow space opens to the outside always show theirs). */
+  private showInsides() {
+    for (const e of this.entries.values()) if (e.outerCount) e.mesh.geometry.setDrawRange(0, this.clipOn ? Infinity : e.outerCount);
   }
 
   // ------------------------------------------------------------------ appearance
@@ -253,8 +287,9 @@ export class Engine {
       // natural colours already differ between organs, so neighbours need only a slight step there
       const c = shade(partColour(id, s.id, s.system), SHADE_STEPS[idx % SHADE_STEPS.length] * (id === 'illustration' ? 0.35 : 1));
       e.base.copy(c);
-      if (!e.solid) e.solid = makeSolid(c, s.closed === true && !s.sheet, tissueOf(s.id, s.system));
+      if (!e.solid) e.solid = makeSolid(c, s.closed === true && !s.sheet, tissueOf(s.id, s.system), !!s.inside);
       else e.solid.color.copy(c);
+      paintInside(e.solid, c, insideOf(s.id, s.system), id === 'illustration');
     }
     for (const [sys, hex] of Object.entries(pal) as [SystemId, string][]) {
       const g = this.ghostSys.get(sys);
@@ -411,7 +446,7 @@ export class Engine {
       const wantOutline = e.state !== 'hidden' && (sel.has(e.id) || e.id === this.hoverId);
       if (wantOutline) {
         if (!e.outline) {
-          e.outline = new THREE.Mesh(e.mesh.geometry, this.outlineSel);
+          e.outline = new THREE.Mesh(this.outerGeometry(e.mesh.geometry), this.outlineSel);
           e.outline.raycast = () => {};
           e.outline.matrixAutoUpdate = false;
           e.outline.renderOrder = 1;
@@ -474,11 +509,91 @@ export class Engine {
       // remove the half nearest the matching preset camera so the cut face is visible from it
       if (spec.plane === 'sagittal') this.clipPlane.set(new THREE.Vector3(-1, 0, 0), c.x + spec.offset * half.x);
       else if (spec.plane === 'coronal') this.clipPlane.set(new THREE.Vector3(0, 0, -1), c.z + spec.offset * half.z);
-      else this.clipPlane.set(new THREE.Vector3(0, -1, 0), c.y + spec.offset * half.y);
+      else if (spec.plane === 'axial') this.clipPlane.set(new THREE.Vector3(0, -1, 0), c.y + spec.offset * half.y);
+      else this.clipPlane.set(new THREE.Vector3(0, 1, 0), -(c.y + spec.offset * half.y)); // bottom-up: seen from below
       this.renderer.clippingPlanes = [this.clipPlane];
     } else this.renderer.clippingPlanes = [];
+    this.showInsides();
     this.refreshMaterials();
   }
+
+  /** Slider position (-1..1) of the cut that goes through the middle of what is inside these parts. */
+  cutThrough(ids: string[], plane: ClipPlane): number {
+    const axis = plane === 'sagittal' ? 0 : plane === 'coronal' ? 2 : 1;
+    let sum = 0; let n = 0;
+    for (const id of ids) {
+      const g = this.entries.get(id)?.mesh.geometry;
+      if (!g) continue;
+      const p = g.getAttribute('position'); const t = g.getAttribute('aShade');
+      let lo = Infinity; let hi = -Infinity;
+      const layered = !!this.cat.get(id)?.inside;
+      for (let i = 0; i < p.count; i++) if (!layered || t.getY(i) * 15 < 11) { const v = p.getComponent(i, axis); lo = Math.min(lo, v); hi = Math.max(hi, v); }
+      if (hi >= lo) { sum += (lo + hi) / 2; n++; }
+    }
+    if (!n) return 0;
+    const c = this.modelBox.getCenter(new THREE.Vector3()).getComponent(axis);
+    const half = this.modelBox.getSize(new THREE.Vector3()).getComponent(axis) / 2;
+    return THREE.MathUtils.clamp((sum / n - c) / half, -1, 1);
+  }
+
+  /** Where the cut goes through each layer of a part: one point in the widest spot of every layer, for its label. */
+  cutPoints(id: string): Partial<Record<LayerId, THREE.Vector3>> {
+    const out: Partial<Record<LayerId, THREE.Vector3>> = {};
+    const e = this.entries.get(id);
+    if (!this.clipOn || !e || e.state !== 'shown') return out;
+    const g = e.mesh.geometry;
+    const pos = g.getAttribute('position'); const tag = g.getAttribute('aShade'); const idx = g.index!;
+    const layered = !!this.cat.get(id)?.inside;
+    const n = this.clipPlane.normal;
+    const b = g.boundingSphere!;
+    if (Math.abs(this.clipPlane.distanceToPoint(b.center)) > b.radius) return out;
+    // axes of the cut plane (the planes are aligned with the model axes)
+    const [u, v] = n.x ? [1, 2] : n.y ? [0, 2] : [0, 1];
+    const P = [new THREE.Vector3(), new THREE.Vector3(), new THREE.Vector3()];
+    const nor = new THREE.Vector3(); const e1 = new THREE.Vector3();
+    interface Seg { a: THREE.Vector3; b: THREE.Vector3; nu: number; nv: number; front: LayerId | null; back: LayerId }
+    const segs: Seg[] = [];
+    for (let i = 0; i < idx.count; i += 3) {
+      const d = [0, 0, 0];
+      for (let k = 0; k < 3; k++) { P[k].fromBufferAttribute(pos, idx.getX(i + k)); d[k] = this.clipPlane.distanceToPoint(P[k]); }
+      if (d[0] < 0 === d[1] < 0 && d[1] < 0 === d[2] < 0) continue;
+      const q: THREE.Vector3[] = [];
+      for (let k = 0; k < 3; k++) { const j = (k + 1) % 3; if (d[k] < 0 !== d[j] < 0) q.push(P[k].clone().lerp(P[j], d[k] / (d[k] - d[j]))); }
+      nor.subVectors(P[1], P[0]).cross(e1.subVectors(P[2], P[0]));
+      const nu = nor.getComponent(u); const nv = nor.getComponent(v); const l = Math.hypot(nu, nv) || 1;
+      const [front, back] = TAG_SIDES[layered ? Math.round(tag.getY(idx.getX(i)) * 15) : 15] ?? [null, 'main'];
+      segs.push({ a: q[0], b: q[1], nu: nu / l, nv: nv / l, front, back });
+    }
+    const best: Partial<Record<LayerId, number>> = {};
+    const step = Math.max(1, Math.floor(segs.length / 120));
+    for (let i = 0; i < segs.length; i += step) {
+      const s = segs[i];
+      const mid = s.a.clone().lerp(s.b, 0.5);
+      for (const [layer, sg] of [[s.front, 1], [s.back, -1]] as [LayerId | null, number][]) {
+        if (!layer) continue;
+        const du = s.nu * sg; const dv = s.nv * sg;
+        let hit = Infinity;
+        for (const t of segs) {
+          if (t === s) continue;
+          const au = t.a.getComponent(u) - mid.getComponent(u); const av = t.a.getComponent(v) - mid.getComponent(v);
+          const eu = t.b.getComponent(u) - t.a.getComponent(u); const ev = t.b.getComponent(v) - t.a.getComponent(v);
+          const det = du * ev - dv * eu;
+          if (Math.abs(det) < 1e-12) continue;
+          const w = (au * ev - av * eu) / det; const r = (au * dv - av * du) / det;
+          if (w > 1e-5 && r >= 0 && r <= 1 && w < hit) hit = w;
+        }
+        if (hit < Infinity && hit > (best[layer] ?? 0)) {
+          best[layer] = hit;
+          const c = mid.clone();
+          c.setComponent(u, mid.getComponent(u) + du * hit / 2); c.setComponent(v, mid.getComponent(v) + dv * hit / 2);
+          out[layer] = c;
+        }
+      }
+    }
+    return out;
+  }
+
+  isCutAway(p: THREE.Vector3): boolean { return this.clippedAway(p); }
 
   private clippedAway(p: THREE.Vector3): boolean { return this.clipOn && this.clipPlane.distanceToPoint(p) < 0; }
 
@@ -499,8 +614,9 @@ export class Engine {
   /**
    * Fly to a structure (or group), framed with its closest neighbours so the learner keeps their bearings:
    * target + neighbours fill about half the free view; the current viewing angle is kept.
+   * `close` frames the part alone (looking inside it).
    */
-  focus(id: string, animate = true, from?: Preset) {
+  focus(id: string, animate = true, from?: Preset, close = false) {
     const meshes = this.cat.meshesOf(id).map((m) => this.entries.get(m)?.mesh).filter(Boolean) as THREE.Mesh[];
     if (!meshes.length) return;
     const box = new THREE.Box3();
@@ -520,7 +636,7 @@ export class Engine {
     }
     cands.sort((a, b) => a.d - b.d);
     const ctx = box.clone();
-    for (const c of cands.slice(0, 4)) ctx.expandByObject(c.m);
+    for (const c of close ? [] : cands.slice(0, 4)) ctx.expandByObject(c.m);
     // keep the target in the middle: make the box symmetric around the target centre
     const half = ctx.getSize(new THREE.Vector3()).multiplyScalar(0.5);
     const off = ctx.getCenter(new THREE.Vector3()).sub(tSph.center);
@@ -533,7 +649,7 @@ export class Engine {
     const framed = new THREE.Box3(tSph.center.clone().sub(half), tSph.center.clone().add(half));
     this.spinLeft = 0;
     const [az, pol] = from ? PRESET_ANGLES[from] : [this.controls.azimuthAngle, this.controls.polarAngle];
-    this.fitBox(framed, az, pol, 0.6, animate && !this.reducedMotion);
+    this.fitBox(framed, az, pol, close ? 0.72 : 0.6, animate && !this.reducedMotion);
     this.atHome = null;
     this.needsRender = true;
   }
@@ -609,12 +725,27 @@ export class Engine {
     return null;
   }
 
+  /** The layer of a part that the cut shows at client coords, and the point on the cut. */
+  pickInside(x: number, y: number): { id: string; layer: LayerId; p: THREE.Vector3 } | null {
+    if (!this.clipOn) return null;
+    const h = this.rayAt(x, y, this.pickMeshes());
+    if (!h?.face) return null;
+    const id = h.object.userData.id as string;
+    if (!this.cat.get(id)?.inside) return null;
+    const g = (h.object as THREE.Mesh).geometry;
+    const [front, back] = TAG_SIDES[Math.round(g.getAttribute('aShade').getY(h.face.a) * 15)] ?? [null, 'main'];
+    const layer = h.face.normal.dot(this.raycaster.ray.direction) < 0 ? front : back;
+    if (!layer) return null;
+    const onCut = layer === 'cavity' ? null : this.raycaster.ray.intersectPlane(this.clipPlane, new THREE.Vector3());
+    return { id, layer, p: onCut ?? h.point.clone() };
+  }
+
   private isOccluded(spec: LabelSpec): boolean {
     const camPos = this.camera.position;
     const dir = spec.p.clone().sub(camPos);
     const dist = dir.length();
     this.raycaster.set(camPos, dir.normalize());
-    (this.raycaster as THREE.Raycaster & { firstHitOnly?: boolean }).firstHitOnly = true;
+    (this.raycaster as THREE.Raycaster & { firstHitOnly?: boolean }).firstHitOnly = !this.clipOn; // the first hit may be on the removed half
     const list: THREE.Mesh[] = [];
     for (const e of this.entries.values()) if (e.mesh.visible && e.state === 'shown') list.push(e.mesh);
     const hits = this.raycaster.intersectObjects(list, false);

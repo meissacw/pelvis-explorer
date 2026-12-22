@@ -1,5 +1,6 @@
-import type { ContentEntry, ContentFile, Structure, StructuresFile, SystemId } from './contract';
+import type { ContentEntry, ContentFile, InsideText, LayerId, Structure, StructuresFile, SystemId } from './contract';
 import { SYSTEM_NAMES, SYSTEM_ORDER } from '../config/palette';
+import { sideless } from '../config/tissue';
 
 /** Default UI strings; content/en.json `ui` overrides any of these. */
 export const UI_DEFAULTS: Record<string, string> = {
@@ -9,7 +10,7 @@ export const UI_DEFAULTS: Record<string, string> = {
   'badge.modelled': 'Simplified drawing',
   'badge.why.fitted': 'This part comes from a male anatomy model that we reshaped by computer to fit this female pelvis. Its position is right, but its exact shape may differ from a real body.',
   'badge.why.modelled': 'No open 3D scan of this part exists, so we drew it ourselves from anatomy references. Its position and connections are right; its shape is simplified.',
-  'about.hollow': 'Hollow organs are shown solid; their inner space is not modelled.',
+  'about.hollow': 'You can cut the organs and bones open to see inside. The insides are drawn from typical textbook proportions, not measured from a scan.',
   'about.review': 'This model and its text have not been clinically reviewed. Use it for learning, not for diagnosis or treatment.',
   'hint.tap': 'Tap a part to learn about it',
   'hint.drag': 'Drag to turn · pinch or scroll to zoom',
@@ -108,6 +109,20 @@ export class Catalog {
   anchorName(id: string, anchor: string): string {
     const a = this.content?.anchors?.[`${id}#${anchor}`];
     return a?.everydayName || a?.title || humanize(anchor);
+  }
+
+  /** Name and one-line text of a layer inside a part, or null when the content has none. */
+  insideText(meshId: string, layer: LayerId): InsideText | null { return this.content?.insides?.[sideless(meshId)]?.[layer] ?? null; }
+
+  /** Named layers inside a part or group, each listed once. */
+  insideList(id: string): { mesh: string; layer: LayerId; text: InsideText }[] {
+    const seen = new Set<string>();
+    const out: { mesh: string; layer: LayerId; text: InsideText }[] = [];
+    for (const m of this.meshesOf(id)) for (const layer of this.byId.get(m)?.inside ?? []) {
+      const text = this.insideText(m, layer);
+      if (text && !seen.has(text.title)) { seen.add(text.title); out.push({ mesh: m, layer, text }); }
+    }
+    return out;
   }
 
   searchTerms(id: string): string[] {

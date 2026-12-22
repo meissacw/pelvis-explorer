@@ -5,8 +5,8 @@
  "up": "+Y",
  "model": {
   "file": "pelvis.glb",
-  "bytes": 1568104,
-  "tris": 172696
+  "bytes": 1892056,
+  "tris": 213363
  },
  "systems": [
   "bones",
@@ -46,14 +46,15 @@
     {
      "name": "default",
      "p": [
-      0.06731,
-      -0.05913,
-      -0.0005
+      0.06608,
+      -0.05798,
+      0.00048
      ]
     }
    ],
    "neighbours": [
     "ant_sacroiliac_lig_l",
+    "bladder",
     "broad_lig_l",
     "clitoris_crus_l",
     "clitoris_crus_r",
@@ -80,7 +81,8 @@
     "round_lig_l",
     "sacrum",
     "superficial_transverse_perineal_l",
-    "superior_gluteal_nerve_l"
+    "superior_gluteal_nerve_l",
+    "tendinous_arch_levator_l"
    ],
    "taId": null,
    "uberon": "UBERON:0001272"
@@ -111,15 +113,16 @@
     {
      "name": "default",
      "p": [
-      -0.09778,
-      0.03575,
-      0.00519
+      -0.06675,
+      -0.05879,
+      -0.00279
      ]
     }
    ],
    "neighbours": [
     "ant_sacroiliac_lig_r",
     "bladder",
+    "bladder_trigone",
     "broad_lig_r",
     "clitoris_crus_l",
     "clitoris_crus_r",
@@ -179,9 +182,9 @@
     {
      "name": "default",
      "p": [
-      0.09754,
-      0.0346,
-      0.00171
+      0.09831,
+      0.03269,
+      0.00105
      ]
     }
    ],
@@ -200,7 +203,12 @@
     "superior_gluteal_nerve_l"
    ],
    "taId": null,
-   "uberon": "UBERON:0001273"
+   "uberon": "UBERON:0001273",
+   "inside": [
+    "main",
+    "core"
+   ],
+   "insideOpen": true
   },
   {
    "id": "ilium_r",
@@ -228,9 +236,9 @@
     {
      "name": "default",
      "p": [
-      -0.09778,
-      0.03575,
-      0.00519
+      -0.09891,
+      0.03445,
+      0.00495
      ]
     }
    ],
@@ -241,6 +249,7 @@
     "iliolumbar_lig_r",
     "inguinal_lig_r",
     "ischium_r",
+    "obturator_internus_r",
     "piriformis_r",
     "post_sacroiliac_lig_r",
     "psoas_major_r",
@@ -249,7 +258,12 @@
     "superior_gluteal_nerve_r"
    ],
    "taId": null,
-   "uberon": "UBERON:0001273"
+   "uberon": "UBERON:0001273",
+   "inside": [
+    "main",
+    "core"
+   ],
+   "insideOpen": true
   },
   {
    "id": "ischium_l",
@@ -277,9 +291,9 @@
     {
      "name": "default",
      "p": [
-      0.06731,
-      -0.05913,
-      -0.0005
+      0.06608,
+      -0.05798,
+      0.00048
      ]
     }
    ],
@@ -297,7 +311,12 @@
     "superficial_transverse_perineal_l"
    ],
    "taId": null,
-   "uberon": "UBERON:0001274"
+   "uberon": "UBERON:0001274",
+   "inside": [
+    "main",
+    "core"
+   ],
+   "insideOpen": true
   },
   {
    "id": "ischium_r",
@@ -325,9 +344,9 @@
     {
      "name": "default",
      "p": [
-      -0.06752,
-      -0.06089,
-      -0.00358
+      -0.06675,
+      -0.05879,
+      -0.00279
      ]
     }
    ],
@@ -341,12 +360,18 @@
     "obturator_internus_r",
     "obturator_membrane_r",
     "perineal_membrane",
+    "piriformis_r",
     "pubis_r",
     "sciatic_nerve_r",
     "superficial_transverse_perineal_r"
    ],
    "taId": null,
-   "uberon": "UBERON:0001274"
+   "uberon": "UBERON:0001274",
+   "inside": [
+    "main",
+    "core"
+   ],
+   "insideOpen": true
   },
   {
    "id": "pubis_l",
@@ -374,13 +399,14 @@
     {
      "name": "default",
      "p": [
-      0.04182,
-      -0.0561,
-      0.0496
+      0.04329,
+      -0.05546,
+      0.0484
      ]
     }
    ],
    "neighbours": [
+    "bladder",
     "broad_lig_l",
     "clitoris_crus_l",
     "clitoris_crus_r",
@@ -401,10 +427,16 @@
     "pubococcygeus_l",
     "puborectalis_l",
     "pudendal_nerve_l",
-    "round_lig_l"
+    "round_lig_l",
+    "tendinous_arch_levator_l"
    ],
    "taId": null,
-   "uberon": "UBERON:0001275"
+   "uberon": "UBERON:0001275",
+   "inside": [
+    "main",
+    "core"
+   ],
+   "insideOpen": true
   },
   {
    "id": "pubis_r",
@@ -432,14 +464,15 @@
     {
      "name": "default",
      "p": [
-      -0.04434,
-      -0.05734,
-      0.04768
+      -0.04497,
+      -0.05595,
+      0.04685
      ]
     }
    ],
    "neighbours": [
     "bladder",
+    "bladder_trigone",
     "broad_lig_r",
     "clitoris_crus_l",
     "clitoris_crus_r",
@@ -465,7 +498,12 @@
     "urethra"
    ],
    "taId": null,
-   "uberon": "UBERON:0001275"
+   "uberon": "UBERON:0001275",
+   "inside": [
+    "main",
+    "core"
+   ],
+   "insideOpen": true
   },
   {
    "id": "sacrum",
@@ -480,7 +518,7 @@
    "source": "hra",
    "fitError": null,
    "closed": true,
-   "tris": 8000,
+   "tris": 10600,
    "bounds": {
     "center": [
      0.0005,
@@ -528,7 +566,11 @@
     "vertebra_l5"
    ],
    "taId": null,
-   "uberon": "UBERON:0003690"
+   "uberon": "UBERON:0003690",
+   "inside": [
+    "main",
+    "core"
+   ]
   },
   {
    "id": "coccyx",
@@ -543,7 +585,7 @@
    "source": "hra",
    "fitError": null,
    "closed": true,
-   "tris": 900,
+   "tris": 1160,
    "bounds": {
     "center": [
      0.00099,
@@ -572,7 +614,11 @@
     "sacrum"
    ],
    "taId": null,
-   "uberon": "UBERON:0001350"
+   "uberon": "UBERON:0001350",
+   "inside": [
+    "main",
+    "core"
+   ]
   },
   {
    "id": "disc_l5_s1",
@@ -587,7 +633,7 @@
    "source": "hra",
    "fitError": null,
    "closed": true,
-   "tris": 1200,
+   "tris": 1500,
    "bounds": {
     "center": [
      -0.00051,
@@ -613,7 +659,11 @@
     "vertebra_l5"
    ],
    "taId": null,
-   "uberon": null
+   "uberon": null,
+   "inside": [
+    "main",
+    "core"
+   ]
   },
   {
    "id": "vertebra_l5",
@@ -628,7 +678,7 @@
    "source": "zanatomy",
    "fitError": 2.15,
    "closed": true,
-   "tris": 2500,
+   "tris": 3400,
    "bounds": {
     "center": [
      -0.00219,
@@ -652,7 +702,11 @@
     "sacrum"
    ],
    "taId": null,
-   "uberon": "UBERON:0004617"
+   "uberon": "UBERON:0004617",
+   "inside": [
+    "main",
+    "core"
+   ]
   },
   {
    "id": "femur_l",
@@ -667,7 +721,7 @@
    "source": "zanatomy",
    "fitError": 1.67,
    "closed": true,
-   "tris": 1852,
+   "tris": 2552,
    "bounds": {
     "center": [
      0.11762,
@@ -695,7 +749,11 @@
     "pubis_l"
    ],
    "taId": null,
-   "uberon": "UBERON:0000981"
+   "uberon": "UBERON:0000981",
+   "inside": [
+    "main",
+    "core"
+   ]
   },
   {
    "id": "femur_r",
@@ -710,7 +768,7 @@
    "source": "zanatomy",
    "fitError": 1.87,
    "closed": true,
-   "tris": 1844,
+   "tris": 2544,
    "bounds": {
     "center": [
      -0.12027,
@@ -733,13 +791,16 @@
     "iliacus_r",
     "ilium_r",
     "ischium_r",
-    "obturator_internus_r",
     "piriformis_r",
     "psoas_major_r",
     "pubis_r"
    ],
    "taId": null,
-   "uberon": "UBERON:0000981"
+   "uberon": "UBERON:0000981",
+   "inside": [
+    "main",
+    "core"
+   ]
   },
   {
    "id": "sacrospinous_lig_l",
@@ -758,18 +819,18 @@
    "bounds": {
     "center": [
      0.03086,
-     0.0005,
+     -0.00237,
      -0.05411
     ],
-    "radius": 0.034
+    "radius": 0.03248
    },
    "labelAnchors": [
     {
      "name": "default",
      "p": [
-      0.03811,
-      -0.00411,
-      -0.05437
+      0.03801,
+      -0.00434,
+      -0.05434
      ]
     }
    ],
@@ -801,18 +862,18 @@
    "bounds": {
     "center": [
      -0.03061,
-     0.00075,
+     -0.00207,
      -0.04954
     ],
-    "radius": 0.03377
+    "radius": 0.03224
    },
    "labelAnchors": [
     {
      "name": "default",
      "p": [
-      -0.03695,
-      -0.00457,
-      -0.05201
+      -0.03717,
+      -0.00387,
+      -0.05228
      ]
     }
    ],
@@ -939,9 +1000,9 @@
     {
      "name": "default",
      "p": [
-      0.08787,
-      -0.01228,
-      0.08795
+      0.08923,
+      -0.01113,
+      0.08786
      ]
     }
    ],
@@ -981,9 +1042,9 @@
     {
      "name": "default",
      "p": [
-      -0.08936,
-      -0.01603,
-      0.08569
+      -0.09026,
+      -0.01535,
+      0.0857
      ]
     }
    ],
@@ -1013,7 +1074,7 @@
    "tris": 400,
    "bounds": {
     "center": [
-     0.06335,
+     0.06334,
      0.0481,
      -0.00039
     ],
@@ -1023,9 +1084,9 @@
     {
      "name": "default",
      "p": [
-      0.05929,
-      0.04779,
-      0.00063
+      0.06021,
+      0.04741,
+      0.00103
      ]
     }
    ],
@@ -1059,19 +1120,19 @@
    "tris": 400,
    "bounds": {
     "center": [
-     -0.0637,
+     -0.06342,
      0.04711,
      -0.00199
     ],
-    "radius": 0.03859
+    "radius": 0.03866
    },
    "labelAnchors": [
     {
      "name": "default",
      "p": [
-      -0.05955,
-      0.04658,
-      -0.00037
+      -0.06297,
+      0.04528,
+      0.00025
      ]
     }
    ],
@@ -1101,22 +1162,22 @@
    "source": "zanatomy",
    "fitError": 1.89,
    "closed": true,
-   "tris": 2074,
+   "tris": 3308,
    "bounds": {
     "center": [
      0.04218,
-     0.03968,
-     -0.05885
+     0.04039,
+     -0.05945
     ],
-    "radius": 0.04897
+    "radius": 0.04833
    },
    "labelAnchors": [
     {
      "name": "default",
      "p": [
-      0.04402,
-      0.04891,
-      -0.06488
+      0.04039,
+      0.04503,
+      -0.06411
      ]
     }
    ],
@@ -1140,22 +1201,22 @@
    "source": "zanatomy",
    "fitError": 2.11,
    "closed": true,
-   "tris": 2028,
+   "tris": 3500,
    "bounds": {
     "center": [
      -0.04113,
      0.03967,
-     -0.06131
+     -0.06147
     ],
-    "radius": 0.05002
+    "radius": 0.04996
    },
    "labelAnchors": [
     {
      "name": "default",
      "p": [
-      -0.0397,
-      0.046,
-      -0.06423
+      -0.03813,
+      0.04459,
+      -0.06384
      ]
     }
    ],
@@ -1257,22 +1318,22 @@
    "source": "zanatomy",
    "fitError": 2.38,
    "closed": true,
-   "tris": 500,
+   "tris": 586,
    "bounds": {
     "center": [
      0.04581,
      -0.06249,
-     0.02554
+     0.0232
     ],
-    "radius": 0.03121
+    "radius": 0.0292
    },
    "labelAnchors": [
     {
      "name": "default",
      "p": [
-      0.05131,
-      -0.0642,
-      0.02342
+      0.04865,
+      -0.06477,
+      0.02627
      ]
     }
    ],
@@ -1281,6 +1342,7 @@
     "ischium_l",
     "obturator_internus_l",
     "pubis_l",
+    "pubococcygeus_l",
     "puborectalis_l",
     "tendinous_arch_levator_l"
    ],
@@ -1300,22 +1362,22 @@
    "source": "zanatomy",
    "fitError": 1.59,
    "closed": true,
-   "tris": 500,
+   "tris": 538,
    "bounds": {
     "center": [
-     -0.04687,
+     -0.04884,
      -0.0641,
-     0.02559
+     0.02368
     ],
-    "radius": 0.03242
+    "radius": 0.02982
    },
    "labelAnchors": [
     {
      "name": "default",
      "p": [
-      -0.05067,
-      -0.06547,
-      0.02523
+      -0.05013,
+      -0.06581,
+      0.0258
      ]
     }
    ],
@@ -1346,22 +1408,23 @@
    "bounds": {
     "center": [
      -0.00133,
-     -0.06259,
+     -0.06289,
      0.07986
     ],
-    "radius": 0.0185
+    "radius": 0.01839
    },
    "labelAnchors": [
     {
      "name": "default",
      "p": [
-      -0.00153,
-      -0.05819,
-      0.08266
+      -0.00181,
+      -0.0582,
+      0.08262
      ]
     }
    ],
    "neighbours": [
+    "bladder",
     "interpubic_disc",
     "pubis_l",
     "pubis_r"
@@ -1395,9 +1458,9 @@
     {
      "name": "default",
      "p": [
-      0.00244,
-      -0.06365,
-      0.07563
+      0.00237,
+      -0.06372,
+      0.0754
      ]
     }
    ],
@@ -1427,22 +1490,21 @@
     "center": [
      0.02757,
      -0.04788,
-     -0.00941
+     -0.01158
     ],
-    "radius": 0.0726
+    "radius": 0.07075
    },
    "labelAnchors": [
     {
      "name": "default",
      "p": [
-      0.0246,
-      -0.05874,
-      -0.01406
+      0.02458,
+      -0.05833,
+      -0.01521
      ]
     }
    ],
    "neighbours": [
-    "anal_canal",
     "clitoris_crus_l",
     "clitoris_crus_r",
     "coccygeus_l",
@@ -1482,21 +1544,22 @@
     "center": [
      -0.02763,
      -0.04848,
-     -0.00859
+     -0.01195
     ],
-    "radius": 0.07293
+    "radius": 0.07012
    },
    "labelAnchors": [
     {
      "name": "default",
      "p": [
-      -0.02613,
-      -0.06039,
-      -0.01383
+      -0.02622,
+      -0.05927,
+      -0.01658
      ]
     }
    ],
    "neighbours": [
+    "bladder",
     "clitoris_crus_r",
     "coccygeus_r",
     "coccyx",
@@ -1537,17 +1600,17 @@
     "center": [
      0.02312,
      -0.04634,
-     -0.01095
+     -0.01158
     ],
-    "radius": 0.06946
+    "radius": 0.06891
    },
    "labelAnchors": [
     {
      "name": "default",
      "p": [
-      0.0246,
-      -0.05874,
-      -0.01406
+      0.02458,
+      -0.05833,
+      -0.01521
      ]
     }
    ],
@@ -1558,6 +1621,7 @@
     "iliococcygeus_l",
     "inferior_rectal_vessels_l",
     "obturator_internus_l",
+    "obturator_membrane_l",
     "perineal_membrane",
     "pubis_l",
     "pubococcygeus_r",
@@ -1586,21 +1650,22 @@
     "center": [
      -0.02106,
      -0.04691,
-     -0.00996
+     -0.01195
     ],
-    "radius": 0.06925
+    "radius": 0.06753
    },
    "labelAnchors": [
     {
      "name": "default",
      "p": [
-      -0.02613,
-      -0.06039,
-      -0.01383
+      -0.02622,
+      -0.05927,
+      -0.01658
      ]
     }
    ],
    "neighbours": [
+    "bladder",
     "coccygeus_r",
     "coccyx",
     "iliococcygeus_r",
@@ -1633,22 +1698,21 @@
     "center": [
      0.01918,
      -0.06222,
-     0.00221
+     -0.00022
     ],
-    "radius": 0.05626
+    "radius": 0.0541
    },
    "labelAnchors": [
     {
      "name": "default",
      "p": [
-      0.02502,
-      -0.06821,
-      -0.00108
+      0.02498,
+      -0.068,
+      -0.00176
      ]
     }
    ],
    "neighbours": [
-    "anal_canal",
     "clitoris_crus_l",
     "clitoris_crus_r",
     "external_anal_sphincter",
@@ -1686,17 +1750,17 @@
     "center": [
      -0.01929,
      -0.0626,
-     0.00231
+     -0.00211
     ],
-    "radius": 0.05713
+    "radius": 0.05326
    },
    "labelAnchors": [
     {
      "name": "default",
      "p": [
-      -0.0268,
-      -0.07022,
-      -0.00105
+      -0.02678,
+      -0.07007,
+      -0.0015
      ]
     }
    ],
@@ -1745,9 +1809,9 @@
     {
      "name": "default",
      "p": [
-      0.03584,
-      -0.0429,
-      -0.02531
+      0.03574,
+      -0.04291,
+      -0.02559
      ]
     }
    ],
@@ -1788,15 +1852,15 @@
      -0.04334,
      -0.01176
     ],
-    "radius": 0.05297
+    "radius": 0.05283
    },
    "labelAnchors": [
     {
      "name": "default",
      "p": [
-      -0.0364,
-      -0.04442,
-      -0.02533
+      -0.03606,
+      -0.04451,
+      -0.02593
      ]
     }
    ],
@@ -1835,19 +1899,19 @@
    "tris": 800,
    "bounds": {
     "center": [
-     0.02907,
+     0.02958,
      -0.02047,
-     -0.05453
+     -0.0545
     ],
-    "radius": 0.03203
+    "radius": 0.03161
    },
    "labelAnchors": [
     {
      "name": "default",
      "p": [
-      0.02808,
-      -0.017,
-      -0.06132
+      0.02805,
+      -0.01709,
+      -0.06134
      ]
     }
    ],
@@ -1879,19 +1943,19 @@
    "tris": 800,
    "bounds": {
     "center": [
-     -0.02756,
+     -0.02837,
      -0.02145,
      -0.0518
     ],
-    "radius": 0.03232
+    "radius": 0.03171
    },
    "labelAnchors": [
     {
      "name": "default",
      "p": [
-      -0.02493,
-      -0.01791,
-      -0.05752
+      -0.02484,
+      -0.01825,
+      -0.0576
      ]
     }
    ],
@@ -1924,17 +1988,17 @@
     "center": [
      0.04066,
      -0.04216,
-     0.0091
+     0.00858
     ],
-    "radius": 0.04588
+    "radius": 0.04544
    },
    "labelAnchors": [
     {
      "name": "default",
      "p": [
-      0.04842,
-      -0.05082,
-      0.01196
+      0.04823,
+      -0.051,
+      0.01223
      ]
     }
    ],
@@ -1942,6 +2006,7 @@
     "iliococcygeus_l",
     "obturator_internus_l",
     "obturator_membrane_l",
+    "pubis_l",
     "pubococcygeus_l",
     "puborectalis_l"
    ],
@@ -1964,19 +2029,19 @@
    "tris": 400,
    "bounds": {
     "center": [
-     -0.04348,
-     -0.04356,
-     0.00959
+     -0.04392,
+     -0.04338,
+     0.00744
     ],
-    "radius": 0.0458
+    "radius": 0.04411
    },
    "labelAnchors": [
     {
      "name": "default",
      "p": [
-      -0.04872,
-      -0.0519,
-      0.01002
+      -0.04882,
+      -0.05171,
+      0.00977
      ]
     }
    ],
@@ -2009,19 +2074,19 @@
    "tris": 2500,
    "bounds": {
     "center": [
-     0.07868,
+     0.07744,
      -0.04829,
      0.00795
     ],
-    "radius": 0.06834
+    "radius": 0.06738
    },
    "labelAnchors": [
     {
      "name": "default",
      "p": [
       0.05777,
-      -0.04642,
-      0.00591
+      -0.04649,
+      0.00618
      ]
     }
    ],
@@ -2036,7 +2101,6 @@
     "pubis_l",
     "pubococcygeus_l",
     "puborectalis_l",
-    "sciatic_nerve_l",
     "tendinous_arch_levator_l"
    ],
    "taId": null,
@@ -2058,29 +2122,28 @@
    "tris": 2500,
    "bounds": {
     "center": [
-     -0.08183,
+     -0.08056,
      -0.05011,
      0.00931
     ],
-    "radius": 0.06742
+    "radius": 0.0664
    },
    "labelAnchors": [
     {
      "name": "default",
      "p": [
-      -0.0596,
-      -0.04852,
-      0.00726
+      -0.05959,
+      -0.04837,
+      0.00785
      ]
     }
    ],
    "neighbours": [
     "broad_lig_r",
     "cardinal_lig_r",
-    "femur_r",
     "iliococcygeus_r",
+    "ilium_r",
     "inferior_rectal_vessels_r",
-    "internal_iliac_artery_r",
     "internal_pudendal_artery_r",
     "internal_pudendal_vein_r",
     "ischium_r",
@@ -2091,7 +2154,6 @@
     "puborectalis_r",
     "sciatic_nerve_r",
     "tendinous_arch_levator_r",
-    "uterine_artery_r",
     "uterine_vein_r"
    ],
    "taId": null,
@@ -2113,19 +2175,19 @@
    "tris": 1500,
    "bounds": {
     "center": [
-     0.09011,
-     -0.00343,
-     -0.02789
+     0.08822,
+     -0.00325,
+     -0.02867
     ],
-    "radius": 0.07832
+    "radius": 0.07598
    },
    "labelAnchors": [
     {
      "name": "default",
      "p": [
-      0.08237,
-      -0.00559,
-      -0.03013
+      0.08163,
+      0.00021,
+      -0.0306
      ]
     }
    ],
@@ -2158,25 +2220,26 @@
    "tris": 1500,
    "bounds": {
     "center": [
-     -0.09039,
-     -0.00399,
-     -0.02833
+     -0.08843,
+     -0.00378,
+     -0.02909
     ],
-    "radius": 0.0804
+    "radius": 0.07799
    },
    "labelAnchors": [
     {
      "name": "default",
      "p": [
-      -0.08326,
-      -0.00285,
-      -0.02951
+      -0.08029,
+      -0.00093,
+      -0.03128
      ]
     }
    ],
    "neighbours": [
     "femur_r",
     "ilium_r",
+    "ischium_r",
     "sacral_plexus_r",
     "sacrospinous_lig_r",
     "sacrotuberous_lig_r",
@@ -2201,22 +2264,22 @@
    "source": "zanatomy",
    "fitError": 1.53,
    "closed": true,
-   "tris": 2500,
+   "tris": 3842,
    "bounds": {
     "center": [
      0.10432,
-     -0.00738,
-     0.03082
+     -0.00588,
+     0.03068
     ],
-    "radius": 0.11615
+    "radius": 0.11477
    },
    "labelAnchors": [
     {
      "name": "default",
      "p": [
-      0.09369,
-      0.0058,
-      0.04324
+      0.09703,
+      0.0122,
+      0.04223
      ]
     }
    ],
@@ -2251,18 +2314,18 @@
    "bounds": {
     "center": [
      -0.10514,
-     -0.00857,
-     0.03093
+     -0.00732,
+     0.03073
     ],
-    "radius": 0.11885
+    "radius": 0.11767
    },
    "labelAnchors": [
     {
      "name": "default",
      "p": [
-      -0.09595,
-      0.00477,
-      0.04172
+      -0.09736,
+      0.00903,
+      0.04114
      ]
     }
    ],
@@ -2295,19 +2358,19 @@
    "tris": 2500,
    "bounds": {
     "center": [
-     0.06903,
-     0.01646,
+     0.06688,
+     0.01764,
      0.03002
     ],
-    "radius": 0.13977
+    "radius": 0.13789
    },
    "labelAnchors": [
     {
      "name": "default",
      "p": [
-      0.05509,
-      0.04172,
-      0.02198
+      0.05276,
+      0.04465,
+      0.02222
      ]
     }
    ],
@@ -2353,19 +2416,19 @@
    "tris": 2500,
    "bounds": {
     "center": [
-     -0.07035,
-     0.01544,
-     0.0278
+     -0.06788,
+     0.01679,
+     0.02792
     ],
-    "radius": 0.14198
+    "radius": 0.13965
    },
    "labelAnchors": [
     {
      "name": "default",
      "p": [
-      -0.05499,
-      0.04147,
-      0.02124
+      -0.05237,
+      0.04512,
+      0.02196
      ]
     }
    ],
@@ -2376,10 +2439,10 @@
     "external_iliac_artery_r",
     "external_iliac_vein_r",
     "fallopian_tube_r_ampulla",
+    "fallopian_tube_r_fimbriae",
     "fallopian_tube_r_infundibulum",
     "femoral_nerve_r",
     "femur_r",
-    "genitofemoral_nerve_r",
     "iliacus_r",
     "iliolumbar_lig_r",
     "ilium_r",
@@ -2416,18 +2479,18 @@
    "bounds": {
     "center": [
      -0.0013,
-     -0.06792,
+     -0.06789,
      -0.03619
     ],
-    "radius": 0.0214
+    "radius": 0.02138
    },
    "labelAnchors": [
     {
      "name": "default",
      "p": [
-      0.00565,
-      -0.07283,
-      -0.03221
+      0.00691,
+      -0.07135,
+      -0.03216
      ]
     }
    ],
@@ -2456,22 +2519,22 @@
    "source": "hra",
    "fitError": null,
    "closed": null,
-   "tris": 12000,
+   "tris": 13194,
    "bounds": {
     "center": [
-     -0.00483,
-     -0.02886,
-     0.03417
+     -0.00488,
+     -0.03061,
+     0.03212
     ],
-    "radius": 0.03408
+    "radius": 0.03602
    },
    "labelAnchors": [
     {
      "name": "default",
      "p": [
-      -0.01027,
-      -0.01778,
-      0.03697
+      -0.0055,
+      -0.03092,
+      0.04305
      ]
     }
    ],
@@ -2511,22 +2574,22 @@
    "source": "hra",
    "fitError": null,
    "closed": true,
-   "tris": 3000,
+   "tris": 3002,
    "bounds": {
     "center": [
-     -0.00483,
-     -0.01565,
-     0.0537
+     -0.00495,
+     -0.01561,
+     0.05394
     ],
-    "radius": 0.02611
+    "radius": 0.02628
    },
    "labelAnchors": [
     {
      "name": "default",
      "p": [
-      -0.00349,
-      -0.0153,
-      0.0542
+      -0.00483,
+      -0.017,
+      0.05034
      ]
     }
    ],
@@ -2541,7 +2604,13 @@
     "uterus_body"
    ],
    "taId": null,
-   "uberon": null
+   "uberon": null,
+   "inside": [
+    "main",
+    "cavity",
+    "core"
+   ],
+   "insideOpen": true
   },
   {
    "id": "uterus_body",
@@ -2556,22 +2625,22 @@
    "source": "hra",
    "fitError": null,
    "closed": true,
-   "tris": 6000,
+   "tris": 6468,
    "bounds": {
     "center": [
-     -0.00482,
-     -0.02409,
-     0.03668
+     -0.00488,
+     -0.02403,
+     0.03667
     ],
-    "radius": 0.03029
+    "radius": 0.03035
    },
    "labelAnchors": [
     {
      "name": "default",
      "p": [
-      -0.01027,
-      -0.01778,
-      0.03697
+      -0.0055,
+      -0.03092,
+      0.04305
      ]
     }
    ],
@@ -2593,7 +2662,13 @@
     "uterus_fundus"
    ],
    "taId": null,
-   "uberon": null
+   "uberon": null,
+   "inside": [
+    "main",
+    "cavity",
+    "core"
+   ],
+   "insideOpen": true
   },
   {
    "id": "uterus_cervix",
@@ -2608,22 +2683,22 @@
    "source": "hra",
    "fitError": null,
    "closed": true,
-   "tris": 3000,
+   "tris": 3724,
    "bounds": {
     "center": [
-     -0.0024,
-     -0.03706,
-     0.01667
+     -0.00409,
+     -0.04004,
+     0.01434
     ],
-    "radius": 0.01603
+    "radius": 0.01778
    },
    "labelAnchors": [
     {
      "name": "default",
      "p": [
-      -0.00224,
-      -0.04138,
-      0.00975
+      -0.01016,
+      -0.04483,
+      0.02016
      ]
     }
    ],
@@ -2636,7 +2711,12 @@
     "vagina"
    ],
    "taId": null,
-   "uberon": "UBERON:0000002"
+   "uberon": "UBERON:0000002",
+   "inside": [
+    "main",
+    "cavity"
+   ],
+   "insideOpen": true
   },
   {
    "id": "fallopian_tube_l",
@@ -2651,7 +2731,7 @@
    "source": "hra",
    "fitError": null,
    "closed": null,
-   "tris": 3316,
+   "tris": 3976,
    "bounds": {
     "center": [
      0.04054,
@@ -2695,7 +2775,7 @@
    "source": "hra",
    "fitError": null,
    "closed": null,
-   "tris": 3272,
+   "tris": 3930,
    "bounds": {
     "center": [
      -0.04808,
@@ -2743,7 +2823,7 @@
    "source": "hra",
    "fitError": null,
    "closed": true,
-   "tris": 500,
+   "tris": 660,
    "bounds": {
     "center": [
      0.02615,
@@ -2770,7 +2850,11 @@
     "uterus_fundus"
    ],
    "taId": null,
-   "uberon": null
+   "uberon": null,
+   "inside": [
+    "main",
+    "cavity"
+   ]
   },
   {
    "id": "fallopian_tube_r_isthmus",
@@ -2785,7 +2869,7 @@
    "source": "hra",
    "fitError": null,
    "closed": true,
-   "tris": 500,
+   "tris": 660,
    "bounds": {
     "center": [
      -0.03506,
@@ -2812,7 +2896,11 @@
     "uterus_fundus"
    ],
    "taId": null,
-   "uberon": null
+   "uberon": null,
+   "inside": [
+    "main",
+    "cavity"
+   ]
   },
   {
    "id": "fallopian_tube_l_ampulla",
@@ -2827,7 +2915,7 @@
    "source": "hra",
    "fitError": null,
    "closed": true,
-   "tris": 1400,
+   "tris": 1900,
    "bounds": {
     "center": [
      0.04493,
@@ -2854,7 +2942,11 @@
     "round_lig_l"
    ],
    "taId": null,
-   "uberon": null
+   "uberon": null,
+   "inside": [
+    "main",
+    "cavity"
+   ]
   },
   {
    "id": "fallopian_tube_r_ampulla",
@@ -2869,7 +2961,7 @@
    "source": "hra",
    "fitError": null,
    "closed": true,
-   "tris": 1400,
+   "tris": 1898,
    "bounds": {
     "center": [
      -0.05194,
@@ -2900,7 +2992,11 @@
     "suspensory_lig_ovary_r"
    ],
    "taId": null,
-   "uberon": null
+   "uberon": null,
+   "inside": [
+    "main",
+    "cavity"
+   ]
   },
   {
    "id": "fallopian_tube_l_infundibulum",
@@ -3061,6 +3157,7 @@
     "external_iliac_vein_r",
     "fallopian_tube_r_infundibulum",
     "ovary_r",
+    "psoas_major_r",
     "suspensory_lig_ovary_r"
    ],
    "taId": null,
@@ -3079,7 +3176,7 @@
    "source": "hra",
    "fitError": null,
    "closed": true,
-   "tris": 424,
+   "tris": 2244,
    "bounds": {
     "center": [
      0.05299,
@@ -3106,7 +3203,13 @@
     "suspensory_lig_ovary_l"
    ],
    "taId": null,
-   "uberon": "UBERON:0000992"
+   "uberon": "UBERON:0000992",
+   "inside": [
+    "main",
+    "core",
+    "core2",
+    "core3"
+   ]
   },
   {
    "id": "ovary_r",
@@ -3121,7 +3224,7 @@
    "source": "hra",
    "fitError": null,
    "closed": true,
-   "tris": 410,
+   "tris": 2229,
    "bounds": {
     "center": [
      -0.06193,
@@ -3150,7 +3253,13 @@
     "suspensory_lig_ovary_r"
    ],
    "taId": null,
-   "uberon": "UBERON:0000992"
+   "uberon": "UBERON:0000992",
+   "inside": [
+    "main",
+    "core",
+    "core2",
+    "core3"
+   ]
   },
   {
    "id": "bladder",
@@ -3165,38 +3274,43 @@
    "source": "hra",
    "fitError": null,
    "closed": true,
-   "tris": 5000,
+   "tris": 6574,
    "bounds": {
     "center": [
-     -0.00595,
-     -0.05423,
-     0.06223
+     -0.00601,
+     -0.053,
+     0.06265
     ],
-    "radius": 0.03617
+    "radius": 0.03687
    },
    "labelAnchors": [
     {
      "name": "default",
      "p": [
-      -0.00978,
-      -0.03914,
-      0.05272
+      -0.00639,
+      -0.05883,
+      0.05584
      ]
     }
    ],
    "neighbours": [
     "bladder_trigone",
-    "broad_lig_l",
     "broad_lig_r",
-    "clitoris_crus_r",
-    "perineal_membrane",
+    "pubic_ligaments",
+    "pubis_l",
     "pubis_r",
+    "pubococcygeus_r",
     "ureter_l",
     "ureter_r",
     "urethra"
    ],
    "taId": null,
-   "uberon": "UBERON:0001255"
+   "uberon": "UBERON:0001255",
+   "inside": [
+    "main",
+    "cavity"
+   ],
+   "insideOpen": true
   },
   {
    "id": "bladder_trigone",
@@ -3211,28 +3325,30 @@
    "source": "hra",
    "fitError": null,
    "closed": true,
-   "tris": 600,
+   "tris": 900,
    "bounds": {
     "center": [
-     -0.00428,
-     -0.05944,
-     0.03854
+     -0.00488,
+     -0.0575,
+     0.03936
     ],
-    "radius": 0.0231
+    "radius": 0.0256
    },
    "labelAnchors": [
     {
      "name": "default",
      "p": [
-      -0.0043,
-      -0.05586,
-      0.03731
+      -0.00385,
+      -0.0546,
+      0.03562
      ]
     }
    ],
    "neighbours": [
     "bladder",
+    "pubis_r",
     "ureter_l",
+    "ureter_r",
     "urethra"
    ],
    "taId": null,
@@ -3251,7 +3367,7 @@
    "source": "hra",
    "fitError": null,
    "closed": true,
-   "tris": 2500,
+   "tris": 3500,
    "bounds": {
     "center": [
      0.04501,
@@ -3286,7 +3402,11 @@
     "uterine_vein_l"
    ],
    "taId": null,
-   "uberon": "UBERON:0000056"
+   "uberon": "UBERON:0000056",
+   "inside": [
+    "main",
+    "cavity"
+   ]
   },
   {
    "id": "ureter_r",
@@ -3301,7 +3421,7 @@
    "source": "hra",
    "fitError": null,
    "closed": true,
-   "tris": 2500,
+   "tris": 3500,
    "bounds": {
     "center": [
      -0.04345,
@@ -3322,6 +3442,7 @@
    ],
    "neighbours": [
     "bladder",
+    "bladder_trigone",
     "cardinal_lig_r",
     "common_iliac_artery_r",
     "common_iliac_vein_r",
@@ -3334,7 +3455,11 @@
     "vaginal_artery_r"
    ],
    "taId": null,
-   "uberon": "UBERON:0000056"
+   "uberon": "UBERON:0000056",
+   "inside": [
+    "main",
+    "cavity"
+   ]
   },
   {
    "id": "context",
@@ -3349,22 +3474,22 @@
    "source": "hra",
    "fitError": null,
    "closed": null,
-   "tris": 3000,
+   "tris": 9199,
    "bounds": {
     "center": [
-     0.01095,
-     0.17943,
-     -0.00949
+     0.01086,
+     0.17937,
+     -0.00939
     ],
-    "radius": 0.11417
+    "radius": 0.11456
    },
    "labelAnchors": [
     {
      "name": "default",
      "p": [
-      -0.04986,
-      0.18249,
-      -0.00654
+      -0.05169,
+      0.18019,
+      0.00054
      ]
     }
    ],
@@ -3372,7 +3497,6 @@
     "femoral_nerve_l",
     "femoral_nerve_r",
     "iliohypogastric_nerve_l",
-    "obturator_nerve_l",
     "obturator_nerve_r",
     "psoas_major_r",
     "small_intestine",
@@ -3395,34 +3519,38 @@
    "source": "hra",
    "fitError": null,
    "closed": true,
-   "tris": 1500,
+   "tris": 4599,
    "bounds": {
     "center": [
-     0.08531,
-     0.17943,
-     -0.00949
+     0.08524,
+     0.17937,
+     -0.00939
     ],
-    "radius": 0.06793
+    "radius": 0.06817
    },
    "labelAnchors": [
     {
      "name": "default",
      "p": [
-      0.07688,
-      0.17675,
-      -0.00757
+      0.0773,
+      0.17598,
+      -0.00113
      ]
     }
    ],
    "neighbours": [
     "femoral_nerve_l",
     "iliohypogastric_nerve_l",
-    "obturator_nerve_l",
     "small_intestine",
     "ureter_l"
    ],
    "taId": null,
-   "uberon": "UBERON:0002113"
+   "uberon": "UBERON:0002113",
+   "inside": [
+    "main",
+    "core",
+    "core2"
+   ]
   },
   {
    "id": "kidney_r",
@@ -3437,22 +3565,22 @@
    "source": "hra",
    "fitError": null,
    "closed": true,
-   "tris": 1500,
+   "tris": 4600,
    "bounds": {
     "center": [
-     -0.06328,
-     0.18863,
-     -0.0086
+     -0.06352,
+     0.18868,
+     -0.00861
     ],
-    "radius": 0.05695
+    "radius": 0.05723
    },
    "labelAnchors": [
     {
      "name": "default",
      "p": [
-      -0.04986,
-      0.18249,
-      -0.00654
+      -0.05169,
+      0.18019,
+      0.00054
      ]
     }
    ],
@@ -3463,7 +3591,12 @@
     "ureter_r"
    ],
    "taId": null,
-   "uberon": "UBERON:0002113"
+   "uberon": "UBERON:0002113",
+   "inside": [
+    "main",
+    "core",
+    "core2"
+   ]
   },
   {
    "id": "rectum",
@@ -3478,22 +3611,22 @@
    "source": "hra",
    "fitError": null,
    "closed": true,
-   "tris": 1922,
+   "tris": 3608,
    "bounds": {
     "center": [
-     0.01124,
+     0.01078,
      -0.0192,
-     -0.02376
+     -0.02428
     ],
-    "radius": 0.05971
+    "radius": 0.05903
    },
    "labelAnchors": [
     {
      "name": "default",
      "p": [
-      0.00576,
-      -0.01772,
-      -0.02459
+      0.00715,
+      -0.02385,
+      -0.02146
      ]
     }
    ],
@@ -3506,10 +3639,15 @@
     "pubococcygeus_l",
     "puborectalis_l",
     "puborectalis_r",
-    "sigmoid_colon"
+    "superior_rectal_vessels"
    ],
    "taId": null,
-   "uberon": "UBERON:0001052"
+   "uberon": "UBERON:0001052",
+   "inside": [
+    "main",
+    "cavity"
+   ],
+   "insideOpen": true
   },
   {
    "id": "sigmoid_colon",
@@ -3524,33 +3662,37 @@
    "source": "hra",
    "fitError": null,
    "closed": true,
-   "tris": 2946,
+   "tris": 4590,
    "bounds": {
     "center": [
      -0.0011,
-     0.00463,
-     0.04844
+     0.00466,
+     0.04945
     ],
-    "radius": 0.06175
+    "radius": 0.06148
    },
    "labelAnchors": [
     {
      "name": "default",
      "p": [
-      -0.0052,
-      0.01351,
-      0.05582
+      0.002,
+      0.02563,
+      0.03974
      ]
     }
    ],
    "neighbours": [
-    "rectum",
     "sigmoid_vessels",
     "uterus_body",
     "uterus_fundus"
    ],
    "taId": null,
-   "uberon": "UBERON:0001159"
+   "uberon": "UBERON:0001159",
+   "inside": [
+    "main",
+    "cavity"
+   ],
+   "insideOpen": true
   },
   {
    "id": "small_intestine",
@@ -3578,13 +3720,15 @@
     {
      "name": "default",
      "p": [
-      0.00374,
-      0.09917,
-      0.05435
+      0.0037,
+      0.09863,
+      0.0543
      ]
     }
    ],
    "neighbours": [
+    "aortic_bifurcation",
+    "common_iliac_artery_r",
     "genitofemoral_nerve_l",
     "genitofemoral_nerve_r",
     "kidney_l",
@@ -3598,7 +3742,11 @@
     "ureter_l"
    ],
    "taId": null,
-   "uberon": "UBERON:0002108"
+   "uberon": "UBERON:0002108",
+   "inside": [
+    "main",
+    "cavity"
+   ]
   },
   {
    "id": "aorta_terminal",
@@ -3613,7 +3761,7 @@
    "source": "hra",
    "fitError": null,
    "closed": true,
-   "tris": 1200,
+   "tris": 1460,
    "bounds": {
     "center": [
      0.01616,
@@ -3641,7 +3789,11 @@
     "psoas_major_l"
    ],
    "taId": null,
-   "uberon": null
+   "uberon": null,
+   "inside": [
+    "main",
+    "core"
+   ]
   },
   {
    "id": "uterine_artery_l",
@@ -3656,22 +3808,22 @@
    "source": "hra",
    "fitError": null,
    "closed": true,
-   "tris": 1200,
+   "tris": 1128,
    "bounds": {
     "center": [
-     0.03206,
+     0.03353,
      -0.02899,
-     0.02413
+     0.02366
     ],
-    "radius": 0.03036
+    "radius": 0.02893
    },
    "labelAnchors": [
     {
      "name": "default",
      "p": [
-      0.03116,
-      -0.03356,
-      0.03107
+      0.03293,
+      -0.03398,
+      0.03004
      ]
     }
    ],
@@ -3698,29 +3850,28 @@
    "source": "hra",
    "fitError": null,
    "closed": true,
-   "tris": 1200,
+   "tris": 1146,
    "bounds": {
     "center": [
-     -0.03997,
+     -0.04067,
      -0.03048,
-     0.02737
+     0.02725
     ],
-    "radius": 0.02814
+    "radius": 0.02749
    },
    "labelAnchors": [
     {
      "name": "default",
      "p": [
-      -0.03719,
-      -0.03587,
-      0.03627
+      -0.03823,
+      -0.036,
+      0.03585
      ]
     }
    ],
    "neighbours": [
     "broad_lig_r",
     "internal_iliac_artery_r",
-    "obturator_internus_r",
     "uterine_vein_r",
     "uterus_body"
    ],
@@ -3740,7 +3891,7 @@
    "source": "hra",
    "fitError": null,
    "closed": true,
-   "tris": 1200,
+   "tris": 1460,
    "bounds": {
     "center": [
      -0.0098,
@@ -3769,7 +3920,11 @@
     "psoas_major_r"
    ],
    "taId": null,
-   "uberon": null
+   "uberon": null,
+   "inside": [
+    "main",
+    "core"
+   ]
   },
   {
    "id": "common_iliac_vein_l",
@@ -3833,7 +3988,7 @@
    "source": "hra",
    "fitError": null,
    "closed": true,
-   "tris": 998,
+   "tris": 1198,
    "bounds": {
     "center": [
      -0.03028,
@@ -3863,7 +4018,11 @@
     "ureter_r"
    ],
    "taId": null,
-   "uberon": null
+   "uberon": null,
+   "inside": [
+    "main",
+    "core"
+   ]
   },
   {
    "id": "internal_iliac_vein_l",
@@ -3923,7 +4082,7 @@
    "source": "hra",
    "fitError": null,
    "closed": true,
-   "tris": 600,
+   "tris": 800,
    "bounds": {
     "center": [
      -0.04862,
@@ -3952,7 +4111,11 @@
     "ureter_r"
    ],
    "taId": null,
-   "uberon": null
+   "uberon": null,
+   "inside": [
+    "main",
+    "core"
+   ]
   },
   {
    "id": "uterine_vein_l",
@@ -3967,22 +4130,22 @@
    "source": "hra",
    "fitError": null,
    "closed": true,
-   "tris": 1500,
+   "tris": 1484,
    "bounds": {
     "center": [
-     0.03145,
+     0.03366,
      -0.01924,
-     0.01526
+     0.01455
     ],
-    "radius": 0.03728
+    "radius": 0.03588
    },
    "labelAnchors": [
     {
      "name": "default",
      "p": [
-      0.04687,
-      -0.02852,
-      0.02174
+      0.0472,
+      -0.02832,
+      0.02131
      ]
     }
    ],
@@ -4011,22 +4174,22 @@
    "source": "hra",
    "fitError": null,
    "closed": true,
-   "tris": 1500,
+   "tris": 1438,
    "bounds": {
     "center": [
-     -0.04226,
+     -0.04325,
      -0.02211,
-     0.02295
+     0.02291
     ],
-    "radius": 0.03207
+    "radius": 0.03176
    },
    "labelAnchors": [
     {
      "name": "default",
      "p": [
-      -0.05116,
-      -0.03369,
-      0.02939
+      -0.05226,
+      -0.03319,
+      0.02826
      ]
     }
    ],
@@ -4068,9 +4231,9 @@
     {
      "name": "default",
      "p": [
-      0.07015,
-      -0.0356,
-      -0.01869
+      0.07231,
+      -0.03285,
+      -0.01874
      ]
     }
    ],
@@ -4100,19 +4263,19 @@
    "tris": 800,
    "bounds": {
     "center": [
-     -0.05786,
+     -0.05774,
      -0.03351,
      -0.01435
     ],
-    "radius": 0.03872
+    "radius": 0.03871
    },
    "labelAnchors": [
     {
      "name": "default",
      "p": [
-      -0.06168,
-      -0.03205,
-      -0.0191
+      -0.06176,
+      -0.03251,
+      -0.01931
      ]
     }
    ],
@@ -4154,14 +4317,15 @@
     {
      "name": "default",
      "p": [
-      0.00785,
-      0.03409,
-      -0.0245
+      0.00788,
+      0.03419,
+      -0.02429
      ]
     }
    ],
    "neighbours": [
     "median_sacral_vein",
+    "rectum",
     "sacral_plexus_l",
     "sacrum",
     "sigmoid_vessels"
@@ -4195,9 +4359,9 @@
     {
      "name": "default",
      "p": [
-      0.04033,
-      -0.0032,
-      -0.00739
+      0.04169,
+      -0.00308,
+      -0.00636
      ]
     }
    ],
@@ -4310,19 +4474,19 @@
    "tris": 600,
    "bounds": {
     "center": [
-     -0.03067,
-     -0.06461,
+     -0.0315,
+     -0.06296,
      -0.02709
     ],
-    "radius": 0.03231
+    "radius": 0.03203
    },
    "labelAnchors": [
     {
      "name": "default",
      "p": [
-      -0.02312,
-      -0.05908,
-      -0.0208
+      -0.02319,
+      -0.05907,
+      -0.02075
      ]
     }
    ],
@@ -4448,9 +4612,9 @@
     {
      "name": "default",
      "p": [
-      0.08678,
-      0.05894,
-      0.03473
+      0.08681,
+      0.05861,
+      0.03493
      ]
     }
    ],
@@ -4483,7 +4647,7 @@
     "center": [
      -0.07273,
      0.00616,
-     0.03642
+     0.03641
     ],
     "radius": 0.14788
    },
@@ -4491,9 +4655,9 @@
     {
      "name": "default",
      "p": [
-      -0.08737,
-      0.05849,
-      0.03302
+      -0.08738,
+      0.05839,
+      0.03309
      ]
     }
    ],
@@ -4534,9 +4698,9 @@
     {
      "name": "default",
      "p": [
-      0.06252,
-      0.01341,
-      0.01952
+      0.06256,
+      0.01314,
+      0.0196
      ]
     }
    ],
@@ -4548,7 +4712,6 @@
     "femoral_nerve_l",
     "internal_iliac_artery_l",
     "internal_iliac_vein_l",
-    "kidney_l",
     "obturator_internus_l",
     "psoas_major_l",
     "pubis_l"
@@ -4582,9 +4745,9 @@
     {
      "name": "default",
      "p": [
-      -0.06207,
-      0.01756,
-      0.01741
+      -0.06254,
+      0.01562,
+      0.01812
      ]
     }
    ],
@@ -4678,7 +4841,6 @@
     "inguinal_lig_r",
     "ovarian_artery_r",
     "ovarian_vein_r",
-    "psoas_major_r",
     "round_lig_r",
     "small_intestine"
    ],
@@ -4698,22 +4860,22 @@
    "source": "zanatomy",
    "fitError": 1.84,
    "closed": true,
-   "tris": 1000,
+   "tris": 976,
    "bounds": {
     "center": [
      0.02029,
-     -0.02006,
+     -0.02217,
      -0.01055
     ],
-    "radius": 0.09026
+    "radius": 0.08887
    },
    "labelAnchors": [
     {
      "name": "default",
      "p": [
-      0.03184,
-      -0.02661,
-      -0.05773
+      0.03171,
+      -0.02805,
+      -0.05679
      ]
     }
    ],
@@ -4749,23 +4911,22 @@
    "bounds": {
     "center": [
      -0.02238,
-     -0.01961,
+     -0.02283,
      -0.01042
     ],
-    "radius": 0.09042
+    "radius": 0.08828
    },
    "labelAnchors": [
     {
      "name": "default",
      "p": [
-      -0.03064,
-      -0.01671,
-      -0.05887
+      -0.02973,
+      -0.02638,
+      -0.0557
      ]
     }
    ],
    "neighbours": [
-    "clitoris_crus_r",
     "coccygeus_r",
     "iliococcygeus_r",
     "perineal_membrane",
@@ -4815,7 +4976,6 @@
    "neighbours": [
     "ant_sacroiliac_lig_l",
     "disc_l5_s1",
-    "obturator_internus_l",
     "piriformis_l",
     "sacral_plexus_l",
     "superior_gluteal_nerve_l"
@@ -4884,7 +5044,7 @@
    "source": "zanatomy",
    "fitError": 1.61,
    "closed": true,
-   "tris": 600,
+   "tris": 738,
    "bounds": {
     "center": [
      0.08478,
@@ -4897,9 +5057,9 @@
     {
      "name": "default",
      "p": [
-      0.07998,
-      0.02062,
-      -0.01939
+      0.06733,
+      0.01772,
+      -0.01273
      ]
     }
    ],
@@ -4930,19 +5090,19 @@
    "tris": 600,
    "bounds": {
     "center": [
-     -0.0845,
+     -0.08457,
      0.03959,
      -0.01246
     ],
-    "radius": 0.05827
+    "radius": 0.05817
    },
    "labelAnchors": [
     {
      "name": "default",
      "p": [
-      -0.07394,
-      0.01993,
-      -0.01624
+      -0.06751,
+      0.01902,
+      -0.01314
      ]
     }
    ],
@@ -4969,22 +5129,22 @@
    "source": "zanatomy",
    "fitError": 0.89,
    "closed": true,
-   "tris": 600,
+   "tris": 594,
    "bounds": {
     "center": [
-     0.11316,
-     0.12149,
-     0.00715
+     0.11438,
+     0.11959,
+     0.0072
     ],
-    "radius": 0.04704
+    "radius": 0.0455
    },
    "labelAnchors": [
     {
      "name": "default",
      "p": [
-      0.11445,
-      0.1235,
-      -0.00379
+      0.11472,
+      0.12308,
+      -0.00334
      ]
     }
    ],
@@ -5043,27 +5203,26 @@
    "source": "project",
    "fitError": null,
    "closed": true,
-   "tris": 408,
+   "tris": 652,
    "bounds": {
     "center": [
-     0.03932,
+     0.03873,
      -0.0265,
      0.04031
     ],
-    "radius": 0.03181
+    "radius": 0.03127
    },
    "labelAnchors": [
     {
      "name": "default",
      "p": [
-      0.03899,
-      -0.02658,
-      0.04382
+      0.03399,
+      -0.02567,
+      0.0442
      ]
     }
    ],
    "neighbours": [
-    "bladder",
     "obturator_internus_l",
     "obturator_nerve_l",
     "pubis_l",
@@ -5088,22 +5247,22 @@
    "source": "project",
    "fitError": null,
    "closed": true,
-   "tris": 408,
+   "tris": 656,
    "bounds": {
     "center": [
-     -0.04532,
+     -0.0445,
      -0.0265,
-     0.04032
+     0.04033
     ],
-    "radius": 0.02898
+    "radius": 0.02825
    },
    "labelAnchors": [
     {
      "name": "default",
      "p": [
-      -0.04318,
-      -0.02659,
-      0.04351
+      -0.0394,
+      -0.02547,
+      0.04413
      ]
     }
    ],
@@ -5134,7 +5293,7 @@
    "source": "project",
    "fitError": null,
    "closed": true,
-   "tris": 500,
+   "tris": 1072,
    "bounds": {
     "center": [
      0.04367,
@@ -5147,9 +5306,9 @@
     {
      "name": "default",
      "p": [
-      0.05563,
-      -0.03091,
-      0.0823
+      0.03593,
+      -0.0153,
+      0.06004
      ]
     }
    ],
@@ -5183,7 +5342,7 @@
    "bounds": {
     "center": [
      -0.0464,
-     -0.04253,
+     -0.04254,
      0.0676
     ],
     "radius": 0.05364
@@ -5192,9 +5351,9 @@
     {
      "name": "default",
      "p": [
-      -0.05964,
-      -0.02933,
-      0.08201
+      -0.04861,
+      -0.01315,
+      0.06468
      ]
     }
    ],
@@ -5226,19 +5385,19 @@
    "tris": 200,
    "bounds": {
     "center": [
-     0.03415,
-     -0.01197,
+     0.03434,
+     -0.01199,
      0.04931
     ],
-    "radius": 0.01566
+    "radius": 0.01483
    },
    "labelAnchors": [
     {
      "name": "default",
      "p": [
-      0.03362,
-      -0.01039,
-      0.04983
+      0.02893,
+      -0.0144,
+      0.05063
      ]
     }
    ],
@@ -5269,19 +5428,19 @@
    "tris": 200,
    "bounds": {
     "center": [
-     -0.04349,
+     -0.04352,
      -0.01264,
      0.04884
     ],
-    "radius": 0.0155
+    "radius": 0.0145
    },
    "labelAnchors": [
     {
      "name": "default",
      "p": [
-      -0.04358,
-      -0.01301,
-      0.04714
+      -0.03722,
+      -0.01547,
+      0.05051
      ]
     }
    ],
@@ -5314,18 +5473,18 @@
    "bounds": {
     "center": [
      0.06253,
-     0.02936,
+     0.02944,
      0.0331
     ],
-    "radius": 0.02231
+    "radius": 0.02224
    },
    "labelAnchors": [
     {
      "name": "default",
      "p": [
-      0.06322,
-      0.03057,
-      0.03564
+      0.05792,
+      0.01886,
+      0.03603
      ]
     }
    ],
@@ -5359,18 +5518,18 @@
    "bounds": {
     "center": [
      -0.0629,
-     0.02942,
+     0.02981,
      0.0349
     ],
-    "radius": 0.02042
+    "radius": 0.02007
    },
    "labelAnchors": [
     {
      "name": "default",
      "p": [
-      -0.06578,
-      0.02975,
-      0.03488
+      -0.06248,
+      0.02205,
+      0.04118
      ]
     }
    ],
@@ -5403,24 +5562,23 @@
    "tris": 400,
    "bounds": {
     "center": [
-     0.02012,
-     -0.00929,
-     -0.01437
+     0.02222,
+     -0.00747,
+     -0.01711
     ],
-    "radius": 0.04821
+    "radius": 0.04453
    },
    "labelAnchors": [
     {
      "name": "default",
      "p": [
-      0.03161,
-      -0.01854,
-      -0.01991
+      0.03313,
+      -0.01571,
+      -0.02232
      ]
     }
    ],
    "neighbours": [
-    "cardinal_lig_l",
     "sacral_plexus_l",
     "uterus_cervix",
     "vagina"
@@ -5444,19 +5602,19 @@
    "tris": 400,
    "bounds": {
     "center": [
-     -0.02421,
-     -0.01067,
-     -0.02359
+     -0.02589,
+     -0.00894,
+     -0.0253
     ],
-    "radius": 0.05182
+    "radius": 0.04829
    },
    "labelAnchors": [
     {
      "name": "default",
      "p": [
-      -0.0349,
-      -0.01794,
-      -0.02133
+      -0.03607,
+      -0.01542,
+      -0.02328
      ]
     }
    ],
@@ -5488,24 +5646,23 @@
    "tris": 400,
    "bounds": {
     "center": [
-     0.03218,
-     -0.0399,
+     0.03276,
+     -0.03989,
      0.00905
     ],
-    "radius": 0.02587
+    "radius": 0.02609
    },
    "labelAnchors": [
     {
      "name": "default",
      "p": [
-      0.0344,
-      -0.03914,
-      0.01048
+      0.03089,
+      -0.03967,
+      0.01102
      ]
     }
    ],
    "neighbours": [
-    "uterosacral_lig_l",
     "uterus_cervix",
     "vagina",
     "vaginal_artery_l"
@@ -5529,19 +5686,19 @@
    "tris": 400,
    "bounds": {
     "center": [
-     -0.03608,
-     -0.04007,
+     -0.0368,
+     -0.03986,
      0.00803
     ],
-    "radius": 0.02454
+    "radius": 0.02507
    },
    "labelAnchors": [
     {
      "name": "default",
      "p": [
-      -0.03762,
-      -0.03912,
-      0.01002
+      -0.03464,
+      -0.03962,
+      0.01062
      ]
     }
    ],
@@ -5569,27 +5726,26 @@
    "source": "project",
    "fitError": null,
    "closed": true,
-   "tris": 36,
+   "tris": 568,
    "bounds": {
     "center": [
      0.00288,
-     -0.08704,
-     0.02112
+     -0.08694,
+     0.02095
     ],
-    "radius": 0.05798
+    "radius": 0.05792
    },
    "labelAnchors": [
     {
      "name": "default",
      "p": [
-      0.00055,
-      -0.08999,
-      0.02268
+      -0.00041,
+      -0.08652,
+      0.02876
      ]
     }
    ],
    "neighbours": [
-    "bladder",
     "clitoris_crus_l",
     "clitoris_crus_r",
     "ischium_l",
@@ -5886,22 +6042,22 @@
    "source": "project",
    "fitError": null,
    "closed": true,
-   "tris": 600,
+   "tris": 5560,
    "bounds": {
     "center": [
      -0.00165,
-     -0.07336,
+     -0.0753,
      0.01281
     ],
-    "radius": 0.03701
+    "radius": 0.03518
    },
    "labelAnchors": [
     {
      "name": "default",
      "p": [
-      -0.00179,
-      -0.07649,
-      0.0117
+      -0.00058,
+      -0.06076,
+      0.01606
      ]
     }
    ],
@@ -5920,7 +6076,12 @@
     "vestibular_bulb_r"
    ],
    "taId": null,
-   "uberon": "UBERON:0000996"
+   "uberon": "UBERON:0000996",
+   "inside": [
+    "main",
+    "cavity"
+   ],
+   "insideOpen": true
   },
   {
    "id": "vulva",
@@ -5955,7 +6116,6 @@
     }
    ],
    "neighbours": [
-    "bladder",
     "bulbospongiosus_l",
     "bulbospongiosus_r",
     "internal_pudendal_artery_l",
@@ -5971,7 +6131,6 @@
     "puborectalis_l",
     "puborectalis_r",
     "pudendal_nerve_l",
-    "pudendal_nerve_r",
     "urethra",
     "vagina"
    ],
@@ -6253,7 +6412,6 @@
     }
    ],
    "neighbours": [
-    "bladder",
     "bulbospongiosus_l",
     "bulbospongiosus_r",
     "internal_pudendal_artery_l",
@@ -6271,7 +6429,6 @@
     "puborectalis_l",
     "puborectalis_r",
     "pudendal_nerve_l",
-    "pudendal_nerve_r",
     "urethra"
    ],
    "taId": null,
@@ -6443,7 +6600,6 @@
     }
    ],
    "neighbours": [
-    "bladder",
     "clitoris_body",
     "clitoris_crus_l",
     "internal_pudendal_artery_r",
@@ -6454,7 +6610,6 @@
     "pubis_r",
     "puborectalis_l",
     "puborectalis_r",
-    "pudendal_nerve_r",
     "urethra"
    ],
    "taId": null,
@@ -6514,22 +6669,22 @@
    "source": "project",
    "fitError": null,
    "closed": true,
-   "tris": 408,
+   "tris": 880,
    "bounds": {
     "center": [
      -0.00307,
-     -0.09133,
+     -0.09107,
      0.0367
     ],
-    "radius": 0.01888
+    "radius": 0.01863
    },
    "labelAnchors": [
     {
      "name": "default",
      "p": [
-      -0.00288,
-      -0.09081,
-      0.03684
+      -0.00272,
+      -0.09103,
+      0.03685
      ]
     }
    ],
@@ -6543,7 +6698,12 @@
     "pubis_r"
    ],
    "taId": null,
-   "uberon": "UBERON:0000057"
+   "uberon": "UBERON:0000057",
+   "inside": [
+    "main",
+    "cavity"
+   ],
+   "insideOpen": true
   },
   {
    "id": "anal_canal",
@@ -6558,33 +6718,37 @@
    "source": "project",
    "fitError": null,
    "closed": true,
-   "tris": 408,
+   "tris": 2190,
    "bounds": {
     "center": [
      0.00079,
-     -0.07809,
+     -0.07787,
      -0.03624
     ],
-    "radius": 0.01538
+    "radius": 0.01438
    },
    "labelAnchors": [
     {
      "name": "default",
      "p": [
-      0.00026,
-      -0.07664,
-      -0.03655
+      0.0013,
+      -0.0762,
+      -0.03756
      ]
     }
    ],
    "neighbours": [
     "external_anal_sphincter",
     "inferior_rectal_vessels_r",
-    "puborectalis_l",
     "rectum"
    ],
    "taId": null,
-   "uberon": "UBERON:0000159"
+   "uberon": "UBERON:0000159",
+   "inside": [
+    "main",
+    "cavity"
+   ],
+   "insideOpen": true
   },
   {
    "id": "aortic_bifurcation",
@@ -6599,7 +6763,7 @@
    "source": "project",
    "fitError": null,
    "closed": true,
-   "tris": 216,
+   "tris": 476,
    "bounds": {
     "center": [
      0.01215,
@@ -6623,10 +6787,15 @@
     "common_iliac_artery_l",
     "common_iliac_artery_r",
     "common_iliac_vein_l",
-    "psoas_major_l"
+    "psoas_major_l",
+    "small_intestine"
    ],
    "taId": null,
-   "uberon": null
+   "uberon": null,
+   "inside": [
+    "main",
+    "core"
+   ]
   },
   {
    "id": "common_iliac_artery_l",
@@ -6641,7 +6810,7 @@
    "source": "project",
    "fitError": null,
    "closed": true,
-   "tris": 400,
+   "tris": 600,
    "bounds": {
     "center": [
      0.03646,
@@ -6670,7 +6839,11 @@
     "ureter_l"
    ],
    "taId": null,
-   "uberon": null
+   "uberon": null,
+   "inside": [
+    "main",
+    "core"
+   ]
   },
   {
    "id": "common_iliac_artery_r",
@@ -6685,7 +6858,7 @@
    "source": "project",
    "fitError": null,
    "closed": true,
-   "tris": 400,
+   "tris": 600,
    "bounds": {
     "center": [
      -0.02035,
@@ -6714,10 +6887,15 @@
     "ivc_terminal",
     "median_sacral_vein",
     "psoas_major_r",
+    "small_intestine",
     "ureter_r"
    ],
    "taId": null,
-   "uberon": null
+   "uberon": null,
+   "inside": [
+    "main",
+    "core"
+   ]
   },
   {
    "id": "internal_iliac_artery_l",
@@ -6732,7 +6910,7 @@
    "source": "project",
    "fitError": null,
    "closed": true,
-   "tris": 400,
+   "tris": 600,
    "bounds": {
     "center": [
      0.05798,
@@ -6767,7 +6945,11 @@
     "vaginal_artery_l"
    ],
    "taId": null,
-   "uberon": null
+   "uberon": null,
+   "inside": [
+    "main",
+    "core"
+   ]
   },
   {
    "id": "internal_iliac_artery_r",
@@ -6782,7 +6964,7 @@
    "source": "project",
    "fitError": null,
    "closed": true,
-   "tris": 400,
+   "tris": 598,
    "bounds": {
     "center": [
      -0.05424,
@@ -6808,14 +6990,17 @@
     "external_iliac_vein_r",
     "internal_iliac_vein_r",
     "internal_pudendal_artery_r",
-    "obturator_internus_r",
     "psoas_major_r",
     "uterine_artery_r",
     "uterine_vein_r",
     "vaginal_artery_r"
    ],
    "taId": null,
-   "uberon": null
+   "uberon": null,
+   "inside": [
+    "main",
+    "core"
+   ]
   },
   {
    "id": "external_iliac_artery_l",
@@ -6830,7 +7015,7 @@
    "source": "project",
    "fitError": null,
    "closed": true,
-   "tris": 400,
+   "tris": 600,
    "bounds": {
     "center": [
      0.06788,
@@ -6861,7 +7046,11 @@
     "suspensory_lig_ovary_l"
    ],
    "taId": null,
-   "uberon": null
+   "uberon": null,
+   "inside": [
+    "main",
+    "core"
+   ]
   },
   {
    "id": "external_iliac_artery_r",
@@ -6876,7 +7065,7 @@
    "source": "project",
    "fitError": null,
    "closed": true,
-   "tris": 400,
+   "tris": 600,
    "bounds": {
     "center": [
      -0.06509,
@@ -6905,7 +7094,11 @@
     "psoas_major_r"
    ],
    "taId": null,
-   "uberon": null
+   "uberon": null,
+   "inside": [
+    "main",
+    "core"
+   ]
   },
   {
    "id": "internal_pudendal_artery_l",
@@ -6923,19 +7116,19 @@
    "tris": 398,
    "bounds": {
     "center": [
-     0.04938,
+     0.04932,
      -0.0468,
-     0.00474
+     0.00494
     ],
-    "radius": 0.05277
+    "radius": 0.05265
    },
    "labelAnchors": [
     {
      "name": "default",
      "p": [
-      0.06633,
-      -0.04074,
-      -0.01727
+      0.06644,
+      -0.03056,
+      -0.01588
      ]
     }
    ],
@@ -7112,9 +7305,9 @@
     {
      "name": "default",
      "p": [
-      0.04426,
-      0.07552,
-      0.04377
+      0.04509,
+      0.07345,
+      0.04337
      ]
     }
    ],
@@ -7158,9 +7351,9 @@
     {
      "name": "default",
      "p": [
-      -0.04416,
-      0.08371,
-      0.04382
+      -0.04554,
+      0.07609,
+      0.04318
      ]
     }
    ],
@@ -7192,7 +7385,7 @@
    "source": "project",
    "fitError": null,
    "closed": true,
-   "tris": 400,
+   "tris": 600,
    "bounds": {
     "center": [
      0.06439,
@@ -7226,7 +7419,11 @@
     "ureter_l"
    ],
    "taId": null,
-   "uberon": null
+   "uberon": null,
+   "inside": [
+    "main",
+    "core"
+   ]
   },
   {
    "id": "external_iliac_vein_r",
@@ -7241,7 +7438,7 @@
    "source": "project",
    "fitError": null,
    "closed": true,
-   "tris": 400,
+   "tris": 600,
    "bounds": {
     "center": [
      -0.05858,
@@ -7276,7 +7473,11 @@
     "suspensory_lig_ovary_r"
    ],
    "taId": null,
-   "uberon": null
+   "uberon": null,
+   "inside": [
+    "main",
+    "core"
+   ]
   },
   {
    "id": "ovarian_vein_l",
@@ -7385,18 +7586,18 @@
    "bounds": {
     "center": [
      0.03357,
-     0.03174,
-     -0.02936
+     0.03162,
+     -0.02905
     ],
-    "radius": 0.05124
+    "radius": 0.05105
    },
    "labelAnchors": [
     {
      "name": "default",
      "p": [
-      0.03466,
-      0.02414,
-      -0.02255
+      0.03049,
+      0.02733,
+      -0.0232
      ]
     }
    ],
@@ -7431,18 +7632,18 @@
    "bounds": {
     "center": [
      -0.03605,
-     0.03242,
-     -0.02869
+     0.03223,
+     -0.02839
     ],
-    "radius": 0.05263
+    "radius": 0.05247
    },
    "labelAnchors": [
     {
      "name": "default",
      "p": [
-      -0.03736,
-      0.02386,
-      -0.02547
+      -0.03266,
+      0.02755,
+      -0.02765
      ]
     }
    ],

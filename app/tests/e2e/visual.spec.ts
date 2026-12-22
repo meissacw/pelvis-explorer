@@ -28,6 +28,10 @@ test.describe('visual baselines', () => {
     await page.goto('about:blank'); // a hash-only change would not reload the app
     await open(page, '/?test#clip=sagittal:0&cam=side');
     await page.waitForTimeout(300);
-    await expect(page.locator('main canvas')).toHaveScreenshot('cut-sagittal.png');
+    await expect(page.locator('main canvas')).toHaveScreenshot('cut-sagittal.png', { maxDiffPixelRatio: 0.004 });
+    await page.goto('about:blank');
+    await open(page, '/?test#clip=axialUp:-0.55&cam=below');
+    await page.waitForTimeout(300);
+    await expect(page.locator('main canvas')).toHaveScreenshot('cut-bottom-up.png', { maxDiffPixelRatio: 0.004 });
   });
 });

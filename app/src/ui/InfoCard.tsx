@@ -1,8 +1,9 @@
 import { useState } from 'preact/hooks';
 import { partColour } from '../config/palette';
+import { insideOf } from '../config/insides';
 import * as S from '../state/store';
-import { clearSelection, focusSelected, getCatalog, hide, isolateToggle, selectFromList, toggleFade } from '../state/actions';
-import { IconClose, IconEyeOff, IconFocus, IconSolo, IconWarn, IconXray } from './icons';
+import { clearSelection, focusSelected, getCatalog, hide, isolateToggle, lookInside, selectFromList, setClip, toggleFade } from '../state/actions';
+import { IconClose, IconCut, IconEyeOff, IconFocus, IconSolo, IconWarn, IconXray } from './icons';
 
 export function InfoCard({ compact = false }: { compact?: boolean }) {
   const cat = getCatalog();
@@ -23,6 +24,7 @@ export function InfoCard({ compact = false }: { compact?: boolean }) {
   const badge = cat.badge(id);
   const color = partColour(S.palette.value, s.id, s.system);
   const kids = cat.children.get(id) ?? [];
+  const inside = cat.insideList(id);
   const neighbours = s.neighbours.filter((n) => cat.get(n));
 
   return (
@@ -53,6 +55,9 @@ export function InfoCard({ compact = false }: { compact?: boolean }) {
         <button class={`btn${S.isolate.value === id ? ' on' : ''}`} aria-pressed={S.isolate.value === id} onClick={() => isolateToggle(id)}><IconSolo size={18} />Isolate</button>
         <button class="btn" onClick={() => hide(id)}><IconEyeOff size={18} />Hide</button>
         <button class="btn" onClick={focusSelected}><IconFocus size={18} />Focus</button>
+        {inside.length > 0 && (S.clip.value
+          ? <button class="btn on" onClick={() => setClip(null)}><IconCut size={18} />Close the cut</button>
+          : <button class="btn" onClick={() => lookInside(id)}><IconCut size={18} />Look inside</button>)}
       </div>
       {e ? (
         <div class="text">
@@ -62,6 +67,23 @@ export function InfoCard({ compact = false }: { compact?: boolean }) {
         </div>
       ) : (
         <p class="muted">{cat.ui('content.missing')}</p>
+      )}
+      {inside.length > 0 && (
+        <>
+          <h3>Inside</h3>
+          <ul class="inside">
+            {inside.map(({ mesh, layer, text }) => {
+              const look = insideOf(mesh, cat.get(mesh)!.system);
+              const c = layer === 'cavity' ? look.cavity : look[layer]?.[0];
+              return (
+                <li>
+                  {S.palette.value === 'illustration' && <span class="dot" style={{ background: c }} />}
+                  <div><strong>{text.everydayName}</strong> <span class="muted small">{text.title}</span>{text.text && <p>{text.text}</p>}</div>
+                </li>
+              );
+            })}
+          </ul>
+        </>
       )}
       {kids.length > 0 && (
         <>

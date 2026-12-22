@@ -15,6 +15,7 @@ describe('URL hash', () => {
   it('empty state → empty hash; garbage is ignored', () => {
     expect(toHash({})).toBe('');
     expect(fromHash('#sel=<script>&peel=9&clip=foo:1&cam=evil')).toEqual({});
+    expect(fromHash('#clip=axialUp:-0.55').clip).toEqual({ plane: 'axialUp', offset: -0.55 });
     expect(fromHash('#clip=axial:5').clip).toEqual({ plane: 'axial', offset: 1 });
   });
 });

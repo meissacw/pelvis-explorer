@@ -49,9 +49,11 @@
     "cut.sagittal": "Front-back",
     "cut.coronal": "Side-side",
     "cut.axial": "Top-down",
+    "cut.axialUp": "Bottom-up",
     "cut.sagittal.help": "Front-back cut (sagittal plane): splits the body into left and right.",
     "cut.coronal.help": "Side-side cut (coronal plane): splits the body into front and back.",
     "cut.axial.help": "Top-down cut (axial plane): splits the body into upper and lower.",
+    "cut.axialUp.help": "Bottom-up cut (axial plane): takes away the lower part, so you look up into the pelvis.",
     "cut.off": "No cut",
     "labels.toggle": "Labels",
     "undo": "Undo",
@@ -89,7 +91,7 @@
     "about.intro": "Pelvis Explorer is a free learning tool. It shows the anatomy of an adult female pelvis in 3D so you can explore, name and understand each part.",
     "about.notReviewed": "This model and its text have not been checked by a clinician. It is for learning only and is not medical advice.",
     "about.surface": "Surface detail is drawn by a computer, like a medical illustration. Muscle fibres, fine blood vessels and natural colours show what tissue is like. They are not taken from a scan.",
-    "about.hollow": "Hollow organs are shown solid; their inner space is not modelled.",
+    "about.hollow": "You can cut the organs and bones open to see inside. The insides are drawn from typical textbook proportions, not measured from a scan.",
     "about.oneBody": "The model is based mainly on one body. Real bodies vary in size, shape and position.",
     "about.badges": "Parts marked \"Approximate shape\" were adapted from a different body. Parts marked \"Simplified drawing\" were drawn by hand where no 3D scan was available. Unmarked parts come directly from the Visible Human Female atlas.",
     "about.sources": "3D data: NIH Human Reference Atlas, Visible Human Female (CC BY 4.0), and Z-Anatomy (CC BY-SA 4.0), adapted. The 3D model as a whole is shared under CC BY-SA 4.0. Text is written for this project (CC BY-SA 4.0). App code: MIT licence. See the full credits for details.",
@@ -3408,5 +3410,400 @@
       "reviewStatus": "draft"
     }
   },
-  "anchors": {}
+  "anchors": {},
+  "insides": {
+    "uterus_fundus": {
+      "main": {
+        "title": "Myometrium",
+        "everydayName": "Muscle wall of the womb",
+        "text": "Thick smooth muscle. It tightens during periods and pushes the baby out at birth."
+      },
+      "cavity": {
+        "title": "Uterine cavity",
+        "everydayName": "Space inside the womb",
+        "text": "A flat, triangular space. Its front and back walls almost touch."
+      },
+      "core": {
+        "title": "Endometrium",
+        "everydayName": "Womb lining",
+        "text": "Thickens each month and is shed as a period if no pregnancy starts."
+      }
+    },
+    "uterus_body": {
+      "main": {
+        "title": "Myometrium",
+        "everydayName": "Muscle wall of the womb",
+        "text": "Thick smooth muscle. It tightens during periods and pushes the baby out at birth."
+      },
+      "cavity": {
+        "title": "Uterine cavity",
+        "everydayName": "Space inside the womb",
+        "text": "A flat, triangular space. Its front and back walls almost touch."
+      },
+      "core": {
+        "title": "Endometrium",
+        "everydayName": "Womb lining",
+        "text": "Thickens each month and is shed as a period if no pregnancy starts."
+      }
+    },
+    "uterus_cervix": {
+      "main": {
+        "title": "Cervical stroma",
+        "everydayName": "Firm wall of the cervix",
+        "text": "Mostly tough connective tissue. It keeps the womb closed during pregnancy."
+      },
+      "cavity": {
+        "title": "Cervical canal",
+        "everydayName": "Canal of the cervix",
+        "text": "Joins the womb to the vagina. Mucus fills it for most of the month."
+      }
+    },
+    "vagina": {
+      "main": {
+        "title": "Wall of vagina",
+        "everydayName": "Vaginal wall",
+        "text": "Muscle and stretchy tissue."
+      },
+      "cavity": {
+        "title": "Vaginal rugae",
+        "everydayName": "Folds inside the vagina",
+        "text": "The walls normally rest against each other. The folds let them stretch."
+      }
+    },
+    "ovary": {
+      "main": {
+        "title": "Ovarian cortex",
+        "everydayName": "Outer part of the ovary",
+        "text": "Holds the egg cells."
+      },
+      "core": {
+        "title": "Ovarian medulla",
+        "everydayName": "Centre of the ovary",
+        "text": "Soft tissue with many blood vessels."
+      },
+      "core2": {
+        "title": "Ovarian follicles",
+        "everydayName": "Egg sacs",
+        "text": "Fluid-filled sacs. Each one holds an egg cell; usually one opens each month."
+      },
+      "core3": {
+        "title": "Corpus luteum",
+        "everydayName": "Yellow body",
+        "text": "What an egg sac turns into after it releases its egg. It makes progesterone."
+      }
+    },
+    "fallopian_tube_isthmus": {
+      "main": {
+        "title": "Muscular layer of uterine tube",
+        "everydayName": "Muscle wall of the tube",
+        "text": "Gentle squeezing helps to move the egg along."
+      },
+      "cavity": {
+        "title": "Lumen of uterine tube",
+        "everydayName": "Passage of the tube",
+        "text": "Lined with tiny hairs that sweep the egg towards the womb."
+      }
+    },
+    "fallopian_tube_ampulla": {
+      "main": {
+        "title": "Muscular layer of uterine tube",
+        "everydayName": "Muscle wall of the tube",
+        "text": "Gentle squeezing helps to move the egg along."
+      },
+      "cavity": {
+        "title": "Lumen of uterine tube",
+        "everydayName": "Passage of the tube",
+        "text": "Lined with tiny hairs that sweep the egg towards the womb."
+      }
+    },
+    "bladder": {
+      "main": {
+        "title": "Detrusor muscle",
+        "everydayName": "Bladder muscle",
+        "text": "Relaxes while the bladder fills and squeezes to empty it."
+      },
+      "cavity": {
+        "title": "Cavity of urinary bladder",
+        "everydayName": "Space for urine",
+        "text": "The lining stretches as the bladder fills."
+      }
+    },
+    "urethra": {
+      "main": {
+        "title": "Wall of female urethra",
+        "everydayName": "Wall of the urethra"
+      },
+      "cavity": {
+        "title": "Lumen of urethra",
+        "everydayName": "Urine passage",
+        "text": "Carries urine out of the body."
+      }
+    },
+    "ureter": {
+      "main": {
+        "title": "Wall of ureter",
+        "everydayName": "Muscle wall of the ureter",
+        "text": "Squeezes in waves to push urine down."
+      },
+      "cavity": {
+        "title": "Lumen of ureter",
+        "everydayName": "Urine passage"
+      }
+    },
+    "kidney": {
+      "main": {
+        "title": "Renal cortex",
+        "everydayName": "Outer part of the kidney",
+        "text": "Filters the blood."
+      },
+      "core": {
+        "title": "Renal medulla",
+        "everydayName": "Kidney pyramids",
+        "text": "Fine tubes that turn the filtered fluid into urine."
+      },
+      "core2": {
+        "title": "Renal sinus and pelvis",
+        "everydayName": "Collecting area",
+        "text": "Urine gathers here before it runs down the ureter."
+      }
+    },
+    "rectum": {
+      "main": {
+        "title": "Wall of rectum",
+        "everydayName": "Bowel wall"
+      },
+      "cavity": {
+        "title": "Rectal lumen",
+        "everydayName": "Space inside the rectum",
+        "text": "Stores stool until you go to the toilet."
+      }
+    },
+    "anal_canal": {
+      "main": {
+        "title": "Wall of anal canal",
+        "everydayName": "Wall of the anal canal"
+      },
+      "cavity": {
+        "title": "Lumen of anal canal",
+        "everydayName": "Anal passage",
+        "text": "Long folds, called anal columns, line the upper part."
+      }
+    },
+    "sigmoid_colon": {
+      "main": {
+        "title": "Wall of sigmoid colon",
+        "everydayName": "Bowel wall"
+      },
+      "cavity": {
+        "title": "Lumen of sigmoid colon",
+        "everydayName": "Space inside the bowel"
+      }
+    },
+    "small_intestine": {
+      "main": {
+        "title": "Wall of small intestine",
+        "everydayName": "Bowel wall"
+      },
+      "cavity": {
+        "title": "Lumen of small intestine",
+        "everydayName": "Space inside the bowel",
+        "text": "Food is digested and absorbed here."
+      }
+    },
+    "disc_l5_s1": {
+      "main": {
+        "title": "Annulus fibrosus",
+        "everydayName": "Tough outer ring",
+        "text": "Layers of strong fibres."
+      },
+      "core": {
+        "title": "Nucleus pulposus",
+        "everydayName": "Soft centre",
+        "text": "A gel that cushions the spine."
+      }
+    },
+    "ilium": {
+      "main": {
+        "title": "Compact bone",
+        "everydayName": "Hard outer bone",
+        "text": "A dense, strong shell."
+      },
+      "core": {
+        "title": "Trabecular bone",
+        "everydayName": "Spongy bone",
+        "text": "A light mesh of fine struts. Bone marrow, which makes blood cells, fills the gaps."
+      }
+    },
+    "ischium": {
+      "main": {
+        "title": "Compact bone",
+        "everydayName": "Hard outer bone",
+        "text": "A dense, strong shell."
+      },
+      "core": {
+        "title": "Trabecular bone",
+        "everydayName": "Spongy bone",
+        "text": "A light mesh of fine struts. Bone marrow, which makes blood cells, fills the gaps."
+      }
+    },
+    "pubis": {
+      "main": {
+        "title": "Compact bone",
+        "everydayName": "Hard outer bone",
+        "text": "A dense, strong shell."
+      },
+      "core": {
+        "title": "Trabecular bone",
+        "everydayName": "Spongy bone",
+        "text": "A light mesh of fine struts. Bone marrow, which makes blood cells, fills the gaps."
+      }
+    },
+    "sacrum": {
+      "main": {
+        "title": "Compact bone",
+        "everydayName": "Hard outer bone",
+        "text": "A dense, strong shell."
+      },
+      "core": {
+        "title": "Trabecular bone",
+        "everydayName": "Spongy bone",
+        "text": "A light mesh of fine struts. Bone marrow, which makes blood cells, fills the gaps."
+      }
+    },
+    "coccyx": {
+      "main": {
+        "title": "Compact bone",
+        "everydayName": "Hard outer bone",
+        "text": "A dense, strong shell."
+      },
+      "core": {
+        "title": "Trabecular bone",
+        "everydayName": "Spongy bone",
+        "text": "A light mesh of fine struts. Bone marrow, which makes blood cells, fills the gaps."
+      }
+    },
+    "vertebra_l5": {
+      "main": {
+        "title": "Compact bone",
+        "everydayName": "Hard outer bone",
+        "text": "A dense, strong shell."
+      },
+      "core": {
+        "title": "Trabecular bone",
+        "everydayName": "Spongy bone",
+        "text": "A light mesh of fine struts. Bone marrow, which makes blood cells, fills the gaps."
+      }
+    },
+    "femur": {
+      "main": {
+        "title": "Compact bone",
+        "everydayName": "Hard outer bone",
+        "text": "A dense, strong shell."
+      },
+      "core": {
+        "title": "Trabecular bone",
+        "everydayName": "Spongy bone",
+        "text": "A light mesh of fine struts. Bone marrow, which makes blood cells, fills the gaps."
+      }
+    },
+    "aorta_terminal": {
+      "main": {
+        "title": "Arterial wall",
+        "everydayName": "Artery wall",
+        "text": "Thick and springy, to handle the pressure of each heartbeat."
+      },
+      "core": {
+        "title": "Lumen (blood-filled)",
+        "everydayName": "Blood"
+      }
+    },
+    "aortic_bifurcation": {
+      "main": {
+        "title": "Arterial wall",
+        "everydayName": "Artery wall",
+        "text": "Thick and springy, to handle the pressure of each heartbeat."
+      },
+      "core": {
+        "title": "Lumen (blood-filled)",
+        "everydayName": "Blood"
+      }
+    },
+    "common_iliac_artery": {
+      "main": {
+        "title": "Arterial wall",
+        "everydayName": "Artery wall",
+        "text": "Thick and springy, to handle the pressure of each heartbeat."
+      },
+      "core": {
+        "title": "Lumen (blood-filled)",
+        "everydayName": "Blood"
+      }
+    },
+    "external_iliac_artery": {
+      "main": {
+        "title": "Arterial wall",
+        "everydayName": "Artery wall",
+        "text": "Thick and springy, to handle the pressure of each heartbeat."
+      },
+      "core": {
+        "title": "Lumen (blood-filled)",
+        "everydayName": "Blood"
+      }
+    },
+    "internal_iliac_artery": {
+      "main": {
+        "title": "Arterial wall",
+        "everydayName": "Artery wall",
+        "text": "Thick and springy, to handle the pressure of each heartbeat."
+      },
+      "core": {
+        "title": "Lumen (blood-filled)",
+        "everydayName": "Blood"
+      }
+    },
+    "ivc_terminal": {
+      "main": {
+        "title": "Venous wall",
+        "everydayName": "Vein wall",
+        "text": "Thinner than an artery wall, because the pressure is lower."
+      },
+      "core": {
+        "title": "Lumen (blood-filled)",
+        "everydayName": "Blood"
+      }
+    },
+    "common_iliac_vein": {
+      "main": {
+        "title": "Venous wall",
+        "everydayName": "Vein wall",
+        "text": "Thinner than an artery wall, because the pressure is lower."
+      },
+      "core": {
+        "title": "Lumen (blood-filled)",
+        "everydayName": "Blood"
+      }
+    },
+    "external_iliac_vein": {
+      "main": {
+        "title": "Venous wall",
+        "everydayName": "Vein wall",
+        "text": "Thinner than an artery wall, because the pressure is lower."
+      },
+      "core": {
+        "title": "Lumen (blood-filled)",
+        "everydayName": "Blood"
+      }
+    },
+    "internal_iliac_vein": {
+      "main": {
+        "title": "Venous wall",
+        "everydayName": "Vein wall",
+        "text": "Thinner than an artery wall, because the pressure is lower."
+      },
+      "core": {
+        "title": "Lumen (blood-filled)",
+        "everydayName": "Blood"
+      }
+    }
+  }
 }

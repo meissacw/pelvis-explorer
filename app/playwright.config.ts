@@ -10,7 +10,7 @@ const chromiumArgs = ['--use-angle=swiftshader', '--enable-unsafe-swiftshader', 
 
 export default defineConfig({
   testDir: 'tests/e2e',
-  timeout: 60_000,
+  timeout: 120_000, // cut views are slow on the software renderer
   expect: { timeout: 15_000, toHaveScreenshot: { maxDiffPixelRatio: 0.02 } },
   fullyParallel: false,
   updateSnapshots: 'missing',

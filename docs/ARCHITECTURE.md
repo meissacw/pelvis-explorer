@@ -24,7 +24,7 @@ data/raw/{hra,zanatomy}/        read-only source data (never modified)
 pipeline/                        TRACK A
   config/structures.yaml         id → source meshes, ops, system, layer, level, fidelity
   config/anchors.yaml            named anchor points for modelled parts
-  stages/10_import.py 20_fit_zanatomy.py 30_model_gaps.py 40_clean_decimate.py 50_export.py
+  stages/10_import.py 20_fit_zanatomy.py 30_model_gaps.py 40_clean_decimate.py 45_insides.py 50_export.py
   build.py                       runs blender -b stages → gltf-transform → validate → budgets → structures.json
   build/                         intermediates + report.html (fit errors, tris, closed, 6-view renders) [git-ignored]
 app/                             TRACK B
@@ -81,13 +81,19 @@ Field values and meanings:
 | `bounds` | a sphere |
 | `labelAnchors` | surface points. `default` is the surface point nearest the centroid; extra named anchors are used for tube regions (R4). |
 | `neighbours` | computed from mesh proximity |
+| `inside` | layers a cut through the part can show (cavity, core, …); names and texts are in `content/en.json` → `insides` |
+| `insideOpen` | the part's hollow space runs on into the next part, so its mesh is open at the ends |
+
+**Inside surfaces.** A part's inner surfaces are in the same mesh as its outer surface. `_SHADE.y × 15` is a tag that says which
+tissue lies on each side of that surface (list at the top of `45_insides.py`; sides in `config/insides.ts`). Muscles and ligaments
+have no inner surfaces and keep their fibre weight there. Bounds, anchors and neighbours use the outer surface only.
 
 ### 3.2 `content/en.json` (Track C-owned)
 ```json
 {
   "lang": "en",
   "ui": { "badge.fitted": "Approximate shape", "badge.modelled": "Simplified drawing",
-          "about.hollow": "Hollow organs are shown solid; their inner space is not modelled.", "…": "…" },
+          "about.hollow": "You can cut the organs and bones open to see inside. …", "…": "…" },
   "systems": { "reproductive": { "name": "Reproductive organs" } },
   "structures": {
     "uterus_body": {
@@ -179,12 +185,12 @@ Not included: HRA spongy bone (a duplicate surface), spinal cord, skin and fat.
 | `renderer.ts` | WebGLRenderer; renders **only on demand** (camera motion, tween, state change); adaptive tiers |
 | `scene.ts` | Weak hemisphere light + key and fill lights that follow the camera + studio environment made at start-up. Key light casts shadows from one merged mesh (1 draw call; off on weak devices, quality tier ≥ 1 and while cutting). One shared 512 px tissue texture (`app/src/assets/tissue.webp`, from `pipeline/tissue_texture.py`); settings per tissue in `config/tissue.ts`; `_SHADE` (creases) and `_FIB` (fibre direction) vertex attributes come from stage 50 |
 | `registry.ts` | `Map<id, {mesh, entry, materials}>`; groups resolved to their member meshes |
-| `materials.ts` | One `MeshStandardMaterial` per structure (shared program). Variants: ghost (Fresnel rim, opacity 0.15, `depthWrite:false`, FrontSide); clip (DoubleSide; back faces darker when `closed`, same colour when not); desaturated opaque fallback |
+| `materials.ts` | One `MeshStandardMaterial` per structure (shared program). Variants: ghost (Fresnel rim, opacity 0.15, `depthWrite:false`, FrontSide); clip (DoubleSide; the first surface behind the cut tells which tissue was cut, and the shader draws that tissue on the cut plane: colour and pattern from `config/insides.ts`, no extra draw calls). This needs parts that do not overlap, which stage 45 takes care of; desaturated opaque fallback |
 | `outline.ts` | Screen-space inverted hull: 2 px for select, 1 px for hover; one extra draw call |
 | `visibility.ts` | Combines `defaultState`, peel (peel 0 hides none; peel 1/2/3 hides layers ≤ 2/3/4, see §6), hideBones (layer 5), per-id hide, isolate and fade into a `shown\|ghost\|hidden` state for each mesh |
 | `picking.ts` | three-mesh-bvh `firstHitOnly` on shown meshes only (taps go through ghosts). On a miss, tries a ring of 8 rays at 12 px. Tap = moved < 6 px and held < 300 ms. Two taps on the same group drill down to the part. |
 | `camera.ts` | camera-controls: damping, presets (Front, Side, Top, From below), `fitToSphere` focus in 400 ms (snaps under reduced motion), distance clamps, orbit around the selection |
-| `clipping.ts` | One global plane: sagittal, coronal or axial, plus an offset |
+| `clipping.ts` | One global plane: sagittal, coronal, axial (from the top) or axialUp (from the bottom), plus an offset. Start positions in `CUT_START` |
 | `labels.ts` | DOM label layer plus SVG leader lines. At most 12 labels, `core` level only. Updated only while the camera moves. Labels hide when occluded (throttled BVH ray). |
 | `testHook.ts` | `window.__pelvis` (test builds only): `pickAt`, `project(id)`, `info()`, `state()` |
 
@@ -236,7 +242,8 @@ Not included: HRA spongy bone (a duplicate surface), spinal cord, skin and fat.
 
 **Hide bones** hides layer 5 on its own.
 
-**Cut** uses the chips "Front-back | Side-side | Top-down" and a slider. The cut face is tinted.
+**Cut** uses the chips "Off | Front-back | Side-side | Top-down | Bottom-up" and a slider. The cut face shows the tissue that was cut. "Look inside" on the card cuts
+the selected part open along its best plane and labels its layers; tapping a cut face names that layer.
 
 **Inputs**
 

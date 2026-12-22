@@ -83,8 +83,8 @@ SYSTEMS = {"bones", "ligaments", "muscles", "reproductive", "urinary", "digestiv
 if en:
     for k in ("lang", "ui", "systems", "structures", "anchors"):
         if k not in en: err(f"en.json: missing top-level '{k}'")
-    if set(en) - {"lang", "ui", "systems", "structures", "anchors"}:
-        err(f"en.json: unknown top-level keys {set(en) - {'lang','ui','systems','structures','anchors'}}")
+    if set(en) - {"lang", "ui", "systems", "structures", "anchors", "insides"}:
+        err(f"en.json: unknown top-level keys {set(en) - {'lang','ui','systems','structures','anchors','insides'}}")
     for k, v in en.get("ui", {}).items():
         if not is_str(v): err(f"ui.{k}: must be a non-empty string")
     for k in ("badge.fitted", "badge.modelled", "about.hollow", "about.notReviewed"):
@@ -134,7 +134,7 @@ if en:
 # ---------- 4. tours ----------
 STATE = {"select", "fade", "peel", "hideBones", "clip", "camera", "show", "hide"}
 CAMS = {"front", "side", "top", "below"}
-PLANES = {"sagittal", "coronal", "axial"}
+PLANES = {"sagittal", "coronal", "axial", "axialUp"}
 if tours is not None:
     if not isinstance(tours, list): err("tours.en.json: must be an array")
     else:

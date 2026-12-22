@@ -324,6 +324,12 @@
             }
           ]
         },
+        "inside": {
+          "type": "array",
+          "items": { "enum": ["main", "cavity", "core", "core2", "core3"] },
+          "description": "Layers a cut shows inside the part (stage 45); absent = one solid tissue"
+        },
+        "insideOpen": { "type": "boolean", "description": "The hollow space opens to the outside" },
         "sheet": {
           "type": "boolean",
           "description": "Open sheet structure (broad ligament, perineal membrane): no cut cap, excluded from the quiz"

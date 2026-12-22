@@ -1,6 +1,6 @@
 import type { CameraSpec, ClipPlane, ViewState } from '../data/contract';
 
-const PLANES: ClipPlane[] = ['sagittal', 'coronal', 'axial'];
+const PLANES: ClipPlane[] = ['sagittal', 'coronal', 'axial', 'axialUp'];
 const CAMS = ['front', 'side', 'top', 'below', 'focus'];
 
 /** Serialise the shareable part of the state. Contains no personal data. */

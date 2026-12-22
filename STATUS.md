@@ -22,7 +22,7 @@
 - Whether Z-Anatomy's licence also requires a BodyParts3D/DBCLS credit (open question in `ATTRIBUTION.md`).
 
 ## Known limits
-- Hollow organs are solid (no lumen) — stated in About.
+- Hollow organs were solid in v1; since 2026-12-22 they have insides (see below).
 - Uterine fundus surface slightly lumpy (HRA source patches); right uterine vein ends in a short stub; left ovarian vein ends where the (unmodelled) renal vein would be.
 - `taId` (Terminologia Anatomica IDs) null for every structure — no offline TA2 source.
 - Hosted JS 250.4 KiB gzip, just over the 250 KiB target (under the 300 KiB cap).
@@ -56,4 +56,17 @@ Combined model CC BY-SA 4.0 (HRA CC BY 4.0 + Z-Anatomy CC BY-SA 4.0). See `ATTRI
 - Also fixed, from v1: genitofemoral nerves were partly inside out; dark patches on see-through bowel in X-ray mode; the "cut" visual test compared the wrong picture (it never loaded the cut view); taps are now timed by event timestamps, so a slow frame cannot turn a tap into a long press.
 - Shapes are unchanged: the triangle count is the same, so close-ups still show v1 geometry (lumpy uterus top, simple fimbriae).
 - Review tool: `npx tsx scripts/look.ts <outDir> [--phone]`.
+- Not checked: a real phone, real Safari, Firefox.
+
+## Inside views and bottom-up cut (2026-12-22)
+- New stage `pipeline/stages/45_insides.py`: hollow uterus (lining, cavity, cervical canal), tubes, vagina, bladder, urethra, ureters, bowel and large vessels; ovary with follicles and corpus luteum; kidney cortex, pyramids and sinus; hard shell and spongy core in hip bones, sacrum, coccyx, L5 and femurs.
+- Insides follow textbook proportions; they are not measured from a scan (stated in About). Cut-face patterns are artistic. No clinician review.
+- Outer shapes changed: uterus and bladder rebuilt from the HRA patches (the lumpy fundus is gone); bowel moved clear of the uterus; bladder moved clear of the pubic bones; ligaments, muscles, vessels and nerves trimmed where they ran into organs or bones.
+- App: "Bottom-up" cut, "Look inside" on the card with a list of the layers, layer labels, tap a cut face to name the layer. Cuts now start at the pelvic organs. Taps no longer miss when the first thing hit was on the removed half.
+- Tour "Where urine goes": the trigone step cuts just in front of the trigone, which now lies inside the bladder. The trigone is no longer a quiz question.
+- Size: `pelvis.glb` 1.89 MB (cap 2), 213k triangles (cap 250k), 154-156 draw calls, single file 3.72 MB (3.55 MiB; target 3.5, cap 4), JS 259.9 KB gzip (target 250, cap 300). Little room is left in the model file.
+- Speed on the Intel i7-1365U laptop, 1366x820: median 5.8 ms per frame uncut, 3.8-3.9 ms cut.
+- Build: `python pipeline/build.py --from 45 --no-render`, about 2.5 min.
+- Tests: Vitest 20/20, `check:contract` and content check pass. Playwright on this build: 54 passed and 5 failed in the full run; the failures were in the 3 new tests plus one iPhone load timeout with 4 workers. After fixing the tests, those four pass on desktop, Pixel 7 and iPhone 14 emulation (new inside tests 3x each). The full suite was not repeated in one go afterwards.
+- Visual references refreshed and looked at; cut pictures now allow 0.4 % difference (2 % let the old cut look pass). Test limit raised to 120 s: cut views are slow on the software renderer (up to 56 s per test).
 - Not checked: a real phone, real Safari, Firefox.

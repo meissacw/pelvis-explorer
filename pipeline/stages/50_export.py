@@ -178,11 +178,54 @@ def fibre_coords(o, X, E, ring):
     return A, w
 
 
+def inside_tags(o):
+    """Tag per vertex from stage 45 (15 = ordinary outer surface), or None for parts without an inside."""
+    a = o.data.attributes.get("inside")
+    if a is None:
+        return None
+    t = np.empty(len(o.data.vertices), np.int32)
+    a.data.foreach_get("value", t)
+    return t
+
+
+def outer_only(o):
+    """Copy of the outer surface: label anchors, bounds and neighbours must not land on an inner wall."""
+    t = inside_tags(o)
+    if t is None or (t >= 12).all():
+        return o
+    n = C.clone(o, "_outer")
+    bm = bmesh.new()
+    bm.from_mesh(n.data)
+    bm.verts.ensure_lookup_table()
+    bmesh.ops.delete(bm, geom=[bm.verts[i] for i in np.flatnonzero(t < 12)], context="VERTS")
+    bm.to_mesh(n.data)
+    bm.free()
+    return n
+
+
+def layers_of(o):
+    """What the app can show and name inside a part (see CODES in stage 45)."""
+    t = inside_tags(o)
+    if t is None or (t == 15).all():
+        return None
+    have = set(np.unique(t).tolist())
+    out = ["main"]
+    for name, tags in (("cavity", {0, 4}), ("core", {2, 4, 12}), ("core2", {6}), ("core3", {8})):
+        if have & tags:
+            out.append(name)
+    return out
+
+
 def add_surface_attributes(o, fibres):
-    """_SHADE = (openness, fibre axis weight); _FIB = straightened coordinates / FIB_SCALE, centred, within -1..1."""
+    """_SHADE = (openness, fibre axis weight, or inside tag / 15 for organs, bones and vessels); _FIB = straightened coordinates / FIB_SCALE, centred, within -1..1."""
     X, E = C.verts_np(o), edges_np(o)
     sh = np.ones((len(X), 2), np.float32)
     sh[:, 0] = occlusion(o, C.bvh(o), X, E)
+    tags = inside_tags(o)
+    if tags is not None:
+        inner = tags < 12  # narrow cavities would come out almost black
+        sh[inner, 0] = 0.5 + 0.5 * sh[inner, 0]
+        sh[:, 1] = tags / 15
     if fibres:
         A, w = fibre_coords(o, X, E, o.name in RINGS)
         A = (A - (A.min(0) + A.max(0)) / 2) / FIB_SCALE
@@ -194,7 +237,7 @@ def add_surface_attributes(o, fibres):
 
 
 def main():
-    C.open_blend("40_clean.blend")
+    C.open_blend("45_insides.blend")
     structs = C.load_structures()
     clean = C.read_json(os.path.join(C.BUILD, "clean.json"))
     fit = C.read_json(os.path.join(C.BUILD, "fit.json"))
@@ -223,8 +266,12 @@ def main():
         o.data.materials.clear()
     C.log(f"recentred by {np.round(-centre, 4).tolist()}")
 
-    V = {k: C.verts_np(o) for k, o in meshes.items()}
-    trees = {k: C.bvh(o) for k, o in meshes.items()}
+    outer = {k: outer_only(o) for k, o in meshes.items()}
+    V = {k: C.verts_np(o) for k, o in outer.items()}
+    trees = {k: C.bvh(o) for k, o in outer.items()}
+    for k, o in outer.items():
+        if o is not meshes[k]:
+            bpy.data.objects.remove(o, do_unlink=True)
     info = {}
     for k, X in V.items():
         c, r = sphere(X)
@@ -297,6 +344,12 @@ def main():
         e.update(taId=s.get("taId"), uberon=s.get("uberon"))
         if s.get("sheet"):
             e["sheet"] = True
+        if s["kind"] == "mesh" and layers_of(meshes[sid]):
+            e["inside"] = layers_of(meshes[sid])
+            t, P = inside_tags(meshes[sid]), np.round(C.verts_np(meshes[sid]) * 1e6).astype(np.int64)
+            rim = set(map(tuple, P[t < 12].tolist())) & set(map(tuple, P[t >= 12].tolist()))
+            if rim:
+                e["insideOpen"] = True
         out.append(e)
 
     # numeric check (ARCHITECTURE §8): the uterine artery passes anterior to (in front of) the ureter.
@@ -317,7 +370,8 @@ def main():
     C.log(f"uterine artery vs ureter: {crossing}")
 
     turned = {s["id"]: turn_out(meshes[s["id"]]) for s in structs
-              if s["kind"] == "mesh" and s["system"] in ("nerves", "arteries", "veins")}
+              if s["kind"] == "mesh" and s["system"] in ("nerves", "arteries", "veins")
+              and inside_tags(meshes[s["id"]]) is None}
     C.log(f"inside-out faces flipped: { {k: v for k, v in turned.items() if v} }")
     for s in structs:
         if s["kind"] == "mesh":

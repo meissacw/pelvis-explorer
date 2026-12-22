@@ -1,7 +1,8 @@
 import { batch, effect, signal } from '@preact/signals';
 import * as THREE from 'three';
 import type { Catalog } from '../data/catalog';
-import type { CameraSpec, ClipPlane, ViewState } from '../data/contract';
+import type { CameraSpec, ClipPlane, LayerId, ViewState } from '../data/contract';
+import { insideOf, LABEL_FIRST, LAYERS } from '../config/insides';
 import { ORGANISATIONAL_GROUPS } from '../config/budgets';
 import { THEMES } from '../config/palette';
 import type { Engine, Preset } from '../engine/engine';
@@ -135,6 +136,24 @@ export function setClipOffset(offset: number) {
   if (S.clip.value) S.clip.value = { ...S.clip.value, offset };
 }
 
+/** Camera side from which each cut is seen. */
+export const CUT_VIEW: Record<ClipPlane, Preset> = { coronal: 'front', sagittal: 'side', axial: 'top', axialUp: 'below' };
+
+/** Where each cut starts: through the pelvic organs, not the middle of the model (the kidneys pull that up). */
+export const CUT_START: Record<ClipPlane, number> = { coronal: 0, sagittal: 0, axial: -0.25, axialUp: -0.55 };
+
+/** Cut a part through its middle, in the direction that shows it best, and look at the cut. */
+export function lookInside(id: string) {
+  const parts = cat.meshesOf(id).filter((m) => cat.get(m)?.inside);
+  if (!parts.length || !engine) return;
+  const planes = parts.map((m) => insideOf(m, cat.get(m)!.system).plane ?? 'sagittal');
+  const plane = [...planes].sort((a, b) => planes.filter((x) => x === b).length - planes.filter((x) => x === a).length)[0];
+  const offset = engine.cutThrough(parts, plane);
+  S.undoable(() => { S.clip.value = { plane, offset }; S.fade.value = false; S.selected.value = id; });
+  engine.focus(id, true, CUT_VIEW[plane], true);
+  S.announce.value = `${cat.name(id)} cut open`;
+}
+
 export function view(p: Preset) { engine?.view(p); }
 export function focusSelected() { if (S.selected.value) engine?.focus(S.selected.value); }
 export function resetView() { S.resetScene(); engine?.view('front'); }
@@ -167,6 +186,29 @@ export function currentVis() {
 }
 export const visVersion = signal(0);
 
+/** Names of the layers on the cut face: the tapped layer, those of the selected part, and with labels on the main organs. */
+function insideLabels(): LabelSpec[] {
+  const out: LabelSpec[] = [];
+  if (!engine || !S.clip.value) return out;
+  const seen = new Set<string>();
+  const add = (id: string, layer: LayerId, p: THREE.Vector3, primary: boolean) => {
+    const t = cat.insideText(id, layer);
+    if (!t || seen.has(t.title)) return;
+    seen.add(t.title);
+    out.push({ key: `in:${t.title}`, text: t.everydayName, p, owner: [id], primary });
+  };
+  const tap = S.insideTap.value;
+  if (tap) add(tap.id, tap.layer, new THREE.Vector3(...tap.p), true);
+  const sel = S.selected.value ? cat.meshesOf(S.selected.value) : [];
+  const ids = [...sel, ...(S.labelsOn.value ? LABEL_FIRST : [])].filter((m) => cat.get(m)?.inside);
+  for (const id of ids) {
+    const at = engine.cutPoints(id);
+    for (const l of LAYERS) if (at[l]) add(id, l, at[l]!, false);
+    if (out.length >= 14) break;
+  }
+  return out;
+}
+
 /** Label candidates (§5 labels): primary = selected; others = up to 12 core top-level items that are visible. */
 function buildLabels(): LabelSpec[] {
   const specs: LabelSpec[] = [];
@@ -180,13 +222,14 @@ function buildLabels(): LabelSpec[] {
   const sel = S.selected.value;
   if (sel) {
     const p = anchorOf(sel);
-    if (p) specs.push({ key: sel, text: cat.name(sel), p, owner: cat.meshesOf(sel), primary: true });
+    if (p && !engine?.isCutAway(p)) specs.push({ key: sel, text: cat.name(sel), p, owner: cat.meshesOf(sel), primary: true });
   }
   for (const h of S.highlight.value) {
     const [id, an] = h.split('#');
     const p = anchorOf(id, an ?? 'default');
     if (p && id !== sel) specs.push({ key: h, text: an ? cat.anchorName(id, an) : cat.name(id), p, owner: cat.meshesOf(id), primary: !!an });
   }
+  specs.push(...insideLabels());
   if (S.labelsOn.value) {
     const cands = cat.structures.filter((s) => (s.parent === null || ORGANISATIONAL_GROUPS.has(s.parent)) && !ORGANISATIONAL_GROUPS.has(s.id) && s.level === 'core' && s.id !== sel && visibleId(s.id) && !(sel && cat.isWithin(s.id, sel)));
     // organs first, then bones, surface, muscles/ligaments, vessels/nerves; big before small; one label per L/R pair
@@ -196,7 +239,7 @@ function buildLabels(): LabelSpec[] {
     const picked = cands.filter((s) => { const k = s.id.replace(/_[lr]$/, ''); if (seen.has(k)) return false; seen.add(k); return true; });
     for (const s of picked.slice(0, 12)) {
       const p = anchorOf(s.id);
-      if (p) specs.push({ key: s.id, text: cat.name(s.id), p, owner: cat.meshesOf(s.id) });
+      if (p && !engine?.isCutAway(p)) specs.push({ key: s.id, text: cat.name(s.id), p, owner: cat.meshesOf(s.id) });
     }
   }
   return specs;
@@ -222,13 +265,13 @@ export function bindEngine(e: Engine, c: Catalog) {
     e.setSelection([...(sel ? cat.meshesOf(sel) : []), ...extra]);
   });
   effect(() => { e.setHover(S.hovered.value); });
-  effect(() => { e.setClip(S.clip.value); });
+  effect(() => { e.setClip(S.clip.value); S.insideTap.value = null; });
   effect(() => { e.setPalette(S.palette.value); });
   effect(() => { const t = THEMES[S.theme.value]; e.setTheme(t.bg, t.outline); });
   effect(() => { e.setLowQuality(S.lowQuality.value); });
   effect(() => { e.reducedMotion = S.reducedMotion.value; });
   effect(() => {
-    void visVersion.value; void S.labelsOn.value; void S.highlight.value; void S.selected.value; void S.mode.value;
+    void visVersion.value; void S.labelsOn.value; void S.highlight.value; void S.selected.value; void S.mode.value; void S.clip.value; void S.insideTap.value;
     e.labels.set(buildLabels());
     e.invalidate();
   });
@@ -259,6 +302,9 @@ export function bindEngine(e: Engine, c: Catalog) {
       const intercept = tapInterceptor.value;
       if (intercept) { intercept(id, x, y); return; }
       selectFrom3D(id);
+      const at = e.pickInside(x, y);
+      S.insideTap.value = at && cat.insideText(at.id, at.layer) ? { id: at.id, layer: at.layer, p: at.p.toArray() } : null;
+      if (S.insideTap.value) S.announce.value = `${cat.insideText(at!.id, at!.layer)!.everydayName}, inside ${cat.name(at!.id)}`;
     },
     doubleTap: (x, y) => {
       const id = e.pick(x, y);
@@ -320,6 +366,8 @@ export function bindEngine(e: Engine, c: Catalog) {
 export function installTestHook() {
   const w = window as unknown as Record<string, unknown>;
   w.__pelvis = {
+    lookInside,
+    insidePoint: (id: string, layer: LayerId) => { const p = engine?.cutPoints(id)[layer]; return p ? engine!.project(p) : null; },
     ready: () => S.ready.value,
     pickAt: (x: number, y: number) => engine?.pick(x, y) ?? null,
     findTapPoint: (id: string) => engine?.findTapPoint(id) ?? null,

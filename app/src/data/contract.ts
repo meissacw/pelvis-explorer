@@ -4,6 +4,9 @@ export type Vec3 = [number, number, number];
 export type VisState = 'shown' | 'ghost' | 'hidden';
 export type Fidelity = 'atlas' | 'fitted' | 'modelled';
 
+/** Layers a cut can show inside a part: its own tissue, a hollow space, and up to three inner tissues. */
+export type LayerId = 'main' | 'cavity' | 'core' | 'core2' | 'core3';
+
 export interface Structure {
   id: string;
   kind: 'mesh' | 'group';
@@ -19,6 +22,10 @@ export interface Structure {
   closed: boolean | null;
   /** open sheet (broad ligament, perineal membrane): no cut cap, not a quiz target */
   sheet?: boolean;
+  /** layers inside the part (absent = one solid tissue) */
+  inside?: LayerId[];
+  /** the hollow space opens to the outside, so its wall can be seen without a cut */
+  insideOpen?: boolean;
   tris: number;
   bounds: { center: Vec3; radius: number };
   labelAnchors: { name: string; p: Vec3 }[];
@@ -50,16 +57,20 @@ export interface ContentEntry {
   reviewStatus: 'draft' | 'checked';
 }
 
+export interface InsideText { title: string; everydayName: string; text?: string }
+
 export interface ContentFile {
   lang: string;
   ui: Record<string, string>;
   systems: Record<string, { name: string; description?: string }>;
   structures: Record<string, ContentEntry>;
   anchors?: Record<string, { title: string; everydayName?: string }>;
+  /** names of the layers inside a part, keyed by id without its side: insides.ovary.core2 */
+  insides?: Record<string, Partial<Record<LayerId, InsideText>>>;
 }
 
 export type CameraSpec = 'front' | 'side' | 'top' | 'below' | 'focus' | { pos: Vec3; target: Vec3 };
-export type ClipPlane = 'sagittal' | 'coronal' | 'axial';
+export type ClipPlane = 'sagittal' | 'coronal' | 'axial' | 'axialUp';
 
 /** Same shape as the URL hash and tour steps. */
 export interface ViewState {

@@ -25,6 +25,21 @@
       "propertyNames": { "pattern": "^[a-z][a-z0-9]*(_[a-z0-9]+)*$" },
       "additionalProperties": { "$ref": "#/$defs/entry" }
     },
+    "insides": {
+      "description": "Names of the layers a cut shows, keyed by structure id without its side",
+      "type": "object",
+      "propertyNames": { "pattern": "^[a-z][a-z0-9]*(_[a-z0-9]+)*$" },
+      "additionalProperties": {
+        "type": "object",
+        "propertyNames": { "enum": ["main", "cavity", "core", "core2", "core3"] },
+        "additionalProperties": {
+          "type": "object",
+          "required": ["title", "everydayName"],
+          "additionalProperties": false,
+          "properties": { "title": { "type": "string" }, "everydayName": { "type": "string" }, "text": { "type": "string" } }
+        }
+      }
+    },
     "anchors": {
       "description": "Named label anchors, key = '<structureId>#<anchorName>'",
       "type": "object",

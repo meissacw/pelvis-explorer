@@ -44,7 +44,7 @@
               "required": ["plane", "offset"],
               "additionalProperties": false,
               "properties": {
-                "plane": { "enum": ["sagittal", "coronal", "axial"] },
+                "plane": { "enum": ["sagittal", "coronal", "axial", "axialUp"] },
                 "offset": { "type": "number", "minimum": -1, "maximum": 1,
                             "description": "fraction of the model half-extent along the plane normal" }
               }

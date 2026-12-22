@@ -379,7 +379,7 @@
           "hideBones": false,
           "clip": {
             "plane": "coronal",
-            "offset": 0
+            "offset": 0.38
           },
           "camera": "front",
           "show": [],
