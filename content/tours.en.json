@@ -314,7 +314,7 @@
     "title": "Where urine goes",
     "steps": [
       {
-        "caption": "The kidneys filter the blood and make urine. They sit above the pelvis, so they are shown faded.",
+        "caption": "The kidneys filter the blood and make urine. They sit above the pelvis.",
         "state": {
           "select": "kidney_l",
           "fade": true,

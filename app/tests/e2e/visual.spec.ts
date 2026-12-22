@@ -6,7 +6,8 @@ test.describe('visual baselines', () => {
   test.beforeEach(({}, ti) => test.skip(ti.project.name !== 'desktop', 'baselines on desktop Chromium'));
   for (const theme of ['dark', 'light'] as const) {
     test(`front view, ${theme}`, async ({ page }) => {
-      await page.emulateMedia({ colorScheme: theme, reducedMotion: 'reduce' });
+      await page.emulateMedia({ reducedMotion: 'reduce' });
+      if (theme === 'light') await page.addInitScript(() => localStorage.setItem('pe.themeChoice', '"light"')); // dark is the default
       await open(page);
       await expect(page).toHaveScreenshot(`front-${theme}.png`);
     });

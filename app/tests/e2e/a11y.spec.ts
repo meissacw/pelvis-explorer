@@ -2,8 +2,9 @@ import AxeBuilder from '@axe-core/playwright';
 import { expect, test } from '@playwright/test';
 import { open, state } from './helpers';
 
-test('no serious/critical axe violations (initial + card open)', async ({ page }, ti) => {
+for (const theme of ['dark', 'light']) test(`no serious/critical axe violations, ${theme} (initial + card open)`, async ({ page }, ti) => {
   test.skip(ti.project.name === 'iphone14', 'axe run on Chromium');
+  await page.addInitScript((t) => localStorage.setItem('pe.themeChoice', JSON.stringify(t)), theme);
   await open(page);
   const scan = async () => (await new AxeBuilder({ page }).exclude('canvas').analyze()).violations.filter((v) => v.impact === 'serious' || v.impact === 'critical');
   const v1 = await scan();

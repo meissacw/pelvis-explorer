@@ -25,7 +25,7 @@
   line-height: 1.45;
 }
 :root[data-theme='light'] {
-  --bg: #f2f1ee;
+  --bg: #8fa3b3; /* mid slate: bones and nerves need something darker than themselves; same as THEMES.light */
   --panel: #ffffff;
   --panel-2: #f6f5f2;
   --glass: rgba(255, 255, 255, 0.9);
@@ -220,6 +220,7 @@ h1, h2, h3 { margin: 0; line-height: 1.2; }
 .loader { position: absolute; inset: 0; display: grid; place-content: center; justify-items: center; gap: 14px; z-index: 8; background: var(--bg); }
 .pelvis-outline path { fill: none; stroke: var(--muted); stroke-width: 2; stroke-dasharray: 300; animation: draw 2.4s ease-in-out infinite; }
 @keyframes draw { 0% { stroke-dashoffset: 300; } 60%, 100% { stroke-dashoffset: 0; } }
+:root[data-theme='light'] .loader { background: var(--panel); }
 .loader .bar { width: 220px; height: 6px; border-radius: 6px; background: var(--panel-2); overflow: hidden; }
 .loader .bar span { display: block; height: 100%; background: var(--ink); transition: width 0.2s; }
 .loader .error { max-width: 340px; text-align: center; color: var(--bad); }

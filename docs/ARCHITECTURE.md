@@ -73,7 +73,7 @@ Field values and meanings:
 | `side` | `left` \| `right` \| `midline` |
 | `layer` | 1 surface · 2 muscles & ligaments · 3 organs (incl. Context) · 4 vessels & nerves · 5 bones |
 | `level` | `core` \| `detail` (detail is listed under "More parts") |
-| `defaultState` | `shown` \| `ghost` \| `hidden`. This replaces `defaultVisible`. Context kidneys = `ghost`; small intestine = `hidden`. |
+| `defaultState` | `shown` \| `ghost` \| `hidden`. This replaces `defaultVisible`. Small intestine = `hidden`; no part uses `ghost` now (the kidneys did until 2026-12-22). |
 | `fidelity` | `atlas` \| `fitted` \| `modelled` |
 | `source` | `hra` \| `zanatomy` \| `project` |
 | `fitError` | mean mm, for fitted parts |
@@ -145,7 +145,7 @@ onto HRA bones), M = modelled.
 | muscles (1, surface) | perineal_membrane, superficial_transverse_perineal_{l,r}, bulbospongiosus_{l,r}, ischiocavernosus_{l,r} (M) |
 | reproductive (3) | *uterus* = uterus_fundus, uterus_body, uterus_cervix (A, rebuilt); fallopian_tube_{l,r} (A; named regions are anchors, or meshes if R4's measurement allows); ovary_{l,r} (A); vagina (M) |
 | reproductive (1, surface) | *vulva* = labium_majus_{l,r}, labium_minus_{l,r}, vestibular_bulb_{l,r}, *clitoris* = clitoris_glans, clitoris_body, clitoris_crus_{l,r} (M); perineal_body (M) |
-| urinary (3) | bladder, bladder_trigone (A); ureter_{l,r} full length (A); urethra (M); *context* = kidney_{l,r} (A, capsule only, ghost by default) |
+| urinary (3) | bladder, bladder_trigone (A); ureter_{l,r} full length (A); urethra (M); *context* = kidney_{l,r} (A) |
 | digestive (3) | rectum, sigmoid_colon (A); anal_canal (M); small_intestine (A, hidden by default) |
 | arteries (4) | aorta_terminal, uterine_artery_{l,r} (A); aortic_bifurcation, common_iliac_artery_{l,r}, internal_iliac_artery_{l,r}, external_iliac_artery_{l,r}, internal_pudendal_artery_{l,r}, vaginal_artery_{l,r}, ovarian_artery_{l,r} (M) |
 | veins (4) | ivc_terminal, common_iliac_vein_{l,r}, internal_iliac_vein_{l,r}, uterine_vein_{l,r}, internal_pudendal_vein_{l,r}, superior_rectal_vessels, middle_rectal_vessels_{l,r}, inferior_rectal_vessels_{l,r}, median_sacral_vein, sigmoid_vessels (A); external_iliac_vein_{l,r}, ovarian_vein_{l,r} (M) |
@@ -262,7 +262,7 @@ the selected part open along its best plane and labels its layers; tapping a cut
 **Accessibility**
 - Live region announces the selection; the canvas has `role="img"` with a description that updates.
 - 3 text sizes; targets at least 44 px; text contrast at least 4.5:1.
-- Dark theme by default, following the system setting.
+- Dark theme by default on every device; Light and "Match my device" are in Settings. The light theme has a mid slate background (`#8FA3B3`), because bones and nerves vanish on a near-white one.
 
 **Tours (6)**, with Next/Back and no autoplay:
 1. Meet the pelvis.

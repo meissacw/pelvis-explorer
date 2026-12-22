@@ -289,7 +289,6 @@ structures:
   sides: [l, r]
   system: urinary
   parent: context
-  defaultState: ghost
   hra: [VH_F_kidney_capsule_{S}]
   tris: 1500
   uberon: UBERON:0002113

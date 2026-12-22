@@ -70,3 +70,9 @@ Combined model CC BY-SA 4.0 (HRA CC BY 4.0 + Z-Anatomy CC BY-SA 4.0). See `ATTRI
 - Tests: Vitest 20/20, `check:contract` and content check pass. Playwright on this build: 54 passed and 5 failed in the full run; the failures were in the 3 new tests plus one iPhone load timeout with 4 workers. After fixing the tests, those four pass on desktop, Pixel 7 and iPhone 14 emulation (new inside tests 3x each). The full suite was not repeated in one go afterwards.
 - Visual references refreshed and looked at; cut pictures now allow 0.4 % difference (2 % let the old cut look pass). Test limit raised to 120 s: cut views are slow on the software renderer (up to 56 s per test).
 - Not checked: a real phone, real Safari, Firefox.
+
+## Start view and themes (2026-12-22)
+- Kidneys are solid at the start (were faded). Set in `structures.yaml`; `structures.json` was edited to match without a model rebuild. They are still left out of the quiz.
+- Dark is the default on every device. The choice is saved under a new key (`pe.themeChoice`); a saved Light is kept, but a saved "Match my device" becomes Dark once, because the old version stored that for everyone.
+- Light background is `#8FA3B3` (was `#F2F1EE`). Contrast against bone 1.97 (was 1.17), nerve 1.70 (1.36), muscle 2.46 (5.68), vein 2.61 (6.01).
+- Tests on this build: Playwright 64 passed, 0 failed, 8 platform skips in one full run, plus 5 visual references refreshed and looked at; Vitest 20/20; contract and content checks pass. Accessibility scan now covers dark and light.

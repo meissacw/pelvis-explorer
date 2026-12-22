@@ -36,7 +36,7 @@ export function SettingsBody() {
   return (
     <div class="settings">
       <fieldset><legend>Theme</legend>
-        {(['system', 'dark', 'light'] as const).map((t) => (
+        {(['dark', 'light', 'system'] as const).map((t) => (
           <label class="radio"><input type="radio" name="theme" checked={S.themePref.value === t} onChange={() => set(() => { S.themePref.value = t; })} />{t === 'system' ? 'Match my device' : t === 'dark' ? 'Dark' : 'Light'}</label>
         ))}
       </fieldset>

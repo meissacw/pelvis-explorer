@@ -79,5 +79,5 @@ export const partColour = (palette: PaletteId, id: string, system: SystemId): st
 
 export const THEMES = {
   dark: { bg: '#1C1D22', outline: '#FFFFFF' },
-  light: { bg: '#F2F1EE', outline: '#111111' },
+  light: { bg: '#8FA3B3', outline: '#111111' },
 } as const;

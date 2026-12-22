@@ -1,3 +1,4 @@
+import { THEMES } from '../config/palette';
 import { useEffect, useRef, useState } from 'preact/hooks';
 import { signal } from '@preact/signals';
 import { glb, isMock } from 'virtual:pelvis-data';
@@ -140,7 +141,7 @@ export function App({ cat }: { cat: Catalog }) {
   useEffect(() => {
     document.documentElement.dataset.theme = S.theme.value;
     document.documentElement.dataset.textsize = String(S.textSize.value);
-    document.querySelector('meta[name="theme-color"]')?.setAttribute('content', S.theme.value === 'dark' ? '#1C1D22' : '#F2F1EE');
+    document.querySelector('meta[name="theme-color"]')?.setAttribute('content', THEMES[S.theme.value].bg);
   }, [S.theme.value, S.textSize.value]);
 
   const c = compact.value;

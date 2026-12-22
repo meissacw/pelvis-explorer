@@ -126,16 +126,25 @@ test.describe('core app (hosted build)', () => {
     expect(await vis(page, 'bladder')).toBe('shown');
   });
 
-  test('context kidney: ghost by default, one tap makes it solid', async ({ page }, ti) => {
+  test('kidneys are solid at the start and can be tapped', async ({ page }, ti) => {
     await open(page);
-    expect(await vis(page, 'kidney_l')).toBe('ghost');
-    const at = () => page.evaluate(() => { const q = (window as any).__pelvis.project('kidney_l'); return `${Math.round(q.x)},${Math.round(q.y)}`; });
-    const home = await at();
-    await page.evaluate(() => (window as any).__pelvis.focus('kidney_l'));
-    // a frame can take over a second under software rendering: wait until the new view has really been drawn
-    await expect.poll(at, { timeout: 20_000 }).not.toBe(home);
+    for (const id of ['kidney_l', 'kidney_r']) expect(await vis(page, id)).toBe('shown');
     await tapStructure(page, ti, 'kidney_l');
-    expect(await vis(page, 'kidney_l')).toBe('shown');
+    expect((await state(page)).select).toBe('kidney_l');
+  });
+
+  test('dark by default, even on a light device; a chosen Light is kept', async ({ page }) => {
+    const theme = () => page.evaluate(() => document.documentElement.dataset.theme);
+    await page.emulateMedia({ colorScheme: 'light' });
+    await open(page);
+    expect(await theme()).toBe('dark');
+    // settings saved by the previous version
+    await page.evaluate(() => { localStorage.clear(); localStorage.setItem('pe.theme', '"system"'); });
+    await page.reload();
+    await expect.poll(theme).toBe('dark');
+    await page.evaluate(() => { localStorage.clear(); localStorage.setItem('pe.theme', '"light"'); });
+    await page.reload();
+    await expect.poll(theme).toBe('light');
   });
 
   test('URL hash restores a shared view', async ({ page }) => {

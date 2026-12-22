@@ -27,7 +27,9 @@ export const highlight = signal<string[]>([]); // tour extra outlines / anchors 
 // ---- app / UI state
 export const mode = signal<Mode>('explore');
 export const labelsOn = signal<boolean>(load('pe.labels', false));
-export const themePref = signal<ThemePref>(load('pe.theme', 'system'));
+/** Before dark became the default, 'system' was saved for everyone, chosen or not: only an explicit Light is carried over. */
+const oldTheme = load<ThemePref>('pe.theme', 'dark');
+export const themePref = signal<ThemePref>(load('pe.themeChoice', oldTheme === 'light' ? 'light' : 'dark'));
 export const palette = signal<PaletteId>(load('pe.palette', 'illustration'));
 export const textSize = signal<0 | 1 | 2>(load('pe.textSize', 0));
 export const announce = signal(''); // aria-live text
@@ -49,7 +51,7 @@ export const reducedMotion = signal(typeof matchMedia === 'function' && matchMed
 
 export function persistSettings() {
   save('pe.labels', labelsOn.value);
-  save('pe.theme', themePref.value);
+  save('pe.themeChoice', themePref.value);
   save('pe.palette', palette.value);
   save('pe.textSize', textSize.value);
 }
