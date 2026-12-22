@@ -25,6 +25,7 @@ test.describe('visual baselines', () => {
     await open(page, '/?test#sel=uterus&fade=1');
     await page.waitForTimeout(300);
     await expect(page.locator('main canvas')).toHaveScreenshot('fade-uterus.png');
+    await page.goto('about:blank'); // a hash-only change would not reload the app
     await open(page, '/?test#clip=sagittal:0&cam=side');
     await page.waitForTimeout(300);
     await expect(page.locator('main canvas')).toHaveScreenshot('cut-sagittal.png');

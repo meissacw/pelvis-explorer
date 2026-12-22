@@ -1,5 +1,5 @@
 import { useState } from 'preact/hooks';
-import { PALETTES } from '../config/palette';
+import { partColour } from '../config/palette';
 import * as S from '../state/store';
 import { clearSelection, focusSelected, getCatalog, hide, isolateToggle, selectFromList, toggleFade } from '../state/actions';
 import { IconClose, IconEyeOff, IconFocus, IconSolo, IconWarn, IconXray } from './icons';
@@ -21,7 +21,7 @@ export function InfoCard({ compact = false }: { compact?: boolean }) {
   const name = cat.name(id);
   const med = cat.medicalName(id);
   const badge = cat.badge(id);
-  const color = PALETTES[S.palette.value][s.system];
+  const color = partColour(S.palette.value, s.id, s.system);
   const kids = cat.children.get(id) ?? [];
   const neighbours = s.neighbours.filter((n) => cat.get(n));
 

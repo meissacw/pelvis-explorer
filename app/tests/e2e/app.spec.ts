@@ -90,8 +90,11 @@ test.describe('core app (hosted build)', () => {
   test('context kidney: ghost by default, one tap makes it solid', async ({ page }, ti) => {
     await open(page);
     expect(await vis(page, 'kidney_l')).toBe('ghost');
+    const at = () => page.evaluate(() => { const q = (window as any).__pelvis.project('kidney_l'); return `${Math.round(q.x)},${Math.round(q.y)}`; });
+    const home = await at();
     await page.evaluate(() => (window as any).__pelvis.focus('kidney_l'));
-    await page.waitForTimeout(900); // let the camera settle (slow under software rendering with parallel workers)
+    // a frame can take over a second under software rendering: wait until the new view has really been drawn
+    await expect.poll(at, { timeout: 20_000 }).not.toBe(home);
     await tapStructure(page, ti, 'kidney_l');
     expect(await vis(page, 'kidney_l')).toBe('shown');
   });

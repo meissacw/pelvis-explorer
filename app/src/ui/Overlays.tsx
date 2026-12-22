@@ -41,7 +41,8 @@ export function SettingsBody() {
         ))}
       </fieldset>
       <fieldset><legend>Colours</legend>
-        <label class="radio"><input type="radio" name="pal" checked={S.palette.value === 'cvd'} onChange={() => set(() => { S.palette.value = 'cvd'; })} />Colour-blind safe (recommended)</label>
+        <label class="radio"><input type="radio" name="pal" checked={S.palette.value === 'illustration'} onChange={() => set(() => { S.palette.value = 'illustration'; })} />Natural (like a medical illustration)</label>
+        <label class="radio"><input type="radio" name="pal" checked={S.palette.value === 'cvd'} onChange={() => set(() => { S.palette.value = 'cvd'; })} />Colour-blind safe</label>
         <label class="radio"><input type="radio" name="pal" checked={S.palette.value === 'textbook'} onChange={() => set(() => { S.palette.value = 'textbook'; })} />Textbook colours (red muscle, yellow nerves)</label>
       </fieldset>
       <fieldset><legend>Text size</legend>
@@ -52,7 +53,7 @@ export function SettingsBody() {
       <fieldset><legend>Model</legend>
         <label class="switch"><input type="checkbox" checked={S.labelsOn.value} onChange={() => set(() => { S.labelsOn.value = !S.labelsOn.value; })} /><span>Show name labels</span></label>
         <label class="switch"><input type="checkbox" checked={S.reducedMotion.value} onChange={() => { S.reducedMotion.value = !S.reducedMotion.value; }} /><span>Reduce motion (no camera animation)</span></label>
-        <label class="switch"><input type="checkbox" checked={S.lowQuality.value} onChange={() => { S.lowQuality.value = !S.lowQuality.value; }} /><span>Battery saver (simpler x-ray)</span></label>
+        <label class="switch"><input type="checkbox" checked={S.lowQuality.value} onChange={() => { S.lowQuality.value = !S.lowQuality.value; }} /><span>Battery saver (plain surfaces, no shadows)</span></label>
       </fieldset>
     </div>
   );
@@ -71,6 +72,7 @@ export function AboutBody() {
         <li><strong>{cat.ui('badge.modelled')}</strong> — {cat.ui('badge.why.modelled')}</li>
       </ul>
       <p>{cat.ui('about.hollow')}</p>
+      <p>{cat.ui('about.surface')}</p>
       <p class="badge">{cat.ui('about.review')}</p>
       <h3>Sources and licences</h3>
       <ul>

@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Realism sample: ovary and fallopian tube</title>
+<style>
+*{box-sizing:border-box}html,body{height:100%;margin:0}
+body{display:flex;flex-direction:column;background:#1c1d22;color:#f2f1ee;font:15px/1.45 system-ui,-apple-system,"Segoe UI",sans-serif}
+header{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;padding:10px 16px}
+h1{font-size:16px;font-weight:600;margin:0;flex:1 1 220px}
+.g{display:flex;gap:6px;flex-wrap:wrap}
+button{font:inherit;color:inherit;background:#2b2d34;border:1px solid #4a4d57;border-radius:8px;padding:0 14px;min-height:44px;cursor:pointer}
+button:hover{background:#363944}button[aria-pressed=true]{background:#f2f1ee;color:#1c1d22;border-color:#f2f1ee}
+button:focus-visible{outline:3px solid #7cc4ff;outline-offset:2px}
+#stage{position:relative;flex:1;min-height:0;touch-action:none;cursor:grab}#stage:active{cursor:grabbing}
+canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.cap{position:absolute;padding:5px 11px;border-radius:7px;font-weight:600;pointer-events:none}
+#ci{left:14px;top:14px;background:#fffc;color:#2a2522}#cd{left:calc(50% + 14px);top:14px;background:#000a;color:#fff}
+[data-mode=illustration] #cd,[data-mode=dissection] #ci{display:none}[data-mode=dissection] #cd{left:14px}
+#msg{position:absolute;inset:0;display:grid;place-items:center;pointer-events:none}
+footer{padding:8px 16px 10px;font-size:13px;color:#c9c8c4}
+@media (max-aspect-ratio:1/1){[data-mode=both] #cd{left:14px;top:calc(50% + 14px)}}
+</style></head>
+<body data-mode="both">
+<header><h1>Left ovary and fallopian tube, from behind</h1>
+<div class="g" role="group" aria-label="Look"><button data-m="both" aria-pressed="true">Both</button><button data-m="illustration" aria-pressed="false">Illustration</button><button data-m="dissection" aria-pressed="false">Dissection</button></div>
+<button id="reset">Reset view</button></header>
+<div id="stage"><canvas id="c" role="img" aria-label="3D model of the left ovary and fallopian tube in two visual styles"></canvas>
+<span class="cap" id="ci">Medical illustration</span><span class="cap" id="cd">Dissection look</span><div id="msg">Loading…</div></div>
+<footer>Drag to turn, scroll or pinch to zoom. Both looks are computer-made; neither is a photograph. Surface detail has not been reviewed by a clinician. Model CC BY-SA 4.0; ovary and tube shapes from the NIH Human Reference Atlas (CC BY 4.0).</footer>
+<script type="module">/*BUNDLE*/</script></body></html>

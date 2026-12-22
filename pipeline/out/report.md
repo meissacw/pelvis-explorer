@@ -1,15 +1,16 @@
 # Pelvis Explorer — model build report
 
-Built 2026-12-19 01:22 by `python pipeline/build.py`.
+Built 2026-12-22 13:44 by `python pipeline/build.py`.
 
 ## Result
 
 - **OK** — 154 meshes, 10 groups
 - Triangles: **172,696** (target ≤ 200,000, cap 250,000)
-- `pelvis.glb` (meshopt + quantised): **1,017,972 bytes = 1.02 MB** (target ≤ 1.5 MB, cap 2 MB)
+- `pelvis.glb` (meshopt + quantised): **1,568,104 bytes = 1.57 MB** (target ≤ 1.5 MB, cap 2 MB)
 - glTF validator (Khronos, via gltf-transform): 0 errors (uncompressed export fully validated; the meshopt file is checked for structure only, the validator cannot decode meshopt) — `build/validate.log`
 - Recentred by (HRA metres) [-0.00864, 0.09106, 0.05884] so the origin is the centre of the bony pelvis; Y-up.
 
+- ⚠ GLB 1568104 B above target 1500000 B
 - ⚠ fit error above 5.0 mm: {'tendinous_arch_levator_l': 5.65}
 
 ## Bone-to-bone fit (Z-Anatomy male → HRA female)
@@ -248,7 +249,7 @@ Decision: **separate**
 
 ## Stage timings (s)
 
-10_import 291, 20_fit_zanatomy 12, 30_model_gaps 4, 40_clean_decimate 28, 50_export 11, 60_render 7, meshopt 3
+50_export 23, meshopt 4
 
 ## Known limits
 

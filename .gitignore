@@ -12,3 +12,8 @@ data/raw/
 *.blend1
 .env*
 *.log
+
+# realism prototype: generated files (rebuild with pipeline/prototypes/build_realism_sample.sh)
+app/prototypes/realism/models/
+app/prototypes/realism/*.html
+!app/prototypes/realism/template.html

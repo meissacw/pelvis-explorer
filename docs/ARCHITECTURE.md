@@ -177,7 +177,7 @@ Not included: HRA spongy bone (a duplicate surface), spinal cord, skin and fat.
 | Module | Responsibility |
 |---|---|
 | `renderer.ts` | WebGLRenderer; renders **only on demand** (camera motion, tween, state change); adaptive tiers |
-| `scene.ts` | Hemisphere light + camera-attached directional light + runtime PMREM `RoomEnvironment`; no shadows; no textures |
+| `scene.ts` | Weak hemisphere light + key and fill lights that follow the camera + studio environment made at start-up. Key light casts shadows from one merged mesh (1 draw call; off on weak devices, quality tier ≥ 1 and while cutting). One shared 512 px tissue texture (`app/src/assets/tissue.webp`, from `pipeline/tissue_texture.py`); settings per tissue in `config/tissue.ts`; `_SHADE` (creases) and `_FIB` (fibre direction) vertex attributes come from stage 50 |
 | `registry.ts` | `Map<id, {mesh, entry, materials}>`; groups resolved to their member meshes |
 | `materials.ts` | One `MeshStandardMaterial` per structure (shared program). Variants: ghost (Fresnel rim, opacity 0.15, `depthWrite:false`, FrontSide); clip (DoubleSide; back faces darker when `closed`, same colour when not); desaturated opaque fallback |
 | `outline.ts` | Screen-space inverted hull: 2 px for select, 1 px for hover; one extra draw call |
@@ -291,7 +291,7 @@ npm test / npm run test:e2e
 | `pelvis-explorer.html` | ≤ 3.5 MB | 4 MB |
 | First model on screen | ≤ 3 s on 4G; ≤ 1 s from cache | — |
 | Frame rate while orbiting | 60 fps on a laptop; ≥ 30 fps on a mid-range phone | — |
-| Textures | none | — |
+| Textures | 1 shared, 62 KiB | — |
 
 ## 8. Test plan
 - **Pipeline (Track A)**, in `build.py`:

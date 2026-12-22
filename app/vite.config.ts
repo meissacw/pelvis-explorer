@@ -98,7 +98,7 @@ export default defineConfig(({ mode }) => {
               ],
             },
             workbox: {
-              globPatterns: ['**/*.{js,css,html,glb,png,svg,webmanifest}'],
+              globPatterns: ['**/*.{js,css,html,glb,png,webp,svg,webmanifest}'],
               maximumFileSizeToCacheInBytes: 6 * 1024 * 1024,
               navigateFallback: 'index.html',
               cleanupOutdatedCaches: true,

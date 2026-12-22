@@ -27,7 +27,7 @@ export function attachInput(el: HTMLElement, h: InputHandlers): () => void {
     h.anyInput();
     pointers++;
     if (pointers > 1) { down = null; clearLP(); return; }
-    down = { x: e.clientX, y: e.clientY, t: performance.now(), id: e.pointerId, type: e.pointerType };
+    down = { x: e.clientX, y: e.clientY, t: e.timeStamp, id: e.pointerId, type: e.pointerType };
     moved = false;
     longFired = false;
     if (e.pointerType !== 'mouse') {
@@ -47,12 +47,13 @@ export function attachInput(el: HTMLElement, h: InputHandlers): () => void {
     pointers = Math.max(0, pointers - 1);
     clearLP();
     if (!down || e.pointerId !== down.id) return;
-    const dt = performance.now() - down.t;
+    // event times, not handler times: a slow frame must not turn a quick tap into a long one
+    const dt = e.timeStamp - down.t;
     const isTap = !moved && !longFired && dt < 300 && (e.button === 0 || e.pointerType !== 'mouse');
     const { x, y } = down;
     down = null;
     if (!isTap) return;
-    const now = performance.now();
+    const now = e.timeStamp;
     if (lastTap && now - lastTap.t < 350 && Math.hypot(x - lastTap.x, y - lastTap.y) < 24) {
       lastTap = null;
       h.doubleTap(x, y);
