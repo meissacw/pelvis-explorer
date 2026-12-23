@@ -56,7 +56,6 @@ const PRESET_ANGLES: Record<Preset, [number, number]> = { front: [0, Math.PI / 2
 
 export interface EngineOptions {
   reducedMotion: boolean;
-  onSlow?: (tier: number) => void;
 }
 
 /** Imperative 3D engine. The UI talks to it only through the store binding (bind.ts). */
@@ -101,18 +100,22 @@ export class Engine {
   private tier = 0;
   lowQuality = false;
   /** tests (SwiftShader) disable adaptive quality so screenshots are deterministic */
-  adaptiveOff = typeof location !== 'undefined' && location.search.includes('test');
+  adaptiveOff = typeof location !== 'undefined' && location.search.includes('test') && !location.search.includes('adaptive');
+  private fullRatio = 1;
+  private slowMedian = 0;
+  private stillAt = 0;
   private resizeObs: ResizeObserver;
   reducedMotion: boolean;
   onRender?: () => void;
 
-  constructor(private canvas: HTMLCanvasElement, labelRoot: HTMLElement, private cat: Catalog, private opts: EngineOptions) {
+  constructor(private canvas: HTMLCanvasElement, labelRoot: HTMLElement, private cat: Catalog, opts: EngineOptions) {
     this.reducedMotion = opts.reducedMotion;
     const nav = navigator as Navigator & { deviceMemory?: number };
     const weak = (nav.deviceMemory !== undefined && nav.deviceMemory <= 4) || (navigator.hardwareConcurrency || 8) <= 4;
     const mobile = matchMedia('(pointer: coarse)').matches;
     this.renderer = new THREE.WebGLRenderer({ canvas, antialias: !weak, powerPreference: 'high-performance', alpha: false });
-    this.renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, mobile ? 1.5 : 2));
+    this.fullRatio = Math.min(window.devicePixelRatio || 1, mobile ? 1.5 : 2);
+    this.renderer.setPixelRatio(this.fullRatio);
     this.renderer.outputColorSpace = THREE.SRGBColorSpace;
     this.renderer.toneMapping = THREE.NeutralToneMapping;
     this.renderer.toneMappingExposure = 1.05;
@@ -319,7 +322,7 @@ export class Engine {
   setLowQuality(on: boolean) {
     this.lowQuality = on;
     surface.uDetail.value = on || !surface.uTissue.value ? 0 : 1;
-    this.key.castShadow = this.shadowsOk && !on && this.tier === 0;
+    this.key.castShadow = this.shadowsOk && !on;
     this.refreshMaterials();
   }
 
@@ -800,10 +803,11 @@ export class Engine {
     return null;
   }
 
+  private frames = 0;
   stats() {
     let tris = 0; let visible = 0;
     for (const e of this.entries.values()) if (e.mesh.visible) { visible++; tris += (e.mesh.geometry.index?.count ?? 0) / 3; }
-    return { calls: this.renderer.info.render.calls, triangles: this.renderer.info.render.triangles, sceneTris: tris, visibleMeshes: visible, meshes: this.entries.size, tier: this.tier, pixelRatio: this.renderer.getPixelRatio() };
+    return { calls: this.renderer.info.render.calls, triangles: this.renderer.info.render.triangles, sceneTris: tris, visibleMeshes: visible, meshes: this.entries.size, frames: this.frames, tier: this.tier, detail: surface.uDetail.value === 1, pixelRatio: this.renderer.getPixelRatio() };
   }
 
   hasMesh(id: string) { return this.entries.has(id); }
@@ -855,32 +859,46 @@ export class Engine {
       const k = 0.25 + 0.25 * Math.sin(performance.now() / 120);
       for (const id of this.pulseIds) { const e = this.entries.get(id); if (e && e.state !== 'ghost') e.solid.emissive.copy(e.base).multiplyScalar(k); }
     } else if (this.pulseIds.length) { this.pulseIds = []; this.refreshMaterials(); }
+    this.adaptRatio(moved);
     if (!(moved || this.needsRender || pulsing || this.labels.pendingOcclusion)) return;
-    const t0 = performance.now();
     this.hideGhostsAroundCamera();
     this.sortNeighbours();
     this.aimLights();
     this.renderer.render(this.scene, this.camera);
+    this.frames++;
     const w = this.canvas.clientWidth;
     const h = this.canvas.clientHeight;
     this.labels.update(this.camera, w, h);
     this.needsRender = false;
     this.onRender?.();
-    if (moved) this.trackFrame(dt * 1000, performance.now() - t0);
+    if (moved) this.trackFrame(dt * 1000);
   }
 
-  /** Adaptive quality: median frame time over 30 moving frames > 28 ms → step down a tier. */
-  private trackFrame(frameMs: number, _cpuMs: number) {
+  /**
+   * Adaptive quality: median frame time over 30 moving frames > 28 ms → lower the resolution one step, but only while
+   * the model moves. The picture at rest and the surface detail never change by themselves (only by battery saver).
+   */
+  private trackFrame(frameMs: number) {
+    if (this.adaptiveOff) return;
     this.frameTimes.push(frameMs);
     if (this.frameTimes.length < 30) return;
-    const sorted = this.frameTimes.slice().sort((a, b) => a - b);
-    const median = sorted[15];
+    const median = this.frameTimes.sort((a, b) => a - b)[15];
     this.frameTimes = [];
-    if (median <= BUDGETS.slowFrameMs || this.tier >= 2 || this.adaptiveOff) return;
-    this.tier++;
-    if (this.tier === 1) { this.key.castShadow = false; this.renderer.setPixelRatio(1); this.resize(); }
-    if (this.tier === 2) this.setLowQuality(true);
-    this.opts.onSlow?.(this.tier);
+    if (median <= BUDGETS.slowFrameMs) return;
+    if (this.tier === 0) this.slowMedian = median;
+    if (this.tier < 2) { this.tier++; return; }
+    // fewer pixels did not help, so they are not what is slow (e.g. the browser caps the frame rate): stay sharp
+    if (median > this.slowMedian * 0.85) { this.tier = 0; this.adaptiveOff = true; }
+  }
+
+  private adaptRatio(moved: boolean) {
+    const now = performance.now();
+    if (moved) this.stillAt = now + 150;
+    const low = this.tier > 0 && now < this.stillAt;
+    const ratio = !low ? this.fullRatio : this.tier === 1 ? Math.min(1, this.fullRatio) : Math.min(1, this.fullRatio) * 0.7;
+    if (ratio === this.renderer.getPixelRatio()) return;
+    this.renderer.setPixelRatio(ratio);
+    this.resize(); // asks for a new frame, so the canvas is never left empty
   }
 
   dispose() {

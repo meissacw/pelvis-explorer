@@ -183,7 +183,7 @@ Not included: HRA spongy bone (a duplicate surface), spinal cord, skin and fat.
 | Module | Responsibility |
 |---|---|
 | `renderer.ts` | WebGLRenderer; renders **only on demand** (camera motion, tween, state change); adaptive tiers |
-| `scene.ts` | Weak hemisphere light + key and fill lights that follow the camera + studio environment made at start-up. Key light casts shadows from one merged mesh (1 draw call; off on weak devices, quality tier ≥ 1 and while cutting). One shared 512 px tissue texture (`app/src/assets/tissue.webp`, from `pipeline/tissue_texture.py`); settings per tissue in `config/tissue.ts`; `_SHADE` (creases) and `_FIB` (fibre direction) vertex attributes come from stage 50 |
+| `scene.ts` | Weak hemisphere light + key and fill lights that follow the camera + studio environment made at start-up. Key light casts shadows from one merged mesh (1 draw call; off on weak devices, in battery saver and while cutting). One shared 512 px tissue texture (`app/src/assets/tissue.webp`, from `pipeline/tissue_texture.py`); settings per tissue in `config/tissue.ts`; `_SHADE` (creases) and `_FIB` (fibre direction) vertex attributes come from stage 50 |
 | `registry.ts` | `Map<id, {mesh, entry, materials}>`; groups resolved to their member meshes |
 | `materials.ts` | One `MeshStandardMaterial` per structure (shared program). Variants: ghost (Fresnel rim, opacity 0.15, `depthWrite:false`, FrontSide); clip (DoubleSide; the first surface behind the cut tells which tissue was cut, and the shader draws that tissue on the cut plane: colour and pattern from `config/insides.ts`, no extra draw calls). This needs parts that do not overlap, which stage 45 takes care of; desaturated opaque fallback |
 | `outline.ts` | Screen-space inverted hull: 2 px for select, 1 px for hover; one extra draw call |
@@ -194,10 +194,9 @@ Not included: HRA spongy bone (a duplicate surface), spinal cord, skin and fat.
 | `labels.ts` | DOM label layer plus SVG leader lines. At most 12 labels, `core` level only. Updated only while the camera moves. Labels hide when occluded (throttled BVH ray). |
 | `testHook.ts` | `window.__pelvis` (test builds only): `pickAt`, `project(id)`, `info()`, `state()` |
 
-**Adaptive quality.** Pixel ratio is min(dpr, 2) on desktop and 1.5 on mobile, with MSAA on. If the median frame time over 30 moving frames is above 28 ms, step down in this order:
-1. Pixel ratio to 1.
-2. MSAA off.
-3. Ghost replaced by desaturated opaque grey.
+**Adaptive quality.** Pixel ratio is min(dpr, 2) on desktop and 1.5 on mobile, with MSAA on. If the median frame time over 30 moving frames is above 28 ms, the
+resolution goes down one step (pixel ratio 1, then 0.7), **only while the model moves**; at rest the picture is always at full resolution. If two steps do not
+help, resolution is not the bottleneck (e.g. a capped frame rate) and the app stays sharp. Surface detail and shadows only change through Battery saver in Settings.
 
 ## 6. UI and behaviours (from UX)
 **First run**

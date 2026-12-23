@@ -41,7 +41,7 @@ export const panel = signal<null | 'tours' | 'quiz' | 'settings' | 'about' | 'he
 export const sheet = signal<'peek' | 'half' | 'full'>('peek');
 export const sheetTab = signal<'info' | 'parts'>('info');
 export const userInteracted = signal(false);
-export const lowQuality = signal(false); // adaptive-quality fallback reached (ghost → opaque grey)
+export const lowQuality = signal(false); // battery saver, chosen by the user
 
 const systemDark = typeof matchMedia === 'function' ? matchMedia('(prefers-color-scheme: dark)') : null;
 const sysDarkSig = signal(systemDark ? systemDark.matches : true);

@@ -18,6 +18,8 @@ export class Labels {
   private els = new Map<string, LabelEl>();
   private svg: SVGSVGElement;
   private lastOcclusion = 0;
+  /** the view was drawn since the last occlusion test */
+  private stale = false;
   private v = new THREE.Vector3();
 
   constructor(private root: HTMLElement, private occlusionTest: (spec: LabelSpec) => boolean) {
@@ -51,12 +53,14 @@ export class Labels {
       l.el.classList.toggle('primary', !!s.primary);
     }
     this.lastOcclusion = 0;
+    this.stale = true;
   }
 
   update(camera: THREE.Camera, w: number, h: number) {
     const now = performance.now();
     const doOcc = now - this.lastOcclusion > 150;
     if (doOcc) this.lastOcclusion = now;
+    this.stale = !doOcc;
     const cx = w / 2;
     const cy = h / 2;
     const placed: { x: number; y: number; w: number; h: number }[] = [];
@@ -99,6 +103,6 @@ export class Labels {
     }
   }
 
-  /** Needs another frame after an occlusion test is due. */
-  get pendingOcclusion(): boolean { return this.els.size > 0 && performance.now() - this.lastOcclusion > 150; }
+  /** One more frame is needed to test the final view; after that nothing is drawn until something changes. */
+  get pendingOcclusion(): boolean { return this.stale && this.els.size > 0 && performance.now() - this.lastOcclusion > 150; }
 }

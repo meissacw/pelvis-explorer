@@ -27,7 +27,19 @@ export async function tapAt(page: Page, info: TestInfo, x: number, y: number) {
   await page.waitForTimeout(420);
 }
 
+/** Wait until the opening turn or a camera move is over: a tap point looked up before that is out of date. */
+export async function still(page: Page) {
+  const frames = () => page.evaluate(() => (window as unknown as { __pelvis: { info(): { frames: number } } }).__pelvis.info().frames);
+  for (let last = -1, i = 0; i < 80; i++) {
+    const now = await frames();
+    if (now === last) return;
+    last = now;
+    await page.waitForTimeout(400);
+  }
+}
+
 export async function tapStructure(page: Page, info: TestInfo, id: string) {
+  await still(page);
   const p = await page.evaluate((i) => (window as unknown as { __pelvis: { findTapPoint(i: string): { x: number; y: number } | null } }).__pelvis.findTapPoint(i), id);
   expect(p, `no tappable point for ${id}`).not.toBeNull();
   await tapAt(page, info, p!.x, p!.y);

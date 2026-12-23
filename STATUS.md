@@ -76,3 +76,12 @@ Combined model CC BY-SA 4.0 (HRA CC BY 4.0 + Z-Anatomy CC BY-SA 4.0). See `ATTRI
 - Dark is the default on every device. The choice is saved under a new key (`pe.themeChoice`); a saved Light is kept, but a saved "Match my device" becomes Dark once, because the old version stored that for everyone.
 - Light background is `#8FA3B3` (was `#F2F1EE`). Contrast against bone 1.97 (was 1.17), nerve 1.70 (1.36), muscle 2.46 (5.68), vein 2.61 (6.01).
 - Tests on this build: Playwright 64 passed, 0 failed, 8 platform skips in one full run, plus 5 visual references refreshed and looked at; Vitest 20/20; contract and content checks pass. Accessibility scan now covers dark and light.
+
+## Fix: detail vanished after "Look inside" (2026-12-23)
+- Cause: about 60 slow frames (or a browser capped at 30 fps) switched the app to plain surfaces and low resolution for good. Reproduced with a 30 fps cap: canvas 706 px instead of 1059, no textures.
+- Now only the resolution drops, only while the model moves (ARCHITECTURE.md section 5). Same check after the fix: 1059 px, full detail.
+- Cut views measured at 60 fps on the i7-1365U laptop at 1920x1080 @1.5x, so the cut itself was not slow.
+- Found on the way, also fixed: the 3D view had zero width whenever the parts list was closed (button on a computer; at start on sideways phones 900 px or wider, e.g. Pixel 7). Cause: grid areas placed automatically (`styles.css`). It was in the live app.
+- New tests: "slow frames never remove detail" (fails when the old behaviour is put back) and "the model stays visible with panels closed and on a sideways phone".
+- Also fixed, from v1: with any label on screen the app redrew about 7 times a second while nothing moved (`labels.ts`, repeated occlusion checks). It now draws once more after the last change and stops. New test: "nothing is redrawn while the picture stands still".
+- Tests on the final build: Vitest 20/20; full Playwright run 73 passed, 1 failed, 22 platform skips. The failure was a test that looked up its tap point while the opening turn was still running (iPhone emulation); the test helper now waits for a still picture, and every test that taps was rerun.

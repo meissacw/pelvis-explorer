@@ -93,7 +93,6 @@ export function App({ cat }: { cat: Catalog }) {
   useEffect(() => {
     const engine = new Engine(canvasRef.current!, labelsRef.current!, cat, {
       reducedMotion: S.reducedMotion.value,
-      onSlow: (tier) => { if (tier >= 2) S.lowQuality.value = true; },
     });
     (async () => {
       try {

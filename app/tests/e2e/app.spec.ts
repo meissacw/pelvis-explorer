@@ -116,6 +116,52 @@ test.describe('core app (hosted build)', () => {
     }).toPass({ timeout: 40_000 });
   });
 
+  test('the model stays visible with panels closed and on a sideways phone', async ({ page }, ti) => {
+    test.skip(ti.project.name !== 'desktop', 'sets its own window sizes');
+    const width = () => page.locator('main canvas').evaluate((c) => c.clientWidth);
+    await open(page);
+    await page.getByRole('button', { name: 'Hide parts list' }).click();
+    await expect.poll(width).toBe(1366 - 340);
+    await page.getByRole('button', { name: 'Hide this panel' }).click();
+    await expect.poll(width).toBe(1366);
+    await page.setViewportSize({ width: 915, height: 412 });
+    await page.reload();
+    await expect.poll(width).toBe(915);
+  });
+
+  test('nothing is redrawn while the picture stands still', async ({ page }) => {
+    await page.emulateMedia({ reducedMotion: 'reduce' });
+    await open(page);
+    await page.evaluate(() => (window as any).__pelvis.lookInside('uterus')); // a view with labels
+    const frames = () => page.evaluate(() => (window as any).__pelvis.info().frames);
+    await expect.poll(async () => { const a = await frames(); await page.waitForTimeout(1200); return (await frames()) - a; }, { timeout: 40_000 }).toBe(0);
+  });
+
+  test('slow frames never remove detail from the picture at rest', async ({ page }, ti) => {
+    test.skip(ti.project.name !== 'desktop', 'mouse drags');
+    await page.setViewportSize({ width: 960, height: 420 }); // quick to draw …
+    await page.addInitScript(() => { // … but capped at about 25 frames a second, like a browser saving energy
+      const raf = window.requestAnimationFrame.bind(window);
+      let last = 0;
+      window.requestAnimationFrame = (f) => raf(function wait(t) { if (t !== last && t - last < 40) raf(wait); else { last = t; f(t); } });
+    });
+    await open(page, '/?test&adaptive');
+    const info = () => page.evaluate(() => (window as any).__pelvis.info());
+    const full = (await info()).pixelRatio;
+    let slowed = false;
+    for (let i = 0; i < 20 && !slowed; i++) {
+      await page.mouse.move(480, 240);
+      await page.mouse.down();
+      await page.mouse.move(520 - (i % 2) * 80, 240, { steps: 12 });
+      await page.waitForTimeout(400);
+      await page.mouse.up();
+      slowed = (await info()).tier === 2; // the last step
+    }
+    expect(slowed).toBe(true); // otherwise this test proves nothing
+    await expect.poll(async () => (await info()).pixelRatio).toBe(full);
+    expect((await info()).detail).toBe(true);
+  });
+
   test('hide from the card can be undone from the toast', async ({ page }, ti) => {
     await open(page);
     await tapStructure(page, ti, 'bladder');
